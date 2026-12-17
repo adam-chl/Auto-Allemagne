@@ -1,0 +1,134 @@
+"""Reconnaissance du modèle et du moteur, verdict de fiabilité, options et signaux."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+from .listing import Listing
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+_MARQUES = {
+    "volkswagen": r"\b(vw|volkswagen)\b",
+    "renault": r"\brenault\b",
+    "mercedes": r"\b(mercedes|benz|mb)\b",
+    "bmw": r"\bbmw\b",
+    "audi": r"\baudi\b",
+    "seat": r"\b(seat|cupra)\b",
+    "skoda": r"\b(skoda|škoda)\b",
+    "toyota": r"\btoyota\b",
+}
+
+
+@dataclass
+class Identification:
+    modele_id: str
+    modele: dict
+    moteur: dict | None
+    raison: str = ""
+
+
+@dataclass
+class Analyse:
+    options: list[str] = field(default_factory=list)
+    positifs: list[str] = field(default_factory=list)
+    drapeaux: list[str] = field(default_factory=list)
+
+
+class Catalogue:
+    def __init__(self, chemin: Path | None = None):
+        with open(chemin or DATA / "models.yaml", encoding="utf-8") as f:
+            self.cfg = yaml.safe_load(f)
+        self.modeles: dict = self.cfg["modeles"]
+
+    # ---------- modèle ----------
+    def identifier_modele(self, l: Listing) -> tuple[str, dict] | None:
+        t = f"{l.titre} {l.texte[:300]}".lower()
+        candidats = []
+        for mid, m in self.modeles.items():
+            marque = m.get("marque")
+            if m.get("actif", True) is False:
+                continue
+            if marque and not re.search(_MARQUES.get(marque, marque), t) and not m.get("marque_implicite"):
+                continue
+            if not re.search(m["motif"], t, re.I):
+                continue
+            if m.get("exclure_motif") and re.search(m["exclure_motif"], t, re.I):
+                continue
+            candidats.append((mid, m))
+        if not candidats:
+            return None
+        if len(candidats) == 1:
+            return candidats[0]
+        # Golf 6 / Golf 7 : génération explicite dans le titre, sinon l'année tranche.
+        for mid, m in candidats:
+            gen = "(6|vi)" if mid.endswith("6") else "(7|vii)"
+            if re.search(rf"\bgolf\s*{gen}\b", t):
+                return mid, m
+        if l.annee:
+            for mid, m in candidats:
+                a0, a1 = m["annees"]
+                # bornes de chevauchement : 2012-2013 -> on préfère la génération la plus récente si ≥ 2013
+                if a0 <= l.annee <= a1 and not (mid == "golf6" and l.annee >= 2013):
+                    return mid, m
+        return None
+
+    # ---------- moteur ----------
+    def identifier(self, l: Listing) -> Identification | None:
+        r = self.identifier_modele(l)
+        if not r:
+            return None
+        mid, m = r
+        if l.annee and not (m["annees"][0] <= l.annee <= m["annees"][1]):
+            return Identification(mid, m, None, f"année {l.annee} hors génération")
+        moteur = self.identifier_moteur(m, l)
+        if moteur is None:
+            return Identification(mid, m, None, "moteur non reconnu")
+        return Identification(mid, m, moteur)
+
+    @staticmethod
+    def identifier_moteur(m: dict, l: Listing) -> dict | None:
+        if not l.kw or not l.carburant:
+            return None
+        trouves = []
+        for mot in m["moteurs"]:
+            if mot["carburant"] != l.carburant:
+                continue
+            if not any(abs(k - l.kw) <= 3 for k in mot["kw"]):
+                continue
+            a0, a1 = mot["annees"]
+            if l.annee and not (a0 <= l.annee <= a1):
+                continue
+            trouves.append(mot)
+        if not trouves:
+            return None
+        # Quand deux moteurs correspondent (année charnière), on garde le plus prudent.
+        ordre = {"eviter": 0, "prudence": 1, "ok": 2}
+        return sorted(trouves, key=lambda x: ordre[x["verdict"]])[0]
+
+    # ---------- texte ----------
+    def analyser_texte(self, l: Listing) -> Analyse:
+        t = f"{l.titre}\n{l.texte}".lower()
+        a = Analyse()
+        for nom, motif in self.cfg["options"].items():
+            if re.search(motif, t):
+                a.options.append(nom)
+        for nom, motif in self.cfg["signes_positifs"].items():
+            if re.search(motif, t):
+                a.positifs.append(nom)
+        for motif in self.cfg["drapeaux_rouges"]:
+            if re.search(rf"\b{motif}", t):
+                # "kein Unfall", "unfallfrei", "geen schade" ne sont pas des drapeaux rouges
+                if re.search(rf"(kein|keine|ohne|geen|sans|pas d.)\s*{motif}|{motif}frei|{motif}vrij", t):
+                    continue
+                a.drapeaux.append(motif)
+        return a
+
+    def prix_fr_seed(self, modele: dict, moteur: dict, annee: int) -> int | None:
+        table = modele["prix_fr"]
+        if annee not in table:
+            return None
+        return table[annee] + moteur.get("delta_prix", 0)

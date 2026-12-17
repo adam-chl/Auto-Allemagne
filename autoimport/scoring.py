@@ -1,0 +1,108 @@
+"""Évalue une annonce étrangère : filtres, marge, note sur 10."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .catalog import Catalogue, Analyse
+from .fees import calculer_frais, Frais
+from .listing import Listing
+from .pricing import BasePrixFR, estimer, Estimation
+
+
+@dataclass
+class Evaluation:
+    listing: Listing
+    retenue: bool
+    raisons_rejet: list[str] = field(default_factory=list)
+    modele: str = ""
+    modele_id: str = ""
+    moteur: str = ""
+    moteur_id: str = ""
+    verdict_moteur: str = ""
+    note_moteur: str = ""
+    estimation: Estimation | None = None
+    revente: int = 0
+    frais: Frais | None = None
+    marge: int = 0
+    note: float = 0.0
+    analyse: Analyse | None = None
+
+    def to_dict(self) -> dict:
+        l = self.listing.to_dict()
+        return {
+            **l,
+            "retenue": self.retenue, "raisons_rejet": self.raisons_rejet,
+            "modele": self.modele, "moteur": self.moteur, "verdict_moteur": self.verdict_moteur,
+            "note_moteur": self.note_moteur,
+            "prix_fr_estime": self.estimation.prix if self.estimation else None,
+            "methode_prix": self.estimation.methode if self.estimation else None,
+            "revente": self.revente,
+            "frais": self.frais.lignes if self.frais else {}, "frais_total": self.frais.total if self.frais else 0,
+            "marge": self.marge, "note": self.note,
+            "options": self.analyse.options if self.analyse else [],
+            "positifs": self.analyse.positifs if self.analyse else [],
+            "drapeaux": self.analyse.drapeaux if self.analyse else [],
+        }
+
+
+def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR) -> Evaluation:
+    ev = Evaluation(l, retenue=False)
+    crit = cfg["criteres"]
+    ident = cat.identifier(l)
+    if ident is None:
+        ev.raisons_rejet.append("modèle non surveillé")
+        return ev
+    ev.modele, ev.modele_id = ident.modele["nom"], ident.modele_id
+    if ident.moteur is None:
+        ev.raisons_rejet.append(ident.raison)
+        return ev
+    mot = ident.moteur
+    ev.moteur, ev.moteur_id, ev.verdict_moteur = mot["nom"], mot["id"], mot["verdict"]
+    ev.note_moteur = mot.get("note", "")
+    ev.analyse = cat.analyser_texte(l)
+
+    if mot["verdict"] == "eviter":
+        ev.raisons_rejet.append(f"moteur à éviter : {mot.get('note', mot['nom'])}")
+    if mot["verdict"] == "prudence" and not crit.get("garder_prudence", True):
+        ev.raisons_rejet.append("moteur à surveiller")
+    if l.prix is None:
+        ev.raisons_rejet.append("prix inconnu")
+    if l.annee is None:
+        ev.raisons_rejet.append("année inconnue")
+    if l.km is None:
+        ev.raisons_rejet.append("kilométrage inconnu")
+    elif l.km > crit["km_max"]:
+        ev.raisons_rejet.append(f"{l.km:,} km > {crit['km_max']:,}".replace(",", " "))
+    plafond = min(crit["prix_max_achat"], ident.modele.get("prix_max_achat", crit["prix_max_achat"]))
+    if l.prix and l.prix > plafond:
+        ev.raisons_rejet.append(f"prix {l.prix} € > plafond {plafond} €")
+    if ev.analyse.drapeaux:
+        ev.raisons_rejet.append("drapeau rouge : " + ", ".join(ev.analyse.drapeaux))
+    if ev.raisons_rejet:
+        return ev
+
+    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km)
+    if est is None:
+        ev.raisons_rejet.append("pas de prix France pour cette année")
+        return ev
+    ev.estimation = est
+    ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"]), -1))
+    ev.frais = calculer_frais(cfg, l.pays, mot, l.annee, l.texte)
+    ev.marge = int(ev.revente - l.prix - ev.frais.total)
+    if ev.marge < crit["marge_min"]:
+        ev.raisons_rejet.append(f"marge {ev.marge} € < {crit['marge_min']} €")
+    ev.note = noter(ev)
+    ev.retenue = not ev.raisons_rejet
+    return ev
+
+
+def noter(ev: Evaluation) -> float:
+    """Note sur 10 : marge (5 pts), kilométrage (2), options et historique (2), moteur (1)."""
+    l = ev.listing
+    s = min(ev.marge / 2500, 1) * 5
+    if l.km is not None:
+        s += max(0, 1 - l.km / 200000) * 2
+    a = ev.analyse
+    s += min(len(a.options) * 0.3, 1.2) + min(len(a.positifs) * 0.4, 0.8)
+    s += 1 if ev.verdict_moteur == "ok" else 0.3
+    return round(min(s, 10), 1)

@@ -1,0 +1,236 @@
+# Modèles surveillés, moteurs autorisés / refusés et prix de revente France de départ.
+#
+# Chaque moteur est reconnu par : carburant + puissance en kW (tolérance ±3 kW) + années.
+# verdict : ok        -> moteur fiable, annonce retenue
+#           prudence  -> retenue mais signalée (point à vérifier indiqué dans "note")
+#           eviter    -> annonce rejetée
+#
+# prix_fr : prix de revente estimé en France (annonce de particulier, bon état,
+# 130 000 km) pour le moteur de référence du modèle, par année de 1re immatriculation.
+# Chaque moteur ajoute "delta_prix" à ce prix. Ce sont des ESTIMATIONS DE DÉPART :
+# dès que la base de prix France contient assez d'annonces comparables, elle prend le relais.
+
+km_reference: 130000
+decote_par_10000km: 0.03       # -3 % par tranche de 10 000 km au-dessus de la référence (et +3 % en dessous)
+bonus_km_max: 0.12             # plafond du bonus pour faible kilométrage
+
+modeles:
+
+  polo5:
+    marque_implicite: true
+    nom: "Volkswagen Polo 5"
+    marque: volkswagen
+    motif: '\bpolo\b'
+    exclure_motif: '\b(polo\s*(6|vi)|aw)\b'
+    annees: [2009, 2017]
+    prix_max_achat: 8000
+    prix_fr: {2009: 4300, 2010: 4800, 2011: 5200, 2012: 5700, 2013: 6200, 2014: 6900, 2015: 8000, 2016: 8800, 2017: 9500}
+    moteurs:
+      - {id: 1.2-60-70, nom: "1.2 60/70 ch (3 cyl. chaîne)", carburant: essence, kw: [44, 51], annees: [2009, 2014], verdict: eviter, note: "chaîne de distribution et culasse fragiles"}
+      - {id: 1.0-mpi, nom: "1.0 MPI 60/75 ch", carburant: essence, kw: [44, 55], annees: [2014, 2017], verdict: ok, delta_prix: -900, co2: 106, cv: 4}
+      - {id: 1.4-85, nom: "1.4 85 ch", carburant: essence, kw: [63], annees: [2009, 2014], verdict: ok, delta_prix: -300, co2: 139, cv: 5}
+      - {id: 1.2-tsi-ea111, nom: "1.2 TSI 90/105 ch (EA111 chaîne)", carburant: essence, kw: [66, 77], annees: [2009, 2014], verdict: eviter, note: "tendeur de chaîne EA111"}
+      - {id: 1.2-tsi-ea211, nom: "1.2 TSI 90/110 ch (EA211 courroie)", carburant: essence, kw: [66, 81], annees: [2015, 2017], verdict: ok, delta_prix: 0, co2: 107, cv: 5}
+      - {id: 1.4-tsi-gti, nom: "GTI 1.4 TSI 180 ch", carburant: essence, kw: [132], annees: [2010, 2014], verdict: eviter, note: "twincharger fragile"}
+      - {id: 1.8-tsi-gti, nom: "GTI 1.8 TSI 192 ch", carburant: essence, kw: [141], annees: [2015, 2017], verdict: prudence, delta_prix: 3000, co2: 139, cv: 10, note: "vérifier l'entretien de la chaîne"}
+      - {id: 1.6-tdi, nom: "1.6 TDI 75/90/105 ch", carburant: diesel, kw: [55, 66, 77], annees: [2009, 2014], verdict: ok, delta_prix: 0, co2: 104, cv: 4}
+      - {id: 1.2-tdi, nom: "1.2 TDI 75 ch", carburant: diesel, kw: [55], annees: [2009, 2014], verdict: prudence, delta_prix: -300, co2: 89, cv: 4, note: "3 cylindres plus rugueux, vérifier les injecteurs"}
+      - {id: 1.4-tdi, nom: "1.4 TDI 75/90/105 ch", carburant: diesel, kw: [55, 66, 77], annees: [2014, 2017], verdict: ok, delta_prix: 0, co2: 94, cv: 4}
+
+  clio4:
+    marque_implicite: true
+    nom: "Renault Clio 4"
+    marque: renault
+    motif: '\bclio\b'
+    exclure_motif: '\bclio\s*(5|v|iii|3|2|ii)\b'
+    annees: [2012, 2019]
+    prix_max_achat: 8000
+    prix_fr: {2012: 5500, 2013: 6000, 2014: 6500, 2015: 7200, 2016: 8000, 2017: 8800, 2018: 9500, 2019: 10500}
+    moteurs:
+      - {id: 1.2-16v, nom: "1.2 16V 75 ch", carburant: essence, kw: [54, 55], annees: [2012, 2019], verdict: ok, delta_prix: -800, co2: 127, cv: 4}
+      - {id: 0.9-tce, nom: "0.9 TCe 75/90 ch", carburant: essence, kw: [55, 66], annees: [2012, 2019], verdict: ok, delta_prix: -300, co2: 105, cv: 4}
+      - {id: 1.2-tce-120, nom: "1.2 TCe 120 ch", carburant: essence, kw: [87, 88], annees: [2012, 2019], verdict: eviter, note: "surconsommation d'huile, casse moteur"}
+      - {id: rs, nom: "RS 200/220 EDC", carburant: essence, kw: [147, 162], annees: [2013, 2019], verdict: eviter, note: "boîte EDC6 coûteuse, hors cible"}
+      - {id: 1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [55, 66, 81], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 90, cv: 4, note: "faire contrôler les injecteurs"}
+
+  golf6:
+    marque_implicite: true
+    nom: "Volkswagen Golf 6"
+    marque: volkswagen
+    motif: '\bgolf\b'
+    exclure_motif: '\b(golf\s*(7|vii|8|viii|5|v|plus|sportsvan)|e-golf)\b'
+    annees: [2008, 2013]
+    prix_max_achat: 10000
+    prix_fr: {2008: 4800, 2009: 5300, 2010: 5900, 2011: 6400, 2012: 6900, 2013: 7300}
+    moteurs:
+      - {id: 1.4-80, nom: "1.4 80 ch", carburant: essence, kw: [59], annees: [2008, 2013], verdict: ok, delta_prix: -900, co2: 149, cv: 6}
+      - {id: 1.6-102, nom: "1.6 102 ch", carburant: essence, kw: [75], annees: [2008, 2010], verdict: ok, delta_prix: -700, co2: 166, cv: 7}
+      - {id: 1.2-tsi, nom: "1.2 TSI 85/105 ch (EA111)", carburant: essence, kw: [63, 77], annees: [2008, 2013], verdict: eviter, note: "tendeur de chaîne EA111"}
+      - {id: 1.4-tsi, nom: "1.4 TSI 122/160 ch", carburant: essence, kw: [90, 118], annees: [2008, 2013], verdict: eviter, note: "distribution et turbo fragiles"}
+      - {id: gti, nom: "GTI 2.0 TSI 211 ch", carburant: essence, kw: [155], annees: [2009, 2013], verdict: prudence, delta_prix: 2500, co2: 170, cv: 12, note: "vérifier consommation d'huile"}
+      - {id: 1.6-tdi, nom: "1.6 TDI 90/105 ch", carburant: diesel, kw: [66, 77], annees: [2009, 2013], verdict: ok, delta_prix: 0, co2: 119, cv: 5}
+      - {id: 2.0-tdi, nom: "2.0 TDI 110/140 ch", carburant: diesel, kw: [81, 103], annees: [2008, 2013], verdict: ok, delta_prix: 600, co2: 124, cv: 6}
+      - {id: gtd, nom: "GTD 2.0 TDI 170 ch", carburant: diesel, kw: [125], annees: [2009, 2013], verdict: ok, delta_prix: 1500, co2: 134, cv: 8}
+
+  golf7:
+    marque_implicite: true
+    nom: "Volkswagen Golf 7"
+    marque: volkswagen
+    motif: '\bgolf\b'
+    exclure_motif: '\b(golf\s*(6|vi|8|viii|plus|sportsvan)|e-golf|gte)\b'
+    annees: [2012, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2012: 8000, 2013: 8500, 2014: 9000, 2015: 10000, 2016: 11000, 2017: 12000, 2018: 13000, 2019: 14000, 2020: 15000}
+    moteurs:
+      - {id: 1.2-tsi, nom: "1.2 TSI 85/105/110 ch", carburant: essence, kw: [63, 77, 81], annees: [2012, 2018], verdict: ok, delta_prix: -300, co2: 113, cv: 5}
+      - {id: 1.0-tsi, nom: "1.0 TSI 110/115 ch", carburant: essence, kw: [81, 85], annees: [2015, 2020], verdict: ok, delta_prix: -100, co2: 104, cv: 5}
+      - {id: 1.4-tsi, nom: "1.4 TSI 122/125/140/150 ch", carburant: essence, kw: [90, 92, 103, 110], annees: [2012, 2018], verdict: ok, delta_prix: 300, co2: 116, cv: 6}
+      - {id: 1.5-tsi, nom: "1.5 TSI 130/150 ch", carburant: essence, kw: [96, 110], annees: [2017, 2020], verdict: prudence, delta_prix: 600, co2: 114, cv: 7, note: "à-coups à froid sur les premiers modèles"}
+      - {id: gti, nom: "GTI 220/230/245 ch", carburant: essence, kw: [162, 169, 180], annees: [2013, 2020], verdict: ok, delta_prix: 5000, co2: 139, cv: 13}
+      - {id: 1.6-tdi, nom: "1.6 TDI 90/105/110/115 ch", carburant: diesel, kw: [66, 77, 81, 85], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 99, cv: 5}
+      - {id: 2.0-tdi, nom: "2.0 TDI 150 ch", carburant: diesel, kw: [110], annees: [2012, 2020], verdict: ok, delta_prix: 1200, co2: 106, cv: 7}
+      - {id: gtd, nom: "GTD 184 ch", carburant: diesel, kw: [135], annees: [2013, 2020], verdict: ok, delta_prix: 2500, co2: 109, cv: 9}
+
+  classe_a:
+    nom: "Mercedes Classe A (W176)"
+    marque: mercedes
+    motif: '\b(a[\s-]?klasse|classe\s*a|a[\s-]?(160|180|200|220|250))\b'
+    exclure_motif: '\b(w177|w169|amg\s*a?\s*45)\b'
+    annees: [2012, 2018]
+    prix_max_achat: 10000
+    prix_fr: {2012: 9500, 2013: 10000, 2014: 11000, 2015: 12000, 2016: 13500, 2017: 15000, 2018: 16500}
+    moteurs:
+      - {id: a160, nom: "A 160 102 ch", carburant: essence, kw: [75], annees: [2012, 2018], verdict: ok, delta_prix: -800, co2: 128, cv: 6}
+      - {id: a180, nom: "A 180 122 ch", carburant: essence, kw: [90], annees: [2012, 2018], verdict: ok, delta_prix: 0, co2: 129, cv: 7}
+      - {id: a200, nom: "A 200 156 ch", carburant: essence, kw: [115], annees: [2012, 2018], verdict: ok, delta_prix: 800, co2: 133, cv: 8}
+      - {id: a250, nom: "A 250 211/218 ch", carburant: essence, kw: [155, 160], annees: [2012, 2018], verdict: prudence, delta_prix: 2500, co2: 148, cv: 12, note: "boîte 7G-DCT à vérifier"}
+      - {id: a160d, nom: "A 160 CDI/d 90 ch", carburant: diesel, kw: [66], annees: [2013, 2018], verdict: ok, delta_prix: -600, co2: 98, cv: 4}
+      - {id: a180d, nom: "A 180 CDI/d 109 ch", carburant: diesel, kw: [80], annees: [2012, 2018], verdict: prudence, delta_prix: 0, co2: 99, cv: 5, note: "moteur Renault 1.5 dCi : contrôler injection et préchauffage"}
+      - {id: a200d, nom: "A 200 CDI/d 136 ch", carburant: diesel, kw: [100], annees: [2012, 2018], verdict: ok, delta_prix: 1000, co2: 108, cv: 7, note: "factures EGR/FAP appréciées"}
+      - {id: a220d, nom: "A 220 CDI/d 170/177 ch", carburant: diesel, kw: [125, 130], annees: [2012, 2018], verdict: ok, delta_prix: 1500, co2: 112, cv: 9}
+
+  serie1:
+    nom: "BMW Série 1 (F20/F21)"
+    marque: bmw
+    motif: '\b(1er|s[ée]rie\s*1|11[4-8][id]|12[05][id]|m1[34]5i)\b'
+    exclure_motif: '\b(f40|e8[1278])\b'
+    annees: [2011, 2019]
+    prix_max_achat: 10000
+    prix_fr: {2011: 8500, 2012: 9000, 2013: 9800, 2014: 10500, 2015: 11000, 2016: 12500, 2017: 14000, 2018: 15500, 2019: 17000}
+    moteurs:
+      - {id: n13, nom: "114i/116i/118i/120i N13", carburant: essence, kw: [75, 100, 125], annees: [2011, 2014], verdict: eviter, note: "N13 : chaîne et encrassement"}
+      - {id: b38-116i, nom: "116i B38 109 ch", carburant: essence, kw: [80], annees: [2015, 2019], verdict: ok, delta_prix: -300, co2: 117, cv: 6}
+      - {id: b38-118i, nom: "118i B38 136 ch", carburant: essence, kw: [100], annees: [2015, 2019], verdict: ok, delta_prix: 500, co2: 118, cv: 7}
+      - {id: b48-120i, nom: "120i B48 184 ch", carburant: essence, kw: [135], annees: [2016, 2019], verdict: ok, delta_prix: 2500, co2: 133, cv: 10}
+      - {id: n47, nom: "114d/116d/118d/120d N47", carburant: diesel, kw: [70, 85, 105, 135], annees: [2011, 2014], verdict: eviter, note: "N47 : chaîne de distribution (casse fréquente)"}
+      - {id: b37-116d, nom: "116d B37 116 ch", carburant: diesel, kw: [85], annees: [2015, 2019], verdict: ok, delta_prix: 0, co2: 99, cv: 5}
+      - {id: b47-118d, nom: "118d B47 150 ch", carburant: diesel, kw: [110], annees: [2015, 2019], verdict: ok, delta_prix: 1500, co2: 104, cv: 7, note: "vérifier le rappel injecteurs"}
+      - {id: b47-120d, nom: "120d B47 190 ch", carburant: diesel, kw: [140], annees: [2015, 2019], verdict: ok, delta_prix: 2500, co2: 110, cv: 10, note: "vérifier le rappel injecteurs"}
+
+  # ---- Modèles ajoutés par Claude : bonne demande en France et écart de prix fréquent avec
+  # l'Allemagne. Mettre "actif: false" pour en désactiver un.
+
+  audi_a3:
+    nom: "Audi A3 (8V)"
+    marque: audi
+    motif: '\ba3\b'
+    exclure_motif: '\b(8p|8y|s3|rs3|e-tron|cabrio)\b'
+    annees: [2012, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2012: 10300, 2013: 11000, 2014: 11800, 2015: 12800, 2016: 13800, 2017: 15000, 2018: 16000, 2019: 17500, 2020: 19000}
+    moteurs:
+      - {id: 1.0-tfsi, nom: "1.0 TFSI 116 ch", carburant: essence, kw: [85], annees: [2016, 2020], verdict: ok, delta_prix: -300, co2: 105, cv: 6}
+      - {id: 1.2-tfsi, nom: "1.2 TFSI 105/110 ch", carburant: essence, kw: [77, 81], annees: [2012, 2016], verdict: ok, delta_prix: -500, co2: 114, cv: 6}
+      - {id: 1.4-tfsi, nom: "1.4 TFSI 122/125/140/150 ch", carburant: essence, kw: [90, 92, 103, 110], annees: [2012, 2018], verdict: ok, delta_prix: 0, co2: 116, cv: 7}
+      - {id: 1.6-tdi, nom: "1.6 TDI 105/110/116 ch", carburant: diesel, kw: [77, 81, 85], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 99, cv: 5}
+      - {id: 2.0-tdi, nom: "2.0 TDI 150 ch", carburant: diesel, kw: [110], annees: [2012, 2020], verdict: ok, delta_prix: 1500, co2: 108, cv: 8}
+
+  leon3:
+    nom: "Seat Leon 3"
+    marque: seat
+    marque_implicite: true
+    motif: '\bleon\b'
+    exclure_motif: '\b(leon\s*(4|iv|2|ii)|kl1|e-hybrid)\b'
+    annees: [2013, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2013: 7800, 2014: 8300, 2015: 9000, 2016: 9800, 2017: 10800, 2018: 11800, 2019: 12800, 2020: 13800}
+    moteurs:
+      - {id: 1.0-tsi, nom: "1.0 TSI 110/115 ch", carburant: essence, kw: [81, 85], annees: [2015, 2020], verdict: ok, delta_prix: -100, co2: 104, cv: 5}
+      - {id: 1.2-tsi, nom: "1.2 TSI 86/105/110 ch", carburant: essence, kw: [63, 77, 81], annees: [2013, 2018], verdict: ok, delta_prix: -300, co2: 114, cv: 5}
+      - {id: 1.4-tsi, nom: "1.4 TSI 122/125/140/150 ch", carburant: essence, kw: [90, 92, 103, 110], annees: [2013, 2018], verdict: ok, delta_prix: 200, co2: 119, cv: 6}
+      - {id: 1.6-tdi, nom: "1.6 TDI 90/105/110/115 ch", carburant: diesel, kw: [66, 77, 81, 85], annees: [2013, 2020], verdict: ok, delta_prix: 0, co2: 99, cv: 5}
+      - {id: 2.0-tdi, nom: "2.0 TDI 150/184 ch", carburant: diesel, kw: [110, 135], annees: [2013, 2020], verdict: ok, delta_prix: 1200, co2: 106, cv: 7}
+
+  octavia3:
+    nom: "Skoda Octavia 3"
+    marque: skoda
+    marque_implicite: true
+    motif: '\boctavia\b'
+    exclure_motif: '\b(octavia\s*(4|iv|2|ii)|nx|1z|rs\s*245|iv\b)\b'
+    annees: [2013, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2013: 8000, 2014: 8500, 2015: 9200, 2016: 10000, 2017: 11000, 2018: 12000, 2019: 13000, 2020: 14000}
+    moteurs:
+      - {id: 1.0-tsi, nom: "1.0 TSI 115 ch", carburant: essence, kw: [85], annees: [2017, 2020], verdict: ok, delta_prix: -100, co2: 106, cv: 5}
+      - {id: 1.2-tsi, nom: "1.2 TSI 86/105/110 ch", carburant: essence, kw: [63, 77, 81], annees: [2013, 2018], verdict: ok, delta_prix: -300, co2: 114, cv: 5}
+      - {id: 1.4-tsi, nom: "1.4 TSI 140/150 ch", carburant: essence, kw: [103, 110], annees: [2013, 2018], verdict: ok, delta_prix: 200, co2: 119, cv: 7}
+      - {id: 1.6-tdi, nom: "1.6 TDI 90/105/110/115 ch", carburant: diesel, kw: [66, 77, 81, 85], annees: [2013, 2020], verdict: ok, delta_prix: 0, co2: 99, cv: 5}
+      - {id: 2.0-tdi, nom: "2.0 TDI 150 ch", carburant: diesel, kw: [110], annees: [2013, 2020], verdict: ok, delta_prix: 1200, co2: 106, cv: 7}
+
+  yaris3_hybride:
+    nom: "Toyota Yaris 3 Hybride"
+    marque: toyota
+    marque_implicite: true
+    motif: '\byaris\b'
+    exclure_motif: '\b(yaris\s*cross|gr\s*yaris|yaris\s*(4|iv))\b'
+    annees: [2012, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2012: 7500, 2013: 8000, 2014: 8800, 2015: 9500, 2016: 10500, 2017: 11500, 2018: 12500, 2019: 13500, 2020: 14500}
+    moteurs:
+      - {id: hybride-100, nom: "1.5 Hybride 100 ch", carburant: hybride, kw: [55, 74], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 82, cv: 4, note: "très recherchée en France (Crit'Air 1)"}
+
+# Mots qui font rejeter une annonce (allemand, néerlandais, français).
+drapeaux_rouges:
+  - unfall
+  - unfallwagen
+  - unfallschaden
+  - motorschaden
+  - getriebeschaden
+  - totalschaden
+  - hagelschaden
+  - defekt
+  - bastler
+  - nicht fahrbereit
+  - ersatzteilspender
+  - export
+  - motor läuft unrund
+  - steuerkette (gerasselt|rasselt|defekt)
+  - schadeauto
+  - motorschade
+  - defect
+  - accidenté
+  - moteur hs
+  - pour pièces
+  - en panne
+
+# Signes positifs (bonus au score).
+signes_positifs:
+  Carnet d'entretien suivi: 'scheckheft|lückenlos|serviceheft|dealer onderhouden|carnet d.entretien'
+  Première main: '1\.?\s*hand|erste hand|1e eigenaar|première main|1ère main'
+  Km certifiés (NAP): '\bnap\b'
+  Contrôle technique récent: 't[üu]v neu|hu neu|apk nieuw|ct ok'
+  Distribution refaite: 'zahnriemen neu|distributie vervangen|courroie (de distribution )?neuve|distribution faite'
+  Garantie: 'garantie'
+
+# Options recherchées (bonus au score, et listées dans l'alerte).
+options:
+  GPS: 'navi|navigation|gps'
+  Clim auto: 'klimaautomatik|climatronic|clim(atisation)? auto|climate control'
+  Radar recul: 'pdc|einparkhilfe|parksensor|radar de recul|parkeersensor'
+  Caméra: 'rückfahrkamera|kamera|camera|caméra'
+  Sièges chauffants: 'sitzheizung|stoelverwarming|sièges chauffants'
+  Régulateur: 'tempomat|acc\b|abstandsregel|cruise|régulateur'
+  Phares LED/Xénon: 'xenon|bi-xenon|led-scheinwerfer|full led'
+  CarPlay: 'carplay|android auto|app-connect'
+  Finition haute: 'highline|r-line|gtd|gti|amg|m sport|m-sport|sport line|urban line|intens|initiale|gt line|allstar|sound|join'
+  Boîte auto: '\bdsg\b|(?<!klima)automatik|steptronic|edc|7g-dct|automaat|boîte auto'

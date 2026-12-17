@@ -1,0 +1,126 @@
+from datetime import date
+from email.message import EmailMessage
+from pathlib import Path
+
+import yaml
+
+from autoimport.catalog import Catalogue
+from autoimport.emails import annonces_depuis_message
+from autoimport.fees import malus_import, calculer_frais
+from autoimport.listing import Listing, completer
+from autoimport.pricing import BasePrixFR
+from autoimport.scoring import evaluer
+
+RACINE = Path(__file__).resolve().parent.parent
+CFG = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
+CAT = Catalogue()
+
+
+def mk(titre, texte, pays="DE", source="mobile.de"):
+    return completer(Listing(source=source, pays=pays, titre=titre, texte=texte, url="https://suchen.mobile.de/fahrzeuges/details.html?id=123456789"))
+
+
+def carte(titre, prix, ez, km, kw, carbu, extra=""):
+    return f"""<table><tr><td><a href="https://suchen.mobile.de/fahrzeuge/details.html?id={abs(hash(titre)) % 10**9}">
+      <img src="x.jpg"></a></td><td><a href="https://suchen.mobile.de/fahrzeuge/details.html?id={abs(hash(titre)) % 10**9}">{titre}</a>
+      <p>{prix} €</p><p>EZ {ez} · {km} km · {kw} kW ({round(kw*1.36)} PS) · {carbu}</p><p>{extra}</p></td></tr></table>"""
+
+
+def email_mobile(cartes):
+    m = EmailMessage()
+    m["From"] = "Suchauftrag <noreply@service.mobile.de>"
+    m["Subject"] = "Neue Angebote für Ihre Suche"
+    m.set_content("voir version html")
+    m.add_alternative("<html><body><h1>Neue Fahrzeuge</h1>" + "".join(cartes) +
+                      '<a href="https://mobile.de/abmelden">Abmelden</a></body></html>', subtype="html")
+    return m
+
+
+def test_extraction_champs():
+    l = mk("VW Golf 1.6 TDI Comfortline", "7.490 € EZ 05/2016 · 142.000 km · 81 kW (110 PS) · Diesel · Schaltgetriebe")
+    assert (l.prix, l.km, l.annee, l.kw, l.carburant, l.boite) == (7490, 142000, 2016, 81, "diesel", "manuelle")
+
+
+def test_identification_moteurs():
+    g7 = CAT.identifier(mk("VW Golf 1.6 TDI", "EZ 05/2016 81 kW Diesel"))
+    assert g7.modele_id == "golf7" and g7.moteur["id"] == "1.6-tdi" and g7.moteur["verdict"] == "ok"
+    g6 = CAT.identifier(mk("VW Golf VI 1.4 TSI", "EZ 05/2011 90 kW Benzin"))
+    assert g6.modele_id == "golf6" and g6.moteur["verdict"] == "eviter"
+    bmw = CAT.identifier(mk("BMW 118d Advantage", "EZ 03/2013 105 kW Diesel"))
+    assert bmw.modele_id == "serie1" and bmw.moteur["id"] == "n47"
+    bmw2 = CAT.identifier(mk("BMW 116d Sport Line", "EZ 03/2017 85 kW Diesel"))
+    assert bmw2.moteur["id"] == "b37-116d"
+    clio = CAT.identifier(mk("Renault Clio IV TCe 120 EDC", "EZ 2015 87 kW Benzin", source="autoscout24.de"))
+    assert clio.modele_id == "clio4" and clio.moteur["verdict"] == "eviter"
+    a = CAT.identifier(mk("Mercedes-Benz A 180 CDI Urban", "EZ 06/2014 80 kW Diesel"))
+    assert a.modele_id == "classe_a" and a.moteur["id"] == "a180d"
+    polo = CAT.identifier(mk("VW Polo 1.2 TSI Highline", "EZ 2016 66 kW Benzin"))
+    assert polo.moteur["id"] == "1.2-tsi-ea211"
+    assert CAT.identifier(mk("VW Polo 1.2 TSI", "EZ 2012 77 kW Benzin")).moteur["verdict"] == "eviter"
+
+
+def test_drapeaux_rouges():
+    a = CAT.analyser_texte(mk("Golf", "Motorschaden, nur Export"))
+    assert "motorschaden" in a.drapeaux and "export" in a.drapeaux
+    b = CAT.analyser_texte(mk("Golf", "unfallfrei, kein Unfall, Scheckheft gepflegt, Navi, Sitzheizung"))
+    assert b.drapeaux == [] and "Carnet d'entretien suivi" in b.positifs and "GPS" in b.options
+
+
+def test_malus():
+    assert malus_import(160, 2014) == 0                        # avant 2015 : rien
+    assert malus_import(99, 2016) == 0                         # sous le seuil
+    assert 0 < malus_import(150, 2017, aujourd_hui=date(2026, 12, 1)) < 1373
+
+
+def test_frais_drancy():
+    mot = {"cv": 5, "co2": 99}
+    f = calculer_frais(CFG, "DE", mot, 2016)
+    assert f.lignes["Carte grise (5 CV)"] == round(5 * 54.95 + 13.76)
+    assert 1200 < f.total < 1800
+
+
+def test_email_bout_en_bout(tmp_path):
+    msg = email_mobile([
+        carte("VW Golf 1.6 TDI Comfortline", "7.490", "05/2016", "142.000", 81, "Diesel", "Scheckheft, Navi, PDC, unfallfrei"),
+        carte("VW Golf 1.4 TSI Highline", "5.990", "04/2011", "120.000", 90, "Benzin"),
+        carte("BMW 116d", "9.900", "02/2017", "180.000", 85, "Diesel"),
+        carte("Renault Clio 1.5 dCi 90", "4.200", "06/2016", "110.000", 66, "Diesel", "Motorschaden"),
+    ])
+    source, annonces = annonces_depuis_message(msg)
+    assert source == "mobile.de" and len(annonces) == 4
+    base = BasePrixFR(tmp_path / "p.csv")
+    evs = {a.titre: evaluer(a, CAT, CFG, base) for a in annonces}
+    golf = evs["VW Golf 1.6 TDI Comfortline"]
+    assert golf.retenue, golf.raisons_rejet
+    assert golf.marge > 500 and "GPS" in golf.analyse.options
+    assert not evs["VW Golf 1.4 TSI Highline"].retenue
+    assert not evs["BMW 116d"].retenue                       # 180 000 km
+    assert not evs["Renault Clio 1.5 dCi 90"].retenue        # drapeau rouge
+
+
+def test_base_prix_prend_le_relais(tmp_path):
+    from autoimport.pricing import estimer
+    base = BasePrixFR(tmp_path / "p.csv")
+    m = CAT.modeles["golf7"]
+    mot = next(x for x in m["moteurs"] if x["id"] == "1.6-tdi")
+    depart = estimer(CAT.cfg, base, "golf7", m, mot, 2016, 130000)
+    for i in range(6):
+        base.ajouter("golf7", "1.6-tdi", 2016, 130000, 9000 + i * 100, "leboncoin", f"u{i}")
+    marche = estimer(CAT.cfg, base, "golf7", m, mot, 2016, 130000)
+    assert depart.methode == "estimation de départ"
+    assert marche.methode.startswith("marché") and 9000 <= marche.prix <= 9600
+
+
+def test_klimaautomatik_nest_pas_une_boite_auto():
+    l = mk("VW Polo 1.4 TDI", "EZ 2016 66 kW Diesel Klimaautomatik Schaltgetriebe")
+    assert l.boite == "manuelle"
+    assert "Boîte auto" not in CAT.analyser_texte(l).options
+
+
+def test_modeles_ajoutes():
+    y = CAT.identifier(mk("Toyota Yaris 1.5 Hybrid Comfort", "EZ 2016 74 kW Hybrid (Benzin/Elektro)"))
+    assert y.modele_id == "yaris3_hybride" and y.moteur["verdict"] == "ok"
+    o = CAT.identifier(mk("Skoda Octavia Combi 1.6 TDI", "EZ 2016 81 kW Diesel"))
+    assert o.modele_id == "octavia3" and o.moteur["id"] == "1.6-tdi"
+    a = CAT.identifier(mk("Audi A3 Sportback 2.0 TDI", "EZ 2014 110 kW Diesel"))
+    assert a.modele_id == "audi_a3"

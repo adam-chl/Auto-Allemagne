@@ -1,0 +1,32 @@
+# Réglages d'Adam. Modifiable à tout moment, le programme relit ce fichier à chaque passage.
+
+acheteur:
+  statut: particulier          # particulier | pro (pro : TVA sur marge, plaques W garage… pas encore géré)
+  ville: Drancy
+  prix_cheval_fiscal: 54.95    # Île-de-France 2026
+  taxes_fixes_carte_grise: 13.76  # taxe de gestion 11 € + acheminement 2,76 €
+
+criteres:
+  km_max: 170000
+  marge_min: 500               # gain net minimum en € pour recevoir une alerte
+  prix_max_achat: 10000        # plafond global (chaque modèle peut avoir un plafond plus bas)
+  garder_prudence: true        # garder les moteurs "prudence" (avec un avertissement)
+
+revente:
+  decote_negociation: 0.05     # on suppose que tu revends 5 % sous le prix moyen affiché en France
+
+# Frais d'import quand tu vas chercher la voiture toi-même.
+frais:
+  par_pays:
+    DE: {trajet_aller: 120, plaques_transit_assurance: 200, distance_retour_km: 800}
+    NL: {trajet_aller: 80,  plaques_transit_assurance: 150, distance_retour_km: 450}
+    BE: {trajet_aller: 50,  plaques_transit_assurance: 150, distance_retour_km: 300}
+  carburant_peages_par_km: 0.11
+  coc: 150                     # certificat de conformité (0 si l'annonce dit qu'il est fourni)
+  controle_technique: 80       # obligatoire pour une voiture de plus de 4 ans
+  preparation: 100             # nettoyage, petits frais avant revente
+  imprevus: 300                # réserve pour imprévus
+
+alertes:
+  telegram: true
+  max_par_passage: 20          # évite d'inonder Telegram
