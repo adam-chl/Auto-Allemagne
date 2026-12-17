@@ -2,7 +2,6 @@
 
 acheteur:
   statut: particulier          # particulier | pro (pro : TVA sur marge, plaques W garage… pas encore géré)
-  ville: Drancy
   prix_cheval_fiscal: 54.95    # Île-de-France 2026
   taxes_fixes_carte_grise: 13.76  # taxe de gestion 11 € + acheminement 2,76 €
 
