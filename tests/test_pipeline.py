@@ -76,7 +76,7 @@ def test_frais_drancy():
     mot = {"cv": 5, "co2": 99}
     f = calculer_frais(CFG, "DE", mot, 2016)
     assert f.lignes["Carte grise (5 CV)"] == round(5 * 54.95 + 13.76)
-    assert 1200 < f.total < 1800
+    assert 900 < f.total < 1300
 
 
 def test_email_bout_en_bout(tmp_path):
