@@ -21,10 +21,10 @@ frais:
     NL: {trajet_aller: 80,  plaques_transit_assurance: 150, distance_retour_km: 450}
     BE: {trajet_aller: 50,  plaques_transit_assurance: 150, distance_retour_km: 300}
   carburant_peages_par_km: 0.11
-  coc: 150                     # certificat de conformité (0 si l'annonce dit qu'il est fourni)
+  coc: 100                     # certificat de conformité (0 si l'annonce dit qu'il est fourni)
   controle_technique: 80       # obligatoire pour une voiture de plus de 4 ans
-  preparation: 100             # nettoyage, petits frais avant revente
-  imprevus: 300                # réserve pour imprévus
+  preparation: 50              # nettoyage avant revente
+  imprevus: 100                # petite réserve pour imprévus
 
 alertes:
   telegram: true
