@@ -23,6 +23,18 @@
   .warn { color:var(--warn); font-size:13px; }
   details { font-size:13px; color:var(--mut); }
   a { color:var(--acc); }
+  .onglets { display:flex; gap:6px; max-width:1100px; margin:auto; padding:0 16px 8px; }
+  .onglets button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--txt); cursor:pointer; }
+  .onglets button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  section.etude { max-width:1100px; margin:auto; padding:0 16px 40px; }
+  section.etude h2 { font-size:18px; margin:24px 0 8px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+  ul.an { margin:4px 0 0; padding-left:18px; font-size:13px; }
+  .alerte { color:#b91c1c; font-size:13px; font-weight:600; }
+  .scroll { overflow-x:auto; }
   .vide { grid-column:1/-1; text-align:center; color:var(--mut); padding:40px; }
 </style>
 </head>
@@ -31,6 +43,8 @@
   <h1>Annonces import auto</h1>
   <div class="mut" id="meta">Chargement…</div>
 </header>
+<div class="onglets"><button id="t-alertes" class="on">Alertes</button><button id="t-etude">Étude du marché</button></div>
+<div id="v-alertes">
 <div class="filtres">
   <select id="f-modele"><option value="">Tous les modèles</option></select>
   <select id="f-pays"><option value="">Tous les pays</option><option>DE</option><option>NL</option><option>BE</option></select>
@@ -43,6 +57,20 @@
   </select>
 </div>
 <main id="liste"></main>
+</div>
+<section class="etude" id="v-etude" hidden>
+  <div class="mut" id="e-date"></div>
+  <h2>Méthode</h2><ul id="e-methode" class="mut"></ul>
+  <h2>Écart de prix France / étranger par moteur</h2>
+  <div class="scroll"><table id="e-marche"></table></div>
+  <h2 id="e-titre-imp">Voitures à importer</h2>
+  <div class="filtres" style="padding:0 0 12px"><select id="e-modele"><option value="">Tous les modèles</option></select>
+    <label class="mut"><input type="checkbox" id="e-suspect"> masquer les prix suspects</label></div>
+  <div class="grille" id="e-imp"></div>
+  <h2 id="e-titre-fr">Bonnes affaires en France</h2>
+  <div class="grille" id="e-fr"></div>
+  <h2>Annonces écartées</h2><div class="mut" id="e-rejets"></div>
+</section>
 <script>
 const DRAP = {DE:"🇩🇪", NL:"🇳🇱", BE:"🇧🇪", FR:"🇫🇷"};
 const eur = n => (n ?? 0).toLocaleString("fr-FR") + " €";
@@ -72,6 +100,52 @@ function rendre() {
       ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Voir l'annonce sur ${esc(d.source)}</a>` : ""}
     </div>`).join("");
 }
+
+function carteEtude(d) {
+  return `<div class="c">
+    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}</span></div>
+    <div>${esc(d.moteur)} · ${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + esc(d.boite) : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
+    <div class="mut" style="font-size:13px">${esc(d.titre)}</div>
+    <div class="row"><span>Prix ${eur(d.prix)}</span><span>Revente ${eur(d.revente)}</span></div>
+    <div class="row"><span class="marge">+${eur(d.marge)}</span><span class="mut">note ${d.note}/10</span></div>
+    ${d.alerte ? `<div class="alerte">⚠️ ${esc(d.alerte)}</div>` : ""}
+    <ul class="an">${(d.analyse || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+    <details><summary>Frais ${eur(d.frais_total)} · prix FR ${eur(d.prix_fr_estime)} (${esc(d.methode_prix)})</summary>
+      ${Object.entries(d.frais || {}).map(([k, v]) => `${esc(k)} : ${eur(v)}`).join("<br>")}</details>
+    ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Retrouver l'annonce sur ${esc(d.source)}</a>` : ""}
+  </div>`;
+}
+let etude = null;
+function rendreEtude() {
+  if (!etude) return;
+  const m = document.getElementById("e-modele").value, sus = document.getElementById("e-suspect").checked;
+  const imp = etude.importables.filter(d => (!m || d.modele === m) && !(sus && d.alerte));
+  document.getElementById("e-titre-imp").textContent = `Voitures à importer (${imp.length})`;
+  document.getElementById("e-imp").innerHTML = imp.map(carteEtude).join("") || '<div class="vide">Aucune.</div>';
+}
+fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
+  etude = j;
+  document.getElementById("e-date").textContent = "Étude du " + new Date(j.date).toLocaleDateString("fr-FR", {dateStyle: "long"});
+  document.getElementById("e-methode").innerHTML = j.methode.map(x => `<li>${esc(x)}</li>`).join("");
+  document.getElementById("e-marche").innerHTML = `<tr><th>Modèle</th><th>Moteur</th><th class="n">Prix FR médian</th><th class="n">Année / km FR</th><th class="n">Prix étranger médian</th><th class="n">Année / km étranger</th><th class="n">Écart</th></tr>` +
+    j.marche.map(x => `<tr><td>${esc(x.modele)}</td><td>${esc(x.moteur)}</td><td class="n">${eur(x.prix_fr)} <span class="mut">(${x.n_fr})</span></td><td class="n">${Math.round(x.annee_fr)} · ${Math.round(x.km_fr/1000)}k</td><td class="n">${eur(x.prix_etr)} <span class="mut">(${x.n_etr})</span></td><td class="n">${Math.round(x.annee_etr)} · ${Math.round(x.km_etr/1000)}k</td><td class="n"><b>${x.ecart} %</b></td></tr>`).join("");
+  const sel = document.getElementById("e-modele");
+  [...new Set(j.importables.map(d => d.modele))].sort().forEach(x => sel.add(new Option(x, x)));
+  document.getElementById("e-titre-fr").textContent = `Bonnes affaires en France (${j.bonnes_affaires_fr.length})`;
+  document.getElementById("e-fr").innerHTML = j.bonnes_affaires_fr.map(carteEtude).join("") || '<div class="vide">Aucune.</div>';
+  document.getElementById("e-rejets").textContent = Object.entries(j.rejets).map(([k, v]) => `${k} : ${v}`).join(" · ");
+  rendreEtude();
+}).catch(() => {});
+["e-modele", "e-suspect"].forEach(id => document.getElementById(id).addEventListener("input", rendreEtude));
+function onglet(e) {
+  const et = e === "etude";
+  document.getElementById("v-etude").hidden = !et; document.getElementById("v-alertes").hidden = et;
+  document.getElementById("t-etude").classList.toggle("on", et); document.getElementById("t-alertes").classList.toggle("on", !et);
+  history.replaceState(null, "", et ? "#etude" : "#");
+}
+document.getElementById("t-etude").onclick = () => onglet("etude");
+document.getElementById("t-alertes").onclick = () => onglet("alertes");
+if (location.hash === "#etude") onglet("etude");
 
 fetch("annonces.json", {cache: "no-store"}).then(r => r.json()).then(j => {
   data = j.annonces || [];

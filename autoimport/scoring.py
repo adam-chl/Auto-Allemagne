@@ -45,7 +45,7 @@ class Evaluation:
         }
 
 
-def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR) -> Evaluation:
+def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, **opts_prix) -> Evaluation:
     ev = Evaluation(l, retenue=False)
     crit = cfg["criteres"]
     ident = cat.identifier(l)
@@ -81,9 +81,9 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR) -> Evaluati
     if ev.raisons_rejet:
         return ev
 
-    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km)
+    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km, **opts_prix)
     if est is None:
-        ev.raisons_rejet.append("pas de prix France pour cette année")
+        ev.raisons_rejet.append("pas assez de prix France comparables")
         return ev
     ev.estimation = est
     ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"]), -1))

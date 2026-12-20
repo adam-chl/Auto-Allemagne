@@ -56,15 +56,16 @@ class BasePrixFR:
             w.writeheader()
             w.writerows(self.lignes)
 
-    def comparables(self, modele: str, moteur: str, annee: int) -> list[dict]:
+    def comparables(self, modele: str, moteur: str, annee: int, fenetre: int = 1) -> list[dict]:
         limite = (date.today() - timedelta(days=FENETRE_JOURS)).isoformat()
         return [l for l in self.lignes
                 if l["modele"] == modele and l["moteur"] == moteur and l["date"] >= limite
-                and abs(int(l["annee"]) - annee) <= 1 and l["km"]]
+                and abs(int(l["annee"]) - annee) <= fenetre and l["km"]]
 
 
 def estimer(cat_cfg: dict, base: BasePrixFR, modele_id: str, modele: dict, moteur: dict,
-            annee: int, km: int | None) -> Estimation | None:
+            annee: int, km: int | None, fenetre: int = 1, min_comp: int = MIN_COMPARABLES,
+            sans_depart: bool = False) -> Estimation | None:
     km_ref = cat_cfg["km_reference"]
     d10 = cat_cfg["decote_par_10000km"]
     bmax = cat_cfg["bonus_km_max"]
@@ -73,7 +74,7 @@ def estimer(cat_cfg: dict, base: BasePrixFR, modele_id: str, modele: dict, moteu
     if annee in modele["prix_fr"]:
         seed = ajuster_km(modele["prix_fr"][annee] + moteur.get("delta_prix", 0), km, km_ref, d10, bmax)
 
-    comps = base.comparables(modele_id, moteur["id"], annee)
+    comps = base.comparables(modele_id, moteur["id"], annee, fenetre)
     marche = None
     if comps:
         # ramène chaque annonce à l'année et au km de la voiture évaluée
@@ -87,8 +88,10 @@ def estimer(cat_cfg: dict, base: BasePrixFR, modele_id: str, modele: dict, moteu
         marche = statistics.median(valeurs)
 
     n = len(comps)
-    if marche is not None and n >= MIN_COMPARABLES:
+    if marche is not None and n >= min_comp:
         return Estimation(int(round(marche, -1)), f"marché ({n} annonces FR)", n)
+    if sans_depart:
+        return None
     if marche is not None and seed is not None:
         poids = n / MIN_COMPARABLES
         return Estimation(int(round(seed * (1 - poids) + marche * poids, -1)), f"mixte ({n} annonces FR)", n)
