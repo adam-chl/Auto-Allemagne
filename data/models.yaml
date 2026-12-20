@@ -241,6 +241,11 @@ finitions:
 
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
 drapeaux_rouges:
+  - témoins?
+  - voyants?
+  - warnlampe
+  - kontrollleuchte
+  - lampje
   - unfall
   - unfallwagen
   - unfallschaden

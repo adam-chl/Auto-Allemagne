@@ -1,9 +1,10 @@
 {
- "date": "2026-12-20T17:52+00:00",
+ "date": "2026-12-20T18:01+00:00",
  "methode": [
   "261 annonces relevées en Allemagne, Belgique et Pays-Bas (AutoScout24, Marktplaats, 2dehands) et 292 en France (AutoScout24.fr, La Centrale), le 20 décembre 2026. mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils ne sont pas dans l'étude, mais tes alertes email les couvrent.",
   "Sur Marktplaats et 2dehands, aucune annonce n'est rentable : les particuliers néerlandais et belges affichent des prix proches des prix français. L'Allemagne reste la meilleure source.",
-  "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus.",
+  "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
+  "Trajet : estimation rapide depuis Drancy (distance à vol d'oiseau × 1,25, 90 km/h de moyenne, pause comprise au-delà de 400 km). Compte environ 30 min de plus aux heures de pointe.",
   "Revente : chaque modèle est noté facile, correcte ou lente selon la demande en France. Pour une revente correcte ou lente, 3 % ou 7 % de plus sont retirés du prix de revente, car un modèle qui se vend mal se vend sous le prix affiché dans les annonces.",
   "Prix de revente France : médiane d'au moins 3 annonces françaises comparables (même moteur, année ±3), ajustée à l'année et au kilométrage. Les prix des pros sont réduits de 8 % pour estimer une vente entre particuliers, puis 5 % de négociation sont retirés.",
   "Écart du tableau : pour chaque annonce étrangère, son prix comparé au prix France estimé pour la même année et le même kilométrage (médiane). C'est la décote réelle à l'achat à l'étranger.",
@@ -12,11 +13,11 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 106,
-  "carrosserie ou usage exclu": 37,
-  "drapeau rouge": 19,
-  "pas assez de prix France": 17,
+  "marge insuffisante": 94,
+  "carrosserie ou usage exclu": 57,
+  "drapeau rouge": 18,
   "prix au-dessus du plafond": 16,
+  "pas assez de prix France": 14,
   "kilométrage trop élevé": 4,
   "modèle non surveillé": 3,
   "moteur non reconnu": 3,
@@ -83,15 +84,15 @@
    "modele": "Mercedes Classe A (W176)",
    "moteur": "A 180 CDI/d 109 ch",
    "n_fr": 20,
-   "n_etr": 4,
+   "n_etr": 3,
    "prix_fr": 11900.0,
    "annee_fr": 2016.0,
    "km_fr": 115000.0,
-   "prix_etr": 7500.0,
-   "annee_etr": 2013.5,
-   "km_etr": 148000.0,
+   "prix_etr": 7440,
+   "annee_etr": 2014,
+   "km_etr": 150000,
    "ecart": 23,
-   "n_ratio": 4
+   "n_ratio": 3
   },
   {
    "modele": "Volkswagen Polo 5",
@@ -110,16 +111,16 @@
   {
    "modele": "Renault Clio 4",
    "moteur": "1.5 dCi 75/90/110 ch",
-   "n_fr": 25,
+   "n_fr": 23,
    "n_etr": 19,
-   "prix_fr": 6890,
+   "prix_fr": 7350,
    "annee_fr": 2018,
-   "km_fr": 125000,
+   "km_fr": 123000,
    "prix_etr": 5490,
    "annee_etr": 2016,
    "km_etr": 145000,
-   "ecart": 19,
-   "n_ratio": 12
+   "ecart": 17,
+   "n_ratio": 4
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -138,16 +139,16 @@
   {
    "modele": "Volkswagen Golf 7",
    "moteur": "1.6 TDI 90/105/110/115 ch",
-   "n_fr": 18,
+   "n_fr": 17,
    "n_etr": 23,
-   "prix_fr": 9380.0,
-   "annee_fr": 2016.0,
-   "km_fr": 132000.0,
+   "prix_fr": 9560,
+   "annee_fr": 2016,
+   "km_fr": 135000,
    "prix_etr": 7790,
    "annee_etr": 2016,
    "km_etr": 154000,
-   "ecart": 12,
-   "n_ratio": 15
+   "ecart": 13,
+   "n_ratio": 12
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -194,11 +195,11 @@
   {
    "modele": "Toyota Auris Hybride",
    "moteur": "1.8 Hybride 136 ch",
-   "n_fr": 15,
+   "n_fr": 14,
    "n_etr": 7,
-   "prix_fr": 12500,
-   "annee_fr": 2016,
-   "km_fr": 125000,
+   "prix_fr": 12640.0,
+   "annee_fr": 2016.0,
+   "km_fr": 120000.0,
    "prix_etr": 9900,
    "annee_etr": 2014,
    "km_etr": 156000,
@@ -221,66 +222,6 @@
   }
  ],
  "importables": [
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Volkswagen Golf 7 Allstar 1.6 TDI",
-   "url": "https://www.autoscout24.com/lst/volkswagen/golf?atype=C&cy=B&fregfrom=2016&fregto=2016&pricefrom=5350&priceto=5350&kmfrom=139300&kmto=140300",
-   "prix": 5350,
-   "km": 139800,
-   "annee": 2016,
-   "kw": 81,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Volkswagen Golf 7 Allstar 1.6 TDI · Anvers",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "cle": "79ffbf0c392fd928",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.6 TDI 90/105/110/115 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 9430,
-   "methode_prix": "marché (18 annonces FR)",
-   "revente": 8960,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 289,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 852,
-   "marge": 2758,
-   "note": 7.9,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Allstar",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Anvers",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
-    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
-    "Prix 31 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Équipements repérés : Finition haute.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "mediane_etranger": 7750
-  },
   {
    "source": "AutoScout24",
    "pays": "DE",
@@ -327,6 +268,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Laatzen",
+   "trajet": {
+    "km": 800,
+    "heures": 9.4,
+    "texte": "≈ 9 h 23 (800 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -384,6 +330,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Köln",
+   "trajet": {
+    "km": 490,
+    "heures": 5.9,
+    "texte": "≈ 5 h 57 (490 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 17 000 km par an en moyenne.",
@@ -441,6 +392,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Lahr",
+   "trajet": {
+    "km": 500,
+    "heures": 6.1,
+    "texte": "≈ 6 h 03 (500 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 10 000 km par an en moyenne.",
@@ -497,6 +453,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Mönchengladbach",
+   "trajet": {
+    "km": 480,
+    "heures": 5.8,
+    "texte": "≈ 5 h 50 (480 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 11 000 km par an en moyenne.",
@@ -554,6 +515,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Waiblingen",
+   "trajet": {
+    "km": 630,
+    "heures": 7.5,
+    "texte": "≈ 7 h 30 (630 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 12 000 km par an en moyenne.",
@@ -612,6 +578,11 @@
     "Demande correcte en France : compte quelques semaines pour vendre."
    ],
    "ville": "Ruhstorf",
+   "trajet": {
+    "km": 940,
+    "heures": 10.9,
+    "texte": "≈ 10 h 57 (940 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 18 000 km par an en moyenne.",
@@ -622,63 +593,6 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": 5450
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Mercedes-Benz A 180 1.5 diesel Témoins ABS et airbag",
-   "url": "https://www.autoscout24.com/lst/mercedes-benz/a-klasse?atype=C&cy=B&fregfrom=2013&fregto=2013&pricefrom=7990&priceto=7990&kmfrom=76725&kmto=77725",
-   "prix": 7990,
-   "km": 77225,
-   "annee": 2013,
-   "kw": 80,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Mercedes-Benz A 180 1.5 diesel Témoins ABS et airbag · Machelen",
-   "vendeur": "pro",
-   "recu_le": "",
-   "cle": "bafc6cdc05c1742e",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Mercedes Classe A (W176)",
-   "moteur": "A 180 CDI/d 109 ch",
-   "verdict_moteur": "prudence",
-   "note_moteur": "moteur Renault 1.5 dCi : contrôler injection et préchauffage",
-   "prix_fr_estime": 11610,
-   "methode_prix": "marché (11 annonces FR)",
-   "revente": 11030,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 289,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 852,
-   "marge": 2188,
-   "note": 6.9,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Machelen",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage faible : 6 000 km par an en moyenne.",
-    "Moteur A 180 CDI/d 109 ch : à surveiller (moteur Renault 1.5 dCi : contrôler injection et préchauffage).",
-    "Moteur Renault 1.5 dCi : faire contrôler injecteurs et bougies de préchauffage.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "mediane_etranger": 7498
   },
   {
    "source": "AutoScout24",
@@ -726,6 +640,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Zaventem",
+   "trajet": {
+    "km": 330,
+    "heures": 3.7,
+    "texte": "≈ 3 h 40 (330 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 17 000 km par an en moyenne.",
@@ -783,6 +702,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Euskirchen",
+   "trajet": {
+    "km": 460,
+    "heures": 5.6,
+    "texte": "≈ 5 h 37 (460 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 20 000 km par an en moyenne.",
@@ -840,6 +764,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Wasserburg",
+   "trajet": {
+    "km": 910,
+    "heures": 10.6,
+    "texte": "≈ 10 h 37 (910 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 12 000 km par an en moyenne.",
@@ -899,6 +828,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bonn",
+   "trajet": {
+    "km": 490,
+    "heures": 5.9,
+    "texte": "≈ 5 h 57 (490 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 13 000 km par an en moyenne.",
@@ -960,6 +894,11 @@
     "Boîte automatique : très recherchée en France."
    ],
    "ville": "Ludwigshafen",
+   "trajet": {
+    "km": 550,
+    "heures": 6.6,
+    "texte": "≈ 6 h 37 (550 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 17 000 km par an en moyenne.",
@@ -1019,6 +958,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Waiblingen",
+   "trajet": {
+    "km": 630,
+    "heures": 7.5,
+    "texte": "≈ 7 h 30 (630 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 13 000 km par an en moyenne.",
@@ -1080,6 +1024,7 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Lengloh",
+   "trajet": null,
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -1138,6 +1083,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Remseck am Neckar",
+   "trajet": {
+    "km": 620,
+    "heures": 7.4,
+    "texte": "≈ 7 h 23 (620 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 11 000 km par an en moyenne.",
@@ -1194,6 +1144,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Fulda",
+   "trajet": {
+    "km": 690,
+    "heures": 8.2,
+    "texte": "≈ 8 h 10 (690 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 13 000 km par an en moyenne.",
@@ -1251,6 +1206,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Ilmmünster",
+   "trajet": {
+    "km": 830,
+    "heures": 9.7,
+    "texte": "≈ 9 h 43 (830 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -1307,6 +1267,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Mittelangeln",
+   "trajet": {
+    "km": 1010,
+    "heures": 11.7,
+    "texte": "≈ 11 h 43 (1010 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 11 000 km par an en moyenne.",
@@ -1363,6 +1328,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Wülfrath",
+   "trajet": {
+    "km": 520,
+    "heures": 6.3,
+    "texte": "≈ 6 h 17 (520 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage élevé : 20 000 km par an en moyenne.",
@@ -1373,6 +1343,68 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": 7900
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "BE",
+   "titre": "Volkswagen Golf 1.6 CR TDi Trendline BlueMotion DPF",
+   "url": "https://www.autoscout24.com/lst/volkswagen/golf?atype=C&cy=B&fregfrom=2015&fregto=2015&pricefrom=5500&priceto=5500&kmfrom=166500&kmto=167500",
+   "prix": 5500,
+   "km": 167000,
+   "annee": 2015,
+   "kw": 77,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Golf 1.6 CR TDi Trendline BlueMotion DPF · Middelkerke",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "cle": "6b8c0fe967fde0ec",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.6 TDI 90/105/110/115 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 8160,
+   "methode_prix": "marché (16 annonces FR)",
+   "revente": 7750,
+   "frais": {
+    "Trajet aller": 50,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 33,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 852,
+   "marge": 1398,
+   "note": 5.1,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Trendline",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Middelkerke",
+   "trajet": {
+    "km": 320,
+    "heures": 3.6,
+    "texte": "≈ 3 h 33 (320 km)"
+   },
+   "lien_direct": false,
+   "analyse": [
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
+    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
+    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
+   ],
+   "mediane_etranger": 7674
   },
   {
    "source": "AutoScout24",
@@ -1420,6 +1452,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Andrimont",
+   "trajet": {
+    "km": 390,
+    "heures": 4.3,
+    "texte": "≈ 4 h 20 (390 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 19 000 km par an en moyenne.",
@@ -1476,6 +1513,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Tielt",
+   "trajet": {
+    "km": 300,
+    "heures": 3.3,
+    "texte": "≈ 3 h 20 (300 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -1486,63 +1528,6 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "mediane_etranger": 6075
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Volkswagen Golf 1.6 CR TDi Trendline BlueMotion DPF",
-   "url": "https://www.autoscout24.com/lst/volkswagen/golf?atype=C&cy=B&fregfrom=2015&fregto=2015&pricefrom=5500&priceto=5500&kmfrom=166500&kmto=167500",
-   "prix": 5500,
-   "km": 167000,
-   "annee": 2015,
-   "kw": 77,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Volkswagen Golf 1.6 CR TDi Trendline BlueMotion DPF · Middelkerke",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "cle": "6b8c0fe967fde0ec",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.6 TDI 90/105/110/115 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 8110,
-   "methode_prix": "marché (17 annonces FR)",
-   "revente": 7700,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 289,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 852,
-   "marge": 1348,
-   "note": 5.0,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Trendline",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Middelkerke",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
-    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
-    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "mediane_etranger": 7674
   },
   {
    "source": "AutoScout24",
@@ -1590,6 +1575,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "München",
+   "trajet": {
+    "km": 850,
+    "heures": 9.9,
+    "texte": "≈ 9 h 57 (850 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 17 000 km par an en moyenne.",
@@ -1646,6 +1636,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Zeist",
+   "trajet": {
+    "km": 500,
+    "heures": 6.1,
+    "texte": "≈ 6 h 03 (500 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -1705,6 +1700,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bottrop",
+   "trajet": {
+    "km": 540,
+    "heures": 6.5,
+    "texte": "≈ 6 h 30 (540 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -1716,6 +1716,68 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": 6320
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "DE",
+   "titre": "Renault Clio dCi 75 Stop",
+   "url": "https://www.autoscout24.com/lst/renault/clio?atype=C&cy=D&fregfrom=2016&fregto=2016&pricefrom=3500&priceto=3500&kmfrom=143500&kmto=144500",
+   "prix": 3500,
+   "km": 144000,
+   "annee": 2016,
+   "kw": 55,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Renault Clio dCi 75 Stop · Uetze",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "cle": "ff6fcc1155121ff2",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Clio 4",
+   "moteur": "1.5 dCi 75/90/110 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "faire contrôler les injecteurs",
+   "prix_fr_estime": 6030,
+   "methode_prix": "marché (23 annonces FR)",
+   "revente": 5730,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (4 CV)": 234,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 972,
+   "marge": 1258,
+   "note": 5.1,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Uetze",
+   "trajet": {
+    "km": 840,
+    "heures": 9.8,
+    "texte": "≈ 9 h 50 (840 km)"
+   },
+   "lien_direct": false,
+   "analyse": [
+    "Kilométrage normal : 14 000 km par an en moyenne.",
+    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
+    "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
+    "Prix 36 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
+   ],
+   "mediane_etranger": 5495
   },
   {
    "source": "AutoScout24",
@@ -1763,6 +1825,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Stuttgart",
+   "trajet": {
+    "km": 620,
+    "heures": 7.4,
+    "texte": "≈ 7 h 23 (620 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 11 000 km par an en moyenne.",
@@ -1820,6 +1887,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Dietzenbach",
+   "trajet": {
+    "km": 590,
+    "heures": 7.1,
+    "texte": "≈ 7 h 03 (590 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 2 000 km par an en moyenne.",
@@ -1829,63 +1901,6 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": null
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "Renault Clio dCi 75 Stop",
-   "url": "https://www.autoscout24.com/lst/renault/clio?atype=C&cy=D&fregfrom=2016&fregto=2016&pricefrom=3500&priceto=3500&kmfrom=143500&kmto=144500",
-   "prix": 3500,
-   "km": 144000,
-   "annee": 2016,
-   "kw": 55,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Renault Clio dCi 75 Stop · Uetze",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "cle": "ff6fcc1155121ff2",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "faire contrôler les injecteurs",
-   "prix_fr_estime": 6000,
-   "methode_prix": "marché (25 annonces FR)",
-   "revente": 5700,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 1228,
-   "note": 5.0,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Uetze",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
-    "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 36 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "mediane_etranger": 5495
   },
   {
    "source": "AutoScout24",
@@ -1909,7 +1924,7 @@
    "verdict_moteur": "ok",
    "note_moteur": "",
    "prix_fr_estime": 8280,
-   "methode_prix": "marché (17 annonces FR)",
+   "methode_prix": "marché (16 annonces FR)",
    "revente": 7870,
    "frais": {
     "Trajet aller": 50,
@@ -1933,6 +1948,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Verviers",
+   "trajet": {
+    "km": 380,
+    "heures": 4.2,
+    "texte": "≈ 4 h 13 (380 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 12 000 km par an en moyenne.",
@@ -1992,6 +2012,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Leipzig",
+   "trajet": {
+    "km": 940,
+    "heures": 10.9,
+    "texte": "≈ 10 h 57 (940 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -2003,63 +2028,6 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": 4750
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Renault Clio IV 0.9 TCe 2014 gekeurd voor verkoop",
-   "url": "https://www.autoscout24.com/lst/renault/clio?atype=C&cy=B&fregfrom=2014&fregto=2014&pricefrom=3000&priceto=3000&kmfrom=159500&kmto=160500",
-   "prix": 3000,
-   "km": 160000,
-   "annee": 2014,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Clio IV 0.9 TCe 2014 gekeurd voor verkoop · Antwerpen",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "cle": "8162d5845e1d62a4",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 5240,
-   "methode_prix": "marché (9 annonces FR)",
-   "revente": 4980,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 797,
-   "marge": 1183,
-   "note": 4.8,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Antwerpen",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage normal : 13 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "mediane_etranger": 3000
   },
   {
    "source": "AutoScout24",
@@ -2107,6 +2075,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Dison",
+   "trajet": {
+    "km": 390,
+    "heures": 4.3,
+    "texte": "≈ 4 h 20 (390 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 16 000 km par an en moyenne.",
@@ -2165,6 +2138,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Wetzlar",
+   "trajet": {
+    "km": 590,
+    "heures": 7.1,
+    "texte": "≈ 7 h 03 (590 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 9 000 km par an en moyenne.",
@@ -2223,6 +2201,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Neuenhagen bei Berlin",
+   "trajet": {
+    "km": 1110,
+    "heures": 12.8,
+    "texte": "≈ 12 h 50 (1110 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 12 000 km par an en moyenne.",
@@ -2232,63 +2215,6 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "mediane_etranger": null
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "NL",
-   "titre": "Renault Clio IV 1.5 dCi Night&Day",
-   "url": "https://www.autoscout24.com/lst/renault/clio?atype=C&cy=NL&fregfrom=2015&fregto=2015&pricefrom=3500&priceto=3500&kmfrom=164500&kmto=165500",
-   "prix": 3500,
-   "km": 165000,
-   "annee": 2015,
-   "kw": 66,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Renault Clio IV 1.5 dCi Night&Day · Haarlem",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "cle": "d6a1594106c0daa9",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "faire contrôler les injecteurs",
-   "prix_fr_estime": 5620,
-   "methode_prix": "marché (17 annonces FR)",
-   "revente": 5340,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 844,
-   "marge": 996,
-   "note": 4.3,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Night&Day",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Haarlem",
-   "lien_direct": false,
-   "analyse": [
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
-    "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 33 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
-   ],
-   "mediane_etranger": 5220
   },
   {
    "source": "AutoScout24",
@@ -2336,6 +2262,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Nivelles",
+   "trajet": {
+    "km": 290,
+    "heures": 3.2,
+    "texte": "≈ 3 h 13 (290 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 18 000 km par an en moyenne.",
@@ -2368,7 +2299,7 @@
    "verdict_moteur": "ok",
    "note_moteur": "",
    "prix_fr_estime": 10260,
-   "methode_prix": "marché (18 annonces FR)",
+   "methode_prix": "marché (17 annonces FR)",
    "revente": 9750,
    "frais": {
     "Trajet aller": 50,
@@ -2397,6 +2328,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bruxelles",
+   "trajet": {
+    "km": 320,
+    "heures": 3.6,
+    "texte": "≈ 3 h 33 (320 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -2459,6 +2395,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Geisenheim",
+   "trajet": {
+    "km": 520,
+    "heures": 6.3,
+    "texte": "≈ 6 h 17 (520 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 16 000 km par an en moyenne.",
@@ -2516,6 +2457,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bielefeld",
+   "trajet": {
+    "km": 690,
+    "heures": 8.2,
+    "texte": "≈ 8 h 10 (690 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -2575,6 +2521,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Schramberg",
+   "trajet": {
+    "km": 550,
+    "heures": 6.6,
+    "texte": "≈ 6 h 37 (550 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -2633,6 +2584,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bruxelles",
+   "trajet": {
+    "km": 320,
+    "heures": 3.6,
+    "texte": "≈ 3 h 33 (320 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 9 000 km par an en moyenne.",
@@ -2690,6 +2646,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Braunschweig",
+   "trajet": {
+    "km": 850,
+    "heures": 9.9,
+    "texte": "≈ 9 h 57 (850 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 16 000 km par an en moyenne.",
@@ -2750,6 +2711,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Bergkamen",
+   "trajet": {
+    "km": 590,
+    "heures": 7.1,
+    "texte": "≈ 7 h 03 (590 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 17 000 km par an en moyenne.",
@@ -2807,6 +2773,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Konz",
+   "trajet": {
+    "km": 390,
+    "heures": 4.3,
+    "texte": "≈ 4 h 20 (390 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 12 000 km par an en moyenne.",
@@ -2816,7 +2787,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "mediane_etranger": 7498
+   "mediane_etranger": 7445
   },
   {
    "source": "AutoScout24",
@@ -2864,6 +2835,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Aken",
+   "trajet": {
+    "km": 420,
+    "heures": 5.2,
+    "texte": "≈ 5 h 10 (420 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 12 000 km par an en moyenne.",
@@ -2873,7 +2849,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "mediane_etranger": 7498
+   "mediane_etranger": 7445
   },
   {
    "source": "AutoScout24",
@@ -2921,6 +2897,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Veenendaal",
+   "trajet": {
+    "km": 510,
+    "heures": 6.2,
+    "texte": "≈ 6 h 10 (510 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -2978,6 +2959,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Tilburg",
+   "trajet": {
+    "km": 430,
+    "heures": 5.3,
+    "texte": "≈ 5 h 17 (430 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -3037,6 +3023,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Waren",
+   "trajet": {
+    "km": 1090,
+    "heures": 12.6,
+    "texte": "≈ 12 h 37 (1090 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 13 000 km par an en moyenne.",
@@ -3094,6 +3085,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Papenburg",
+   "trajet": {
+    "km": 720,
+    "heures": 8.5,
+    "texte": "≈ 8 h 30 (720 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 15 000 km par an en moyenne.",
@@ -3152,6 +3148,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Markt Schwaben",
+   "trajet": {
+    "km": 870,
+    "heures": 10.2,
+    "texte": "≈ 10 h 10 (870 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage normal : 14 000 km par an en moyenne.",
@@ -3210,6 +3211,11 @@
     "Demande correcte en France : compte quelques semaines pour vendre."
    ],
    "ville": "Hof",
+   "trajet": {
+    "km": 870,
+    "heures": 10.2,
+    "texte": "≈ 10 h 10 (870 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 9 000 km par an en moyenne.",
@@ -3266,6 +3272,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Schopfloch",
+   "trajet": {
+    "km": 720,
+    "heures": 8.5,
+    "texte": "≈ 8 h 30 (720 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 10 000 km par an en moyenne.",
@@ -3322,6 +3333,11 @@
     "Se revend vite en France (forte demande)."
    ],
    "ville": "Kassel",
+   "trajet": {
+    "km": 710,
+    "heures": 8.4,
+    "texte": "≈ 8 h 23 (710 km)"
+   },
    "lien_direct": false,
    "analyse": [
     "Kilométrage faible : 12 000 km par an en moyenne.",
@@ -3366,6 +3382,11 @@
    "frais_total": 444,
    "marge": 2526,
    "ville": "Toulouse",
+   "trajet": {
+    "km": 750,
+    "heures": 8.8,
+    "texte": "≈ 8 h 50 (750 km)"
+   },
    "finition": "Match",
    "revente_niveau": "facile",
    "options": [],
@@ -3399,9 +3420,9 @@
    "moteur": "1.5 dCi 75/90/110 ch",
    "verdict_moteur": "ok",
    "note_moteur": "faire contrôler les injecteurs",
-   "prix_fr_estime": 6280,
-   "methode_prix": "marché (16 annonces FR)",
-   "revente": 5970.0,
+   "prix_fr_estime": 6460,
+   "methode_prix": "marché (15 annonces FR)",
+   "revente": 6140.0,
    "frais": {
     "Carte grise (4 CV)": 234,
     "Déplacement": 60,
@@ -3409,21 +3430,26 @@
     "Imprévus": 100
    },
    "frais_total": 444,
-   "marge": 736,
+   "marge": 906,
    "ville": "Mauguio",
+   "trajet": {
+    "km": 750,
+    "heures": 8.8,
+    "texte": "≈ 8 h 50 (750 km)"
+   },
    "finition": "Air",
    "revente_niveau": "facile",
    "options": [],
    "positifs": [],
    "drapeaux": [],
-   "ecart_marche": 24,
+   "ecart_marche": 26,
    "analyse": [
-    "Affichée 24 % sous le prix de marché estimé (6280 €).",
+    "Affichée 26 % sous le prix de marché estimé (6460 €).",
     "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
     "Achat et revente en France : pas de frais d'import, seulement la carte grise et la préparation.",
     "Un prix bas en France cache souvent un défaut : demande le contrôle technique de moins de 6 mois et l'historique d'entretien avant de te déplacer."
    ],
-   "note": 4.4
+   "note": 4.8
   },
   {
    "source": "La Centrale",
@@ -3456,6 +3482,11 @@
    "frais_total": 444,
    "marge": 506,
    "ville": "57",
+   "trajet": {
+    "km": 340,
+    "heures": 3.8,
+    "texte": "≈ 3 h 47 (340 km)"
+   },
    "finition": "Edition",
    "revente_niveau": "facile",
    "options": [],

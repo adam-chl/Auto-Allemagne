@@ -111,6 +111,37 @@ def _kw_depuis_titre(titre: str) -> int | None:
     return None
 
 
+def _charger_breaks() -> set[tuple[str, str, int]]:
+    """Annonces repérées comme breaks via le filtre carrosserie d'AutoScout24 (le titre ne le dit pas toujours)."""
+    chemin = ETUDE / "breaks_as24.csv"
+    if not chemin.exists():
+        return set()
+    out = set()
+    for ligne in chemin.read_text(encoding="utf-8").splitlines():
+        if ligne.strip() and not ligne.startswith("#"):
+            mot, ville, prix = ligne.split(";")
+            out.add((mot.lower(), ville.strip(), int(prix)))
+    return out
+
+
+BREAKS = _charger_breaks()
+VILLES = json.loads((ETUDE / "villes.json").read_text(encoding="utf-8")) if (ETUDE / "villes.json").exists() else {}
+DEPART = (48.926, 2.445)  # Drancy
+
+
+def trajet_depuis_drancy(ville: str) -> dict | None:
+    """Estimation rapide : distance à vol d'oiseau x 1,25 pour la route, 90 km/h de moyenne, pauses comprises."""
+    from math import asin, cos, radians, sin, sqrt
+    c = VILLES.get(ville)
+    if not c:
+        return None
+    la1, lo1, la2, lo2 = map(radians, (*DEPART, *c))
+    vol = 2 * 6371 * asin(sqrt(sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2))
+    km = round(vol * 1.25, -1)
+    heures = km / 90 + (0.5 if km > 400 else 0)
+    return {"km": int(km), "heures": round(heures, 1), "texte": f"≈ {int(heures)} h {round(heures % 1 * 60):02d} ({int(km)} km)"}
+
+
 def lire_csv(nom: str, etranger: bool) -> list[Listing]:
     chemin = ETUDE / nom
     if not chemin.exists():
@@ -145,6 +176,8 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
                         km=int(d["km"]) if d["km"].isdigit() else None, annee=annee, kw=kw, carburant=c,
                         boite=boite, vendeur=vendeur, texte=f"{titre} · {d['ville']}", url=d.get("url", ""))
             l.ville = d["ville"]
+            if any(mot in titre.lower() and v == d["ville"] and p == l.prix for mot, v, p in BREAKS):
+                l.texte += " · break (filtre carrosserie AutoScout24)"
             annonces.append(completer(l))
     return annonces
 
@@ -216,7 +249,7 @@ def main():
     fr_ident = []
     for l in fra:
         ident = cat.identifier(l)
-        if not ident or not ident.moteur or not l.km or cat.analyser_texte(l).drapeaux:
+        if not ident or not ident.moteur or not l.km or cat.analyser_texte(l).drapeaux or cat.carrosserie_exclue(l):
             continue
         prix_part = round(l.prix * (COEF_PRO_VERS_PARTICULIER if l.vendeur == "pro" else 1))
         base.ajouter(ident.modele_id, ident.moteur["id"], l.annee, l.km, prix_part, "autoscout24.fr", l.titre)
@@ -240,6 +273,7 @@ def main():
         l = ev.listing
         d = ev.to_dict()
         d["ville"] = getattr(l, "ville", "")
+        d["trajet"] = trajet_depuis_drancy(d["ville"])
         if not l.url:
             d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
         d["lien_direct"] = bool(l.url)
@@ -283,7 +317,7 @@ def main():
         d.update(modele=ident.modele["nom"], moteur=ident.moteur["nom"], verdict_moteur=ident.moteur["verdict"],
                  note_moteur=ident.moteur.get("note", ""), prix_fr_estime=est.prix, methode_prix=est.methode,
                  revente=revente, frais=frais.lignes, frais_total=frais.total, marge=marge,
-                 ville=getattr(l, "ville", ""), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
+                 ville=getattr(l, "ville", ""), trajet=trajet_depuis_drancy(getattr(l, "ville", "")), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
                  finition=cat.finition(ident.modele, l), revente_niveau=cat.revente(ident.modele, l)[0],
                  options=ev.analyse.options if ev.analyse else [], positifs=[], drapeaux=[],
                  ecart_marche=round((1 - l.prix / est.prix) * 100))
@@ -334,7 +368,11 @@ def main():
             "affichent des prix proches des prix français. L'Allemagne reste la meilleure source.",
             "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € "
             "(8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), "
-            "Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus.",
+            "Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours "
+            "qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 "
+            "pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
+            "Trajet : estimation rapide depuis Drancy (distance à vol d'oiseau × 1,25, 90 km/h de moyenne, pause comprise "
+            "au-delà de 400 km). Compte environ 30 min de plus aux heures de pointe.",
             "Revente : chaque modèle est noté facile, correcte ou lente selon la demande en France. Pour une revente "
             "correcte ou lente, 3 % ou 7 % de plus sont retirés du prix de revente, car un modèle qui se vend mal se "
             "vend sous le prix affiché dans les annonces.",

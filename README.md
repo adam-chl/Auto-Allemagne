@@ -51,6 +51,10 @@ Pour chaque modèle, crée une recherche et active l'alerte email **immédiate**
 le site ne propose pas mieux). Filtres communs : kilométrage max 170 000 km, prix max 10 000 €
 (8 000 € pour Polo et Clio), carburant essence ou diesel, pas de véhicule accidenté.
 
+**Important : coche la carrosserie.** Les titres ne disent pas toujours « break » : sélectionne
+seulement **Kleinwagen + Limousine** sur mobile.de, **Compacte + Berline** (« Kompakt / Limousine »,
+« Hatchback / Sedan ») sur AutoScout24. Ça évite de recevoir des breaks, Variant, Grandtour et Golf Plus.
+
 | Modèle | Années | Remarque |
 |---|---|---|
 | VW Polo | 2009-2017 | |

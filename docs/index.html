@@ -36,6 +36,8 @@
   ul.an { margin:4px 0 0; padding-left:18px; font-size:13px; }
   .alerte { color:#b91c1c; font-size:13px; font-weight:600; }
   .scroll { overflow-x:auto; }
+  .fav { font:inherit; font-size:20px; line-height:1; border:0; background:none; cursor:pointer; padding:0 0 0 6px; color:var(--mut); }
+  .fav.on { color:#eab308; }
   .vide { grid-column:1/-1; text-align:center; color:var(--mut); padding:40px; }
 </style>
 </head>
@@ -44,11 +46,15 @@
   <h1>Annonces import auto</h1>
   <div class="mut" id="meta">Chargement…</div>
 </header>
-<div class="onglets"><button id="t-alertes" class="on">Alertes</button><button id="t-etude">Étude du marché</button></div>
+<div class="onglets"><button id="t-alertes" class="on">Alertes</button><button id="t-etude">Étude du marché</button><button id="t-favoris">⭐ Favoris</button></div>
 <div id="v-alertes">
 <div class="filtres" id="f-alertes"></div>
 <main id="liste"></main>
 </div>
+<section class="etude" id="v-favoris" hidden>
+  <p class="mut">Les annonces que tu as marquées d'une étoile. Elles restent ici même si elles disparaissent de l'étude. Les favoris sont gardés dans ce navigateur : ceux du téléphone et ceux de l'ordinateur sont séparés.</p>
+  <div class="grille" id="fav-liste"></div>
+</section>
 <section class="etude" id="v-etude" hidden>
   <div class="mut" id="e-date"></div>
   <h2>Méthode</h2><ul id="e-methode" class="mut"></ul>
@@ -67,6 +73,28 @@ const REV = {facile:"🟢 revente facile", correcte:"🟡 revente correcte", len
 const eur = n => (n ?? 0).toLocaleString("fr-FR") + " €";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+// Favoris (gardés dans le navigateur)
+const cleFav = d => d.url && d.lien_direct !== false ? d.url : `${d.titre}|${d.prix}|${d.ville || ""}`;
+const lireFav = () => { try { return JSON.parse(localStorage.getItem("favoris") || "{}"); } catch { return {}; } };
+let FAV = lireFav();
+const RENDUS = [];
+function basculerFav(cle, d) {
+  FAV = lireFav();
+  if (FAV[cle]) delete FAV[cle]; else FAV[cle] = {...d, ajoute_le: new Date().toISOString()};
+  localStorage.setItem("favoris", JSON.stringify(FAV));
+  RENDUS.forEach(f => f()); rendreFavoris();
+}
+const PARCLE = {};
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.fav");
+  if (b) basculerFav(b.dataset.cle, PARCLE[b.dataset.cle] || FAV[b.dataset.cle]);
+});
+function rendreFavoris() {
+  const l = Object.values(FAV).sort((a, b) => Date.parse(b.ajoute_le) - Date.parse(a.ajoute_le));
+  document.getElementById("t-favoris").textContent = `⭐ Favoris (${l.length})`;
+  document.getElementById("fav-liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucun favori pour l\'instant. Clique sur l\'étoile ☆ d\'une annonce pour la garder ici.</div>';
+}
+
 // Filtres communs aux deux onglets
 function filtres(id, donnees, rendu, avecSuspect) {
   const uniq = k => [...new Set(donnees.map(d => d[k]).filter(Boolean))].sort();
@@ -82,12 +110,14 @@ function filtres(id, donnees, rendu, avecSuspect) {
     sel("revente_niveau", "Toute revente", ["facile", "correcte", "lente"], v => REV[v]) +
     sel("source", "Tous les sites", uniq("source")) +
     `<input data-k="finition" type="search" placeholder="Finition (ex : M Sport)" style="width:170px">` +
-    num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) +
+    num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) + num("trajet_max", "Trajet max (h)", 130) +
+    `<label class="mut"><input type="checkbox" data-k="favoris"> ⭐ favoris seulement</label>` +
     (avecSuspect ? `<label class="mut"><input type="checkbox" data-k="sans_suspect"> masquer les prix suspects</label>` : "") +
-    `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="date">Reçues en dernier</option></select>` +
+    `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="trajet">Trajet le plus court</option><option value="date">Reçues en dernier</option></select>` +
     `<button type="button" data-raz>Réinitialiser</button>`;
   const lire = () => Object.fromEntries([...el.querySelectorAll("[data-k]")].map(i => [i.dataset.k, i.type === "checkbox" ? i.checked : i.value]));
   el.addEventListener("input", () => rendu(lire()));
+  RENDUS.push(() => rendu(lire()));
   el.querySelector("[data-raz]").onclick = () => { el.querySelectorAll("[data-k]").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = i.tagName === "SELECT" && i.dataset.k === "tri" ? "marge" : ""); rendu(lire()); };
   rendu(lire());
 }
@@ -98,14 +128,18 @@ function appliquer(donnees, f) {
     (!f.finition || (d.finition || d.titre || "").toLowerCase().includes(f.finition.toLowerCase())) &&
     (n("prix_max") == null || d.prix <= n("prix_max")) && (n("km_max") == null || (d.km ?? 0) <= n("km_max")) &&
     (n("annee_min") == null || d.annee >= n("annee_min")) && (n("marge_min") == null || d.marge >= n("marge_min")) &&
+    (n("trajet_max") == null || (d.trajet && d.trajet.heures <= n("trajet_max"))) &&
+    !(f.favoris && !FAV[cleFav(d)]) &&
     !(f.sans_suspect && d.alerte));
-  const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0)}[f.tri || "marge"];
+  const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0), trajet: d => d.trajet ? d.trajet.heures : 99}[f.tri || "marge"];
   return l.sort((a, b) => (!!a.alerte - !!b.alerte) || (cle(a) - cle(b)));
 }
 
 function carte(d) {
+  const cle = cleFav(d); PARCLE[cle] = d;
   return `<div class="c">
-    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}</span></div>
+    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
+    ${d.trajet ? `<div class="mut" style="font-size:13px">🚗 depuis Drancy : ${esc(d.trajet.texte)}</div>` : ""}
     <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>
     <div>${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + (d.boite === "auto" ? "automatique" : "manuelle") : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
     <div class="mut" style="font-size:13px">${esc(d.titre)}</div>
@@ -150,14 +184,18 @@ fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
 }).catch(() => {});
 
 function onglet(e) {
-  const et = e === "etude";
-  document.getElementById("v-etude").hidden = !et; document.getElementById("v-alertes").hidden = et;
-  document.getElementById("t-etude").classList.toggle("on", et); document.getElementById("t-alertes").classList.toggle("on", !et);
-  history.replaceState(null, "", et ? "#etude" : "#");
+  for (const k of ["alertes", "etude", "favoris"]) {
+    document.getElementById("v-" + k).hidden = k !== e;
+    document.getElementById("t-" + k).classList.toggle("on", k === e);
+  }
+  history.replaceState(null, "", e === "alertes" ? "#" : "#" + e);
 }
+rendreFavoris();
+document.getElementById("t-favoris").onclick = () => onglet("favoris");
 document.getElementById("t-etude").onclick = () => onglet("etude");
 document.getElementById("t-alertes").onclick = () => onglet("alertes");
 if (location.hash === "#etude") onglet("etude");
+if (location.hash === "#favoris") onglet("favoris");
 </script>
 </body>
 </html>
