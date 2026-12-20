@@ -104,6 +104,9 @@ def main():
         msgs = [email.message_from_bytes(Path(p).read_bytes()) for p in args.eml]
         stats = traiter(msgs, cfg, envoyer=args.envoyer)
     else:
+        if not os.environ.get("IMAP_USER") or not os.environ.get("IMAP_PASSWORD"):
+            print("IMAP_USER / IMAP_PASSWORD non configurés : rien à lire pour l'instant (voir README).")
+            return
         msgs = lire_boite(os.environ.get("IMAP_HOST", "imap.gmail.com"), os.environ["IMAP_USER"],
                           os.environ["IMAP_PASSWORD"])
         stats = traiter(msgs, cfg)
