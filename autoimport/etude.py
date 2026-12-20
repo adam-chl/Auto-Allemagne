@@ -125,6 +125,22 @@ def _charger_breaks() -> set[tuple[str, str, int]]:
 
 
 BREAKS = _charger_breaks()
+
+
+def _charger_photos() -> dict[tuple[str, int], str]:
+    """Vignette AutoScout24 de chaque annonce retenue, repérée par (ville, prix)."""
+    chemin = ETUDE / "photos.csv"
+    if not chemin.exists():
+        return {}
+    out = {}
+    for ligne in chemin.read_text(encoding="utf-8").splitlines():
+        if ligne.strip() and not ligne.startswith("#"):
+            ville, prix, url = ligne.split(";", 2)
+            out[(ville.strip(), int(prix))] = url.strip()
+    return out
+
+
+PHOTOS = _charger_photos()
 VILLES = json.loads((ETUDE / "villes.json").read_text(encoding="utf-8")) if (ETUDE / "villes.json").exists() else {}
 DEPART = (48.926, 2.445)  # Drancy
 
@@ -274,6 +290,7 @@ def main():
         d = ev.to_dict()
         d["ville"] = getattr(l, "ville", "")
         d["trajet"] = trajet_depuis_drancy(d["ville"])
+        d["photo"] = PHOTOS.get((d["ville"], l.prix))
         if not l.url:
             d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
         d["lien_direct"] = bool(l.url)
@@ -317,7 +334,8 @@ def main():
         d.update(modele=ident.modele["nom"], moteur=ident.moteur["nom"], verdict_moteur=ident.moteur["verdict"],
                  note_moteur=ident.moteur.get("note", ""), prix_fr_estime=est.prix, methode_prix=est.methode,
                  revente=revente, frais=frais.lignes, frais_total=frais.total, marge=marge,
-                 ville=getattr(l, "ville", ""), trajet=trajet_depuis_drancy(getattr(l, "ville", "")), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
+                 ville=getattr(l, "ville", ""), trajet=trajet_depuis_drancy(getattr(l, "ville", "")),
+                 photo=PHOTOS.get((getattr(l, "ville", ""), l.prix)), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
                  finition=cat.finition(ident.modele, l), revente_niveau=cat.revente(ident.modele, l)[0],
                  options=ev.analyse.options if ev.analyse else [], positifs=[], drapeaux=[],
                  ecart_marche=round((1 - l.prix / est.prix) * 100))

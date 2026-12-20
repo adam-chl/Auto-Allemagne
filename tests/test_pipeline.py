@@ -159,3 +159,11 @@ def test_finition_et_revente():
     assert niveau == "facile"
     assert CAT.revente(CAT.modeles["octavia3"], mk("Skoda Octavia 1.6 TDI", ""))[0] == "lente"
     assert CAT.finition(CAT.modeles["serie1"], mk("BMW 116i M Sport", "")) == "M Sport"
+
+
+def test_photo_email_ignore_logo():
+    from bs4 import BeautifulSoup
+    from autoimport.emails import _photo
+    b = BeautifulSoup('<div><img src="https://x.de/logo.png"><img src="https://x.de/p.jpg" width="1" height="1">'
+                      '<img src="https://img.x.de/abc/640x480.jpg"></div>', "html.parser")
+    assert _photo(b) == "https://img.x.de/abc/640x480.jpg"

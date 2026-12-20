@@ -38,6 +38,7 @@
   .scroll { overflow-x:auto; }
   .fav { font:inherit; font-size:20px; line-height:1; border:0; background:none; cursor:pointer; padding:0 0 0 6px; color:var(--mut); }
   .fav.on { color:#eab308; }
+  .photo { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:var(--line); }
   .vide { grid-column:1/-1; text-align:center; color:var(--mut); padding:40px; }
 </style>
 </head>
@@ -138,6 +139,7 @@ function appliquer(donnees, f) {
 function carte(d) {
   const cle = cleFav(d); PARCLE[cle] = d;
   return `<div class="c">
+    ${d.photo ? `<img class="photo" src="${esc(d.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
     <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
     ${d.trajet ? `<div class="mut" style="font-size:13px">🚗 depuis Drancy : ${esc(d.trajet.texte)}</div>` : ""}
     <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>

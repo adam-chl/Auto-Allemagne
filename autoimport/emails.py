@@ -56,6 +56,24 @@ def _texte(el) -> str:
     return re.sub(r"[ \t]+", " ", el.get_text("\n", strip=True))
 
 
+_IMG_IGNORE = re.compile(r"logo|icon|pixel|spacer|track|badge|banner|avatar|\.gif|app-?store|google-?play|facebook|instagram|twitter|youtube", re.I)
+
+
+def _photo(bloc) -> str:
+    """Première vraie photo du bloc (pas un logo ni un pixel de suivi)."""
+    for img in bloc.find_all("img", src=True):
+        src = img["src"]
+        if not src.startswith("https://") or _IMG_IGNORE.search(src):
+            continue
+        try:
+            if int(img.get("width", 999)) < 80 or int(img.get("height", 999)) < 60:
+                continue
+        except ValueError:
+            pass
+        return src
+    return ""
+
+
 def decouper_html(html: str, source: str, pays: str) -> list[Listing]:
     soup = BeautifulSoup(html, "html.parser")
     for s in soup(["style", "script", "head"]):
@@ -99,7 +117,8 @@ def decouper_html(html: str, source: str, pays: str) -> list[Listing]:
             if re.search(motif, t):
                 p = code
                 break
-        l = completer(Listing(source=source, pays=p, titre=titre[:200], url=liens[0]["href"] if liens else "", texte=t))
+        l = completer(Listing(source=source, pays=p, titre=titre[:200], url=liens[0]["href"] if liens else "", texte=t,
+                                photo=_photo(b)))
         if l.cle in vus:
             continue
         vus.add(l.cle)

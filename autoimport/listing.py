@@ -21,6 +21,7 @@ class Listing:
     texte: str = ""
     vendeur: str | None = None    # pro | particulier
     recu_le: str = ""
+    photo: str = ""               # vignette de l'annonce (tirée de l'email d'alerte)
 
     @property
     def cle(self) -> str:
