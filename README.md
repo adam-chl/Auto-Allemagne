@@ -65,6 +65,13 @@ Sites à l'étranger : **mobile.de** (« Suche speichern »), **AutoScout24** .d
 (« Suche speichern » / « Zoekopdracht opslaan »), **Marktplaats** (NL), **2dehands** (BE).
 Sites en France (pour la base de prix) : **leboncoin** et **La Centrale**, mêmes filtres mais sans plafond de prix.
 
+## Analyser une annonce déjà en ligne
+
+Les alertes email ne signalent que les nouvelles annonces. Pour une annonce déjà en ligne que tu as
+trouvée toi-même, **copie son texte (titre, prix, année, km, puissance, carburant) et son lien, et
+colle-les dans le chat de ton bot Telegram**. Au passage suivant (15 minutes maximum), le bot répond
+avec l'analyse complète : moteur, prix France, frais, marge, ou la raison du rejet.
+
 ## Lancer à la main / tester
 
 ```bash

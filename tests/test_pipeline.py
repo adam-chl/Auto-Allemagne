@@ -124,3 +124,15 @@ def test_modeles_ajoutes():
     assert o.modele_id == "octavia3" and o.moteur["id"] == "1.6-tdi"
     a = CAT.identifier(mk("Audi A3 Sportback 2.0 TDI", "EZ 2014 110 kW Diesel"))
     assert a.modele_id == "audi_a3"
+
+
+def test_annonce_collee_dans_telegram(tmp_path):
+    from autoimport.main import annonce_depuis_texte
+    from autoimport.telegram import formater_analyse
+    l = annonce_depuis_texte("Volkswagen Golf 1.6 TDI Comfortline\n7.490 €\nEZ 05/2016, 142.000 km, 81 kW (110 PS), Diesel, Navi\n"
+                             "https://suchen.mobile.de/fahrzeuge/details.html?id=412345678")
+    assert (l.pays, l.prix, l.km, l.annee, l.kw, l.source) == ("DE", 7490, 142000, 2016, 81, "suchen.mobile.de")
+    ev = evaluer(l, CAT, CFG, BasePrixFR(tmp_path / "p.csv"))
+    assert ev.retenue and "rentable" in formater_analyse(ev.to_dict())
+    l2 = annonce_depuis_texte("BMW 118d 2013 150000 km 105 kW Diesel 6900 €")
+    assert "N47" in formater_analyse(evaluer(l2, CAT, CFG, BasePrixFR(tmp_path / "p.csv")).to_dict())

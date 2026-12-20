@@ -10,6 +10,7 @@ import argparse
 import email
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,7 +19,7 @@ import yaml
 from . import telegram
 from .catalog import Catalogue
 from .emails import annonces_depuis_message, lire_boite
-from .listing import Listing
+from .listing import Listing, completer
 from .pricing import BasePrixFR
 from .scoring import evaluer
 
@@ -38,7 +39,7 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
     vus: list[str] = charger_json(DATA / "vus.json", [])
     vus_set = set(vus)
     retenues: list[dict] = charger_json(DATA / "annonces.json", [])
-    stats = {"emails": 0, "annonces": 0, "fr_ajoutees": 0, "evaluees": 0, "retenues": 0, "rejets": {}}
+    stats = {"manuelles": traiter_telegram(cat, cfg, base, envoyer), "emails": 0, "annonces": 0, "fr_ajoutees": 0, "evaluees": 0, "retenues": 0, "rejets": {}}
     nouvelles = []
 
     for msg in messages:
@@ -75,6 +76,37 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
     base.sauver()
     publier_site(retenues, base)
     return stats
+
+
+def traiter_telegram(cat: Catalogue, cfg: dict, base: BasePrixFR, envoyer: bool) -> int:
+    """Annonces collées à la main dans le chat du bot : on répond avec l'analyse complète."""
+    if not envoyer:
+        return 0
+    chemin = DATA / "telegram_offset.json"
+    offset = charger_json(chemin, 0)
+    textes, offset = telegram.lire_messages(offset)
+    chemin.write_text(json.dumps(offset), encoding="utf-8")
+    for t in textes:
+        l = annonce_depuis_texte(t)
+        ev = evaluer(l, cat, cfg, base)
+        telegram.envoyer(telegram.formater_analyse(ev.to_dict()))
+    return len(textes)
+
+
+def annonce_depuis_texte(t: str) -> Listing:
+    url = re.search(r"https?://\S+", t)
+    url = url.group(0) if url else ""
+    pays = "DE"
+    for motif, code in [(r"\.nl\b|marktplaats|gaspedaal", "NL"), (r"\.be\b|2dehands|2ememain", "BE"),
+                        (r"leboncoin|lacentrale|\.fr\b", "FR")]:
+        if re.search(motif, url or t, re.I):
+            pays = code
+            break
+    lignes = [x.strip() for x in t.splitlines() if x.strip() and not x.strip().startswith("http")]
+    titre = lignes[0] if lignes else t[:80]
+    source = re.sub(r"^www\.", "", re.search(r"https?://([^/]+)", url).group(1)) if url else "manuel"
+    return completer(Listing(source=source, pays="DE" if pays == "FR" else pays, titre=titre[:200], url=url, texte=t,
+                             recu_le=datetime.now(timezone.utc).isoformat(timespec="minutes")))
 
 
 def alimenter_base(l: Listing, cat: Catalogue, base: BasePrixFR) -> bool:
