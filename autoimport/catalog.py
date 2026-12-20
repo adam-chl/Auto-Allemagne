@@ -127,6 +127,30 @@ class Catalogue:
                 a.drapeaux.append(motif)
         return a
 
+    def carrosserie_exclue(self, l: Listing) -> str | None:
+        m = re.search(self.cfg.get("carrosseries_exclues", r"(?!)"), f"{l.titre} {l.texte[:200]}".lower())
+        return m.group(0) if m else None
+
+    def finition(self, modele: dict, l: Listing) -> str | None:
+        table = self.cfg.get("finitions", {}).get(modele.get("marque"), {})
+        t = l.titre.lower()
+        for cle in sorted(table, key=len, reverse=True):
+            if re.search(rf"(?<![\w-]){re.escape(cle)}(?![\w-])", t):
+                return table[cle]
+        return None
+
+    def revente(self, modele: dict, l: Listing) -> tuple[str, list[str]]:
+        niveaux = ["lente", "correcte", "facile"]
+        i = niveaux.index(modele.get("revente", "correcte"))
+        textes = []
+        t = f"{l.titre} {l.boite or ''}".lower()
+        for aj in self.cfg.get("revente_ajustements", []):
+            if re.search(aj["motif"], t):
+                i = max(0, min(2, i + aj["effet"]))
+                textes.append(aj["texte"])
+        niveau = niveaux[i]
+        return niveau, [self.cfg["revente"][niveau]["texte"]] + textes
+
     def prix_fr_seed(self, modele: dict, moteur: dict, annee: int) -> int | None:
         table = modele["prix_fr"]
         if annee not in table:

@@ -17,6 +17,7 @@ bonus_km_max: 0.12             # plafond du bonus pour faible kilométrage
 modeles:
 
   polo5:
+    revente: facile
     marque_implicite: true
     nom: "Volkswagen Polo 5"
     marque: volkswagen
@@ -38,6 +39,7 @@ modeles:
       - {id: 1.4-tdi, nom: "1.4 TDI 75/90/105 ch", carburant: diesel, kw: [55, 66, 77], annees: [2014, 2017], verdict: ok, delta_prix: 0, co2: 94, cv: 4}
 
   clio4:
+    revente: facile
     marque_implicite: true
     nom: "Renault Clio 4"
     marque: renault
@@ -54,6 +56,7 @@ modeles:
       - {id: 1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [55, 66, 81], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 90, cv: 4, note: "faire contrôler les injecteurs"}
 
   golf6:
+    revente: correcte
     marque_implicite: true
     nom: "Volkswagen Golf 6"
     marque: volkswagen
@@ -73,6 +76,7 @@ modeles:
       - {id: gtd, nom: "GTD 2.0 TDI 170 ch", carburant: diesel, kw: [125], annees: [2009, 2013], verdict: ok, delta_prix: 1500, co2: 134, cv: 8}
 
   golf7:
+    revente: facile
     marque_implicite: true
     nom: "Volkswagen Golf 7"
     marque: volkswagen
@@ -92,6 +96,7 @@ modeles:
       - {id: gtd, nom: "GTD 184 ch", carburant: diesel, kw: [135], annees: [2013, 2020], verdict: ok, delta_prix: 2500, co2: 109, cv: 9}
 
   classe_a:
+    revente: facile
     nom: "Mercedes Classe A (W176)"
     marque: mercedes
     motif: '\b(a[\s-]?klasse|classe\s*a|a[\s-]?(160|180|200|220|250))\b'
@@ -110,6 +115,7 @@ modeles:
       - {id: a220d, nom: "A 220 CDI/d 170/177 ch", carburant: diesel, kw: [125, 130], annees: [2012, 2018], verdict: ok, delta_prix: 1500, co2: 112, cv: 9}
 
   serie1:
+    revente: facile
     nom: "BMW Série 1 (F20/F21)"
     marque: bmw
     motif: '\b(1er|s[ée]rie\s*1|11[4-8]\s?[id]|12[05]\s?[id]|m1[34]5i)\b'
@@ -131,6 +137,7 @@ modeles:
   # l'Allemagne. Mettre "actif: false" pour en désactiver un.
 
   audi_a3:
+    revente: facile
     nom: "Audi A3 (8V)"
     marque: audi
     motif: '\ba3\b'
@@ -146,6 +153,7 @@ modeles:
       - {id: 2.0-tdi, nom: "2.0 TDI 150 ch", carburant: diesel, kw: [110], annees: [2012, 2020], verdict: ok, delta_prix: 1500, co2: 108, cv: 8}
 
   leon3:
+    revente: correcte
     nom: "Seat Leon 3"
     marque: seat
     marque_implicite: true
@@ -162,6 +170,7 @@ modeles:
       - {id: 2.0-tdi, nom: "2.0 TDI 150/184 ch", carburant: diesel, kw: [110, 135], annees: [2013, 2020], verdict: ok, delta_prix: 1200, co2: 106, cv: 7}
 
   octavia3:
+    revente: lente
     nom: "Skoda Octavia 3"
     marque: skoda
     marque_implicite: true
@@ -178,6 +187,7 @@ modeles:
       - {id: 2.0-tdi, nom: "2.0 TDI 150 ch", carburant: diesel, kw: [110], annees: [2013, 2020], verdict: ok, delta_prix: 1200, co2: 106, cv: 7}
 
   yaris3_hybride:
+    revente: facile
     nom: "Toyota Yaris 3 Hybride"
     marque: toyota
     marque_implicite: true
@@ -190,6 +200,7 @@ modeles:
       - {id: hybride-100, nom: "1.5 Hybride 100 ch", carburant: hybride, kw: [55, 74], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 82, cv: 4, note: "très recherchée en France (Crit'Air 1)"}
 
   auris_hybride:
+    revente: correcte
     nom: "Toyota Auris Hybride"
     marque: toyota
     marque_implicite: true
@@ -201,6 +212,32 @@ modeles:
       - {id: hybride-136, nom: "1.8 Hybride 136 ch", carburant: hybride, kw: [73, 100], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 84, cv: 5, note: "très recherchée en France (taxis/VTC, Crit'Air 1) : vérifier le kilométrage réel"}
       - {id: 1.33, nom: "1.33 VVT-i 99 ch", carburant: essence, kw: [73], annees: [2012, 2018], verdict: ok, delta_prix: -2000, co2: 125, cv: 6}
       - {id: 1.2-t, nom: "1.2 T 116 ch", carburant: essence, kw: [85], annees: [2015, 2019], verdict: ok, delta_prix: -1200, co2: 119, cv: 6}
+
+# Carrosseries et usages exclus (demande d'Adam : pas de break ni de véhicule société).
+carrosseries_exclues: '\b(variant|estate|grand\s?tour\w*|sw|break|touring|sports\s?tourer|st|combi|kombi|avant|sportsvan|golf\s?plus|alltrack|stationwagen|soci[ée]t[ée]|utilitaire|2\s?places|n1|lkw|bedrijfswagen|grijs\s?kenteken|vu)\b'
+
+# Facilité de revente en France. Le prix de marché vient d'annonces (prix demandés) : plus un modèle
+# se vend lentement, plus l'écart avec le prix réellement obtenu est grand.
+revente:
+  facile:   {decote: 0.00, bonus_note: 1.0, texte: "Se revend vite en France (forte demande)."}
+  correcte: {decote: 0.03, bonus_note: 0.0, texte: "Demande correcte en France : compte quelques semaines pour vendre."}
+  lente:    {decote: 0.07, bonus_note: -1.0, texte: "Se revend lentement en France (image taxi/VTC ou forte offre) : prix réel souvent sous les annonces."}
+# Ajustements de la facilité de revente selon l'annonce
+revente_ajustements:
+  - {motif: '\b(3\s?p(ortes)?|3-t[üu]rer|3d|sc|coup[ée])\b', effet: -1, texte: "3 portes : moins demandé que la 5 portes."}
+  - {motif: '\b(cabrio\w*)\b', effet: -1, texte: "Cabriolet : marché saisonnier et restreint."}
+  - {motif: '\b(dsg|automatik|automaat|steptronic|edc|7g-dct|bva|auto)\b', effet: 1, texte: "Boîte automatique : très recherchée en France."}
+
+# Finitions (le titre de l'annonce), avec l'équivalent français quand il diffère.
+finitions:
+  volkswagen: {trendline: Trendline, comfortline: "Comfortline (≈ Confortline FR)", confortline: Confortline, highline: "Highline (≈ Carat FR)", carat: Carat, allstar: Allstar, lounge: Lounge, cup: Cup, join: Join, united: United, sound: Sound, "r-line": R-Line, "iq.drive": IQ.Drive, match: Match, connect: Connect, easyline: Easyline, "life": Life, gtd: GTD, gti: GTI, business: Business, edition: Edition}
+  renault: {life: Life, zen: Zen, intens: Intens, limited: Limited, business: Business, initiale: Initiale Paris, dynamique: "Dynamique (≈ Intens)", expression: "Expression (≈ Zen)", trend: Trend, "gt line": GT Line, gt: GT, iconic: Iconic, bose: Bose, graphite: Graphite, luxe: Luxe, "night&day": "Night&Day", collection: Collection, air: Air, steel: Steel}
+  mercedes: {"amg line": AMG Line, "amg": "Pack AMG", style: "Style (≈ Inspiration)", urban: "Urban (≈ Inspiration)", ambition: "Ambition", sensation: Sensation, intuition: Intuition, inspiration: Inspiration, fascination: Fascination, business: Business, activity: Activity, progressive: Progressive, elegance: Elegance, edition: Edition, whiteart: WhiteArt}
+  bmw: {advantage: "Advantage (≈ Lounge)", "sport line": Sport Line, "sport-line": Sport Line, "urban line": Urban Line, "m sport": M Sport, "m-sport": M Sport, "pack m": M Sport, "m-paket": "Pack M", lounge: Lounge, business: Business, edition: Edition, exclusive: Exclusive, luxury: Luxury, "shadow line": Shadow Line}
+  audi: {attraction: "Attraction (≈ Business)", ambition: Ambition, ambiente: Ambiente, "s line": S line, "s-line": S line, design: Design, sport: Sport, business: Business, advanced: Advanced}
+  seat: {reference: Reference, style: Style, fr: FR, xcellence: Xcellence, connect: Connect, "i-tech": I-Tech, "x-perience": X-Perience, mycanal: MyCanal}
+  skoda: {active: Active, ambition: Ambition, style: Style, elegance: Elegance, business: Business, drive: Drive, clever: Clever}
+  toyota: {comfort: Comfort, dynamic: Dynamic, lounge: Lounge, active: Active, aspiration: Aspiration, executive: Executive, design: Design, collection: Collection, edition: Edition, life: Life, style: Style, france: France, tendance: Tendance, premium: Premium}
 
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
 drapeaux_rouges:

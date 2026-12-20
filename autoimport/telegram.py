@@ -16,7 +16,8 @@ def _e(s) -> str:
 def formater(d: dict) -> str:
     km = f"{d['km']:,}".replace(",", " ") if d.get("km") else "?"
     lignes = [
-        f"{DRAPEAUX.get(d['pays'], '')} <b>{_e(d['modele'])} · {_e(d['moteur'])}</b>",
+        f"{DRAPEAUX.get(d['pays'], '')} <b>{_e(d['modele'])} · {_e(d['moteur'])}</b>"
+        + (f" · {_e(d['finition'])}" if d.get("finition") else ""),
         " · ".join(x for x in [str(d.get('annee') or '?'), f"{km} km", _e(d.get('boite') or ''), _e(d.get('vendeur') or '')] if x),
         "",
         f"💶 Prix : <b>{d['prix']:,} €</b>".replace(",", " "),
@@ -24,6 +25,8 @@ def formater(d: dict) -> str:
         f"🧾 Frais : {d['frais_total']:,} €".replace(",", " "),
         f"✅ <b>Marge nette : {d['marge']:,} €</b> · note {d['note']}/10".replace(",", " "),
     ]
+    if d.get("revente_niveau"):
+        lignes.append({"facile": "🟢", "correcte": "🟡", "lente": "🔴"}[d["revente_niveau"]] + " Revente " + _e(d["revente_niveau"]))
     if d.get("options"):
         lignes.append("⚙️ " + _e(", ".join(d["options"])))
     if d.get("positifs"):

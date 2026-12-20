@@ -13,6 +13,7 @@
   h1 { font-size:22px; margin:0 0 4px; }
   .mut { color:var(--mut); font-size:13px; }
   .filtres { display:flex; flex-wrap:wrap; gap:8px; padding:8px 16px 16px; max-width:1100px; margin:auto; }
+  button[data-raz] { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--txt); cursor:pointer; }
   select, input { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--txt); }
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; padding:0 16px 40px; max-width:1100px; margin:auto; }
   .c { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; }
@@ -45,17 +46,7 @@
 </header>
 <div class="onglets"><button id="t-alertes" class="on">Alertes</button><button id="t-etude">Étude du marché</button></div>
 <div id="v-alertes">
-<div class="filtres">
-  <select id="f-modele"><option value="">Tous les modèles</option></select>
-  <select id="f-pays"><option value="">Tous les pays</option><option>DE</option><option>NL</option><option>BE</option></select>
-  <input id="f-marge" type="number" step="100" placeholder="Marge min (€)" style="width:140px">
-  <select id="f-tri">
-    <option value="date">Plus récentes</option>
-    <option value="marge">Meilleure marge</option>
-    <option value="note">Meilleure note</option>
-    <option value="prix">Prix croissant</option>
-  </select>
-</div>
+<div class="filtres" id="f-alertes"></div>
 <main id="liste"></main>
 </div>
 <section class="etude" id="v-etude" hidden>
@@ -64,8 +55,7 @@
   <h2>Écart de prix France / étranger par moteur</h2>
   <div class="scroll"><table id="e-marche"></table></div>
   <h2 id="e-titre-imp">Voitures à importer</h2>
-  <div class="filtres" style="padding:0 0 12px"><select id="e-modele"><option value="">Tous les modèles</option></select>
-    <label class="mut"><input type="checkbox" id="e-suspect"> masquer les prix suspects</label></div>
+  <div class="filtres" id="f-etude" style="padding:0 0 12px"></div>
   <div class="grille" id="e-imp"></div>
   <h2 id="e-titre-fr">Bonnes affaires en France</h2>
   <div class="grille" id="e-fr"></div>
@@ -73,70 +63,92 @@
 </section>
 <script>
 const DRAP = {DE:"🇩🇪", NL:"🇳🇱", BE:"🇧🇪", FR:"🇫🇷"};
+const REV = {facile:"🟢 revente facile", correcte:"🟡 revente correcte", lente:"🔴 revente lente"};
 const eur = n => (n ?? 0).toLocaleString("fr-FR") + " €";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let data = [];
 
-function rendre() {
-  const m = document.getElementById("f-modele").value;
-  const p = document.getElementById("f-pays").value;
-  const mm = Number(document.getElementById("f-marge").value || 0);
-  const tri = document.getElementById("f-tri").value;
-  let l = data.filter(d => (!m || d.modele === m) && (!p || d.pays === p) && d.marge >= mm);
-  const cle = {date: d => -Date.parse(d.recu_le || 0), marge: d => -d.marge, note: d => -d.note, prix: d => d.prix}[tri];
-  l.sort((a, b) => cle(a) - cle(b));
-  const el = document.getElementById("liste");
-  if (!l.length) { el.innerHTML = '<div class="vide">Aucune annonce pour ces filtres.</div>'; return; }
-  el.innerHTML = l.map(d => `
-    <div class="c">
-      <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${d.recu_le ? new Date(d.recu_le).toLocaleString("fr-FR", {dateStyle:"short", timeStyle:"short"}) : ""}</span></div>
-      <div>${esc(d.moteur)} · ${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + esc(d.boite) : ""}</div>
-      <div class="row"><span>Prix ${eur(d.prix)}</span><span>Revente ${eur(d.revente)}</span></div>
-      <div class="row"><span class="marge">+${eur(d.marge)}</span><span class="mut">note ${d.note}/10</span></div>
-      <div>${(d.options || []).map(o => `<span class="tag">${esc(o)}</span>`).join("")}${(d.positifs || []).map(o => `<span class="tag">👍 ${esc(o)}</span>`).join("")}</div>
-      ${d.verdict_moteur === "prudence" ? `<div class="warn">⚠️ ${esc(d.note_moteur)}</div>` : ""}
-      <details><summary>Frais ${eur(d.frais_total)} · prix FR : ${esc(d.methode_prix)}</summary>
-        ${Object.entries(d.frais || {}).map(([k, v]) => `${esc(k)} : ${eur(v)}`).join("<br>")}</details>
-      ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Voir l'annonce sur ${esc(d.source)}</a>` : ""}
-    </div>`).join("");
+// Filtres communs aux deux onglets
+function filtres(id, donnees, rendu, avecSuspect) {
+  const uniq = k => [...new Set(donnees.map(d => d[k]).filter(Boolean))].sort();
+  const sel = (k, label, vals, fmt = v => v) => `<select data-k="${k}"><option value="">${label}</option>${vals.map(v => `<option value="${esc(v)}">${esc(fmt(v))}</option>`).join("")}</select>`;
+  const num = (k, ph, w = 120) => `<input data-k="${k}" type="number" placeholder="${ph}" style="width:${w}px">`;
+  const el = document.getElementById(id);
+  el.innerHTML =
+    sel("modele", "Tous les modèles", uniq("modele")) +
+    sel("pays", "Tous les pays", uniq("pays")) +
+    sel("carburant", "Tous carburants", uniq("carburant")) +
+    sel("boite", "Toutes boîtes", ["auto", "manuelle"], v => v === "auto" ? "Automatique" : "Manuelle") +
+    sel("vendeur", "Pro et particulier", ["pro", "particulier"]) +
+    sel("revente_niveau", "Toute revente", ["facile", "correcte", "lente"], v => REV[v]) +
+    sel("source", "Tous les sites", uniq("source")) +
+    `<input data-k="finition" type="search" placeholder="Finition (ex : M Sport)" style="width:170px">` +
+    num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) +
+    (avecSuspect ? `<label class="mut"><input type="checkbox" data-k="sans_suspect"> masquer les prix suspects</label>` : "") +
+    `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="date">Reçues en dernier</option></select>` +
+    `<button type="button" data-raz>Réinitialiser</button>`;
+  const lire = () => Object.fromEntries([...el.querySelectorAll("[data-k]")].map(i => [i.dataset.k, i.type === "checkbox" ? i.checked : i.value]));
+  el.addEventListener("input", () => rendu(lire()));
+  el.querySelector("[data-raz]").onclick = () => { el.querySelectorAll("[data-k]").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = i.tagName === "SELECT" && i.dataset.k === "tri" ? "marge" : ""); rendu(lire()); };
+  rendu(lire());
+}
+function appliquer(donnees, f) {
+  const n = k => f[k] === "" || f[k] == null ? null : Number(f[k]);
+  let l = donnees.filter(d =>
+    ["modele", "pays", "carburant", "boite", "vendeur", "revente_niveau", "source"].every(k => !f[k] || d[k] === f[k]) &&
+    (!f.finition || (d.finition || d.titre || "").toLowerCase().includes(f.finition.toLowerCase())) &&
+    (n("prix_max") == null || d.prix <= n("prix_max")) && (n("km_max") == null || (d.km ?? 0) <= n("km_max")) &&
+    (n("annee_min") == null || d.annee >= n("annee_min")) && (n("marge_min") == null || d.marge >= n("marge_min")) &&
+    !(f.sans_suspect && d.alerte));
+  const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0)}[f.tri || "marge"];
+  return l.sort((a, b) => (!!a.alerte - !!b.alerte) || (cle(a) - cle(b)));
 }
 
-function carteEtude(d) {
+function carte(d) {
   return `<div class="c">
     <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}</span></div>
-    <div>${esc(d.moteur)} · ${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + esc(d.boite) : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
+    <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>
+    <div>${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + (d.boite === "auto" ? "automatique" : "manuelle") : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
     <div class="mut" style="font-size:13px">${esc(d.titre)}</div>
     <div class="row"><span>Prix ${eur(d.prix)}</span><span>Revente ${eur(d.revente)}</span></div>
     <div class="row"><span class="marge">+${eur(d.marge)}</span><span class="mut">note ${d.note}/10</span></div>
+    ${d.revente_niveau ? `<div style="font-size:13px">${REV[d.revente_niveau]}</div>` : ""}
     ${d.alerte ? `<div class="alerte">⚠️ ${esc(d.alerte)}</div>` : ""}
-    <ul class="an">${(d.analyse || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+    ${d.verdict_moteur === "prudence" && !d.analyse ? `<div class="warn">⚠️ ${esc(d.note_moteur)}</div>` : ""}
+    ${d.analyse ? `<ul class="an">${[...(d.revente_textes || []), ...d.analyse].map(a => `<li>${esc(a)}</li>`).join("")}</ul>` :
+      `<div>${(d.options || []).map(o => `<span class="tag">${esc(o)}</span>`).join("")}${(d.positifs || []).map(o => `<span class="tag">👍 ${esc(o)}</span>`).join("")}</div>`}
     <details><summary>Frais ${eur(d.frais_total)} · prix FR ${eur(d.prix_fr_estime)} (${esc(d.methode_prix)})</summary>
       ${Object.entries(d.frais || {}).map(([k, v]) => `${esc(k)} : ${eur(v)}`).join("<br>")}</details>
-    ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Retrouver l'annonce sur ${esc(d.source)}</a>` : ""}
+    ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${d.lien_direct === false ? "Retrouver l'annonce sur " : "Voir l'annonce sur "}${esc(d.source)}</a>` : ""}
   </div>`;
 }
-let etude = null;
-function rendreEtude() {
-  if (!etude) return;
-  const m = document.getElementById("e-modele").value, sus = document.getElementById("e-suspect").checked;
-  const imp = etude.importables.filter(d => (!m || d.modele === m) && !(sus && d.alerte));
-  document.getElementById("e-titre-imp").textContent = `Voitures à importer (${imp.length})`;
-  document.getElementById("e-imp").innerHTML = imp.map(carteEtude).join("") || '<div class="vide">Aucune.</div>';
-}
+
+// Onglet Alertes
+fetch("annonces.json", {cache: "no-store"}).then(r => r.json()).then(j => {
+  const data = j.annonces || [];
+  const maj = j.meta?.maj ? new Date(j.meta.maj).toLocaleString("fr-FR") : "?";
+  document.getElementById("meta").textContent = `${data.length} alertes rentables · mis à jour le ${maj} · ${j.meta?.prix_fr ?? 0} prix France en base`;
+  filtres("f-alertes", data, f => {
+    const l = appliquer(data, f);
+    document.getElementById("liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune alerte pour ces filtres. Les alertes arrivent avec tes emails de recherche.</div>';
+  }, false);
+}).catch(() => document.getElementById("meta").textContent = "Pas encore de données.");
+
+// Onglet Étude
 fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
-  etude = j;
   document.getElementById("e-date").textContent = "Étude du " + new Date(j.date).toLocaleDateString("fr-FR", {dateStyle: "long"});
   document.getElementById("e-methode").innerHTML = j.methode.map(x => `<li>${esc(x)}</li>`).join("");
-  document.getElementById("e-marche").innerHTML = `<tr><th>Modèle</th><th>Moteur</th><th class="n">Prix FR médian</th><th class="n">Année / km FR</th><th class="n">Prix étranger médian</th><th class="n">Année / km étranger</th><th class="n">Écart</th></tr>` +
+  document.getElementById("e-marche").innerHTML = `<tr><th>Modèle</th><th>Moteur</th><th class="n">Prix FR médian</th><th class="n">Année / km FR</th><th class="n">Prix étranger médian</th><th class="n">Année / km étranger</th><th class="n">Moins cher à l'étranger</th></tr>` +
     j.marche.map(x => `<tr><td>${esc(x.modele)}</td><td>${esc(x.moteur)}</td><td class="n">${eur(x.prix_fr)} <span class="mut">(${x.n_fr})</span></td><td class="n">${Math.round(x.annee_fr)} · ${Math.round(x.km_fr/1000)}k</td><td class="n">${eur(x.prix_etr)} <span class="mut">(${x.n_etr})</span></td><td class="n">${Math.round(x.annee_etr)} · ${Math.round(x.km_etr/1000)}k</td><td class="n"><b>${x.ecart} %</b></td></tr>`).join("");
-  const sel = document.getElementById("e-modele");
-  [...new Set(j.importables.map(d => d.modele))].sort().forEach(x => sel.add(new Option(x, x)));
+  filtres("f-etude", j.importables, f => {
+    const l = appliquer(j.importables, f);
+    document.getElementById("e-titre-imp").textContent = `Voitures à importer (${l.length} sur ${j.importables.length})`;
+    document.getElementById("e-imp").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune annonce pour ces filtres.</div>';
+  }, true);
   document.getElementById("e-titre-fr").textContent = `Bonnes affaires en France (${j.bonnes_affaires_fr.length})`;
-  document.getElementById("e-fr").innerHTML = j.bonnes_affaires_fr.map(carteEtude).join("") || '<div class="vide">Aucune.</div>';
+  document.getElementById("e-fr").innerHTML = j.bonnes_affaires_fr.map(carte).join("") || '<div class="vide">Aucune.</div>';
   document.getElementById("e-rejets").textContent = Object.entries(j.rejets).map(([k, v]) => `${k} : ${v}`).join(" · ");
-  rendreEtude();
 }).catch(() => {});
-["e-modele", "e-suspect"].forEach(id => document.getElementById(id).addEventListener("input", rendreEtude));
+
 function onglet(e) {
   const et = e === "etude";
   document.getElementById("v-etude").hidden = !et; document.getElementById("v-alertes").hidden = et;
@@ -146,16 +158,6 @@ function onglet(e) {
 document.getElementById("t-etude").onclick = () => onglet("etude");
 document.getElementById("t-alertes").onclick = () => onglet("alertes");
 if (location.hash === "#etude") onglet("etude");
-
-fetch("annonces.json", {cache: "no-store"}).then(r => r.json()).then(j => {
-  data = j.annonces || [];
-  const maj = j.meta?.maj ? new Date(j.meta.maj).toLocaleString("fr-FR") : "?";
-  document.getElementById("meta").textContent = `${data.length} annonces rentables · mis à jour le ${maj} · ${j.meta?.prix_fr ?? 0} prix France en base`;
-  const sel = document.getElementById("f-modele");
-  [...new Set(data.map(d => d.modele))].sort().forEach(m => sel.add(new Option(m, m)));
-  rendre();
-}).catch(() => document.getElementById("meta").textContent = "Pas encore de données.");
-["f-modele", "f-pays", "f-marge", "f-tri"].forEach(id => document.getElementById(id).addEventListener("input", rendre));
 </script>
 </body>
 </html>

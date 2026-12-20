@@ -141,3 +141,21 @@ def test_annonce_collee_dans_telegram(tmp_path):
 def test_auris():
     a = CAT.identifier(mk("Toyota Auris 1.8 Hybrid Edition", "EZ 2015 100 kW Hybrid"))
     assert a.modele_id == "auris_hybride" and a.moteur["id"] == "hybride-136"
+
+
+def test_break_et_societe_exclus(tmp_path):
+    base = BasePrixFR(tmp_path / "p.csv")
+    for titre in ["VW Golf VII Variant 1.6 TDI", "Renault Clio IV Grandtour dCi 90", "Renault Clio 1.5 dCi utilitaire 2 places",
+                  "Skoda Octavia Combi 1.6 TDI", "VW Golf Sportsvan 1.6 TDI"]:
+        ev = evaluer(mk(titre, "7.000 € EZ 05/2016 · 120.000 km · 81 kW · Diesel"), CAT, CFG, base)
+        assert not ev.retenue
+
+
+def test_finition_et_revente():
+    l = mk("VW Golf 1.6 TDI Highline DSG", "EZ 2016 81 kW Diesel")
+    m = CAT.modeles["golf7"]
+    assert CAT.finition(m, l).startswith("Highline")
+    niveau, textes = CAT.revente(m, l)
+    assert niveau == "facile"
+    assert CAT.revente(CAT.modeles["octavia3"], mk("Skoda Octavia 1.6 TDI", ""))[0] == "lente"
+    assert CAT.finition(CAT.modeles["serie1"], mk("BMW 116i M Sport", "")) == "M Sport"

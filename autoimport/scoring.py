@@ -26,6 +26,9 @@ class Evaluation:
     marge: int = 0
     note: float = 0.0
     analyse: Analyse | None = None
+    finition: str | None = None
+    revente_niveau: str = ""
+    revente_textes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         l = self.listing.to_dict()
@@ -42,6 +45,7 @@ class Evaluation:
             "options": self.analyse.options if self.analyse else [],
             "positifs": self.analyse.positifs if self.analyse else [],
             "drapeaux": self.analyse.drapeaux if self.analyse else [],
+            "finition": self.finition, "revente_niveau": self.revente_niveau, "revente_textes": self.revente_textes,
         }
 
 
@@ -60,6 +64,11 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, **opts_prix
     ev.moteur, ev.moteur_id, ev.verdict_moteur = mot["nom"], mot["id"], mot["verdict"]
     ev.note_moteur = mot.get("note", "")
     ev.analyse = cat.analyser_texte(l)
+    ev.finition = cat.finition(ident.modele, l)
+    ev.revente_niveau, ev.revente_textes = cat.revente(ident.modele, l)
+    exclu = cat.carrosserie_exclue(l)
+    if exclu:
+        ev.raisons_rejet.append(f"carrosserie ou usage exclu : {exclu}")
 
     if mot["verdict"] == "eviter":
         ev.raisons_rejet.append(f"moteur à éviter : {mot.get('note', mot['nom'])}")
@@ -86,12 +95,13 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, **opts_prix
         ev.raisons_rejet.append("pas assez de prix France comparables")
         return ev
     ev.estimation = est
-    ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"]), -1))
+    decote_lenteur = cat.cfg["revente"][ev.revente_niveau]["decote"]
+    ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"] - decote_lenteur), -1))
     ev.frais = calculer_frais(cfg, l.pays, mot, l.annee, l.texte)
     ev.marge = int(ev.revente - l.prix - ev.frais.total)
     if ev.marge < crit["marge_min"]:
         ev.raisons_rejet.append(f"marge {ev.marge} € < {crit['marge_min']} €")
-    ev.note = noter(ev)
+    ev.note = round(max(0, min(10, noter(ev) + cat.cfg["revente"][ev.revente_niveau]["bonus_note"])), 1)
     ev.retenue = not ev.raisons_rejet
     return ev
 

@@ -11,6 +11,7 @@ Sortie : docs/etude.json, affiché dans l'onglet « Étude du marché » du site
 from __future__ import annotations
 
 import csv
+import re
 import json
 import statistics
 from datetime import date, datetime, timezone
@@ -73,30 +74,77 @@ POINTS_MOTEUR = {
 }
 
 
+FORMATS = {
+    # fichier: (colonnes, pays fixe, source)
+    "etranger.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "pays", "vendeur"], None, "AutoScout24"),
+    "france.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "vendeur"], "FR", "AutoScout24.fr"),
+    "france_lacentrale.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "vendeur", "url"], "FR", "La Centrale"),
+    "etranger_local.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "pays", "vendeur", "url"], None, None),
+}
+
+KW_PAR_DEFAUT = [  # quand l'annonce ne donne pas la puissance
+    (r"\b116\s?i\b", 80), (r"\b118\s?i\b", 100), (r"\b116\s?d\b", 85), (r"\b118\s?d\b", 110),
+    (r"\b1\.2\s?tsi\b", 77), (r"\b1\.0\s?tsi\b", 81), (r"\b1\.4\s?tsi\b", 92), (r"\b1\.6\s?tdi\b", 81),
+    (r"\b1\.4\s?tdi\b", 66), (r"\b1\.5\s?dci\b", 66), (r"\b0\.9\s?tce\b", 66), (r"\ba\s?180\s?(d|cdi)\b", 80),
+    (r"\ba\s?180\b", 90), (r"\ba\s?200\b", 115),
+]
+
+
+def _kw_depuis_titre(titre: str) -> int | None:
+    """« 1.5 DCI 90 BUSINESS » -> 90 ch ; « 1.5 116I 109 LOUNGE » -> 109 ch."""
+    t = titre.lower()
+    m = re.search(r"(\d{2,3})\s*(?:pk|ps|ch|cv|hp)\b", t)
+    if m:
+        return round(int(m.group(1)) * 0.7355)
+    m = re.search(r"(\d{2,3})\s?kw\b", t)
+    if m:
+        return int(m.group(1))
+    if re.search(r"\b\d\.\d\b", t):  # titre « cylindrée … puissance » façon La Centrale
+        nums = [int(x) for x in re.findall(r"(?<![\d.])(\d{2,3})(?![\d.])", t)]
+        nums = [n for n in nums if 60 <= n <= 250 and n not in (114, 116, 118, 120, 125, 160, 180, 200, 220, 250)
+                or (n in (116, 160, 180, 200) and nums.count(n) == 1 and nums and nums[-1] == n)]
+        if nums:
+            return round(nums[-1] * 0.7355)
+    for motif, kw in KW_PAR_DEFAUT:
+        if re.search(motif, t):
+            return kw
+    return None
+
+
 def lire_csv(nom: str, etranger: bool) -> list[Listing]:
+    chemin = ETUDE / nom
+    if not chemin.exists():
+        return []
+    cols, pays_fixe, source = FORMATS[nom]
     annonces = []
-    with open(ETUDE / nom, encoding="utf-8") as f:
+    with open(chemin, encoding="utf-8") as f:
         for row in csv.reader(f, delimiter=";"):
-            if len(row) < 9 or not row[1].strip().isdigit():
+            if len(row) < len(cols) - 1:
                 continue
-            titre, prix, mmaa, km, kw, carbu, boite, ville = [x.strip() for x in row[:8]]
-            pays = row[8].strip() if etranger else "FR"
-            pays = NOMS_PAYS.get(pays.lower(), pays.upper())
-            vendeur = (row[9] if etranger else row[8]).strip().lower()
+            d = {c: (row[i].strip() if i < len(row) else "") for i, c in enumerate(cols)}
+            if not d["prix"].isdigit():
+                continue
             try:
-                annee = int(mmaa.split("/")[-1])
+                annee = int(d["date"].split("/")[-1])
             except ValueError:
                 continue
-            c = {"diesel": "diesel", "essence": "essence", "gasoline": "essence", "hybride": "hybride"}.get(carbu.lower())
-            if c is None and ("electric" in carbu.lower() or "électrique" in carbu.lower()):
-                c = "hybride"
-            l = Listing(source="autoscout24", pays=pays, titre=titre, prix=int(prix),
-                        km=int(km) if km.isdigit() else None, annee=annee,
-                        kw=int(kw) if kw.isdigit() else None, carburant=c,
-                        boite=None if boite == "?" else ("auto" if boite.startswith("auto") else boite),
-                        vendeur=vendeur if vendeur in ("pro", "particulier") else None,
-                        texte=f"{titre} · {ville}", recu_le=mmaa)
-            l.ville = ville
+            pays = pays_fixe or NOMS_PAYS.get(d["pays"].lower(), d["pays"].upper())
+            carbu = d["carbu"].lower()
+            c = ("hybride" if re.search(r"hybr|electric|électrique", carbu) else
+                 "diesel" if "diesel" in carbu else "essence" if re.search(r"essence|gasoline|benzin", carbu) else None)
+            titre = d["titre"]
+            if re.match(r"golf|polo", titre, re.I):
+                titre = "Volkswagen " + titre
+            kw = int(d["kw"]) if d.get("kw", "").isdigit() else _kw_depuis_titre(titre)
+            b = d["boite"].lower()
+            boite = "auto" if b.startswith(("auto", "automaat")) else "manuelle" if b.startswith(("manu", "hand")) else None
+            vendeur = d["vendeur"].lower()
+            vendeur = "pro" if vendeur.startswith("pro") else "particulier" if vendeur.startswith("part") else None
+            src = source or ("Marktplaats" if "marktplaats" in d.get("url", "") else "2dehands" if "2dehands" in d.get("url", "") else "local")
+            l = Listing(source=src, pays=pays, titre=titre, prix=int(d["prix"]),
+                        km=int(d["km"]) if d["km"].isdigit() else None, annee=annee, kw=kw, carburant=c,
+                        boite=boite, vendeur=vendeur, texte=f"{titre} · {d['ville']}", url=d.get("url", ""))
+            l.ville = d["ville"]
             annonces.append(completer(l))
     return annonces
 
@@ -159,8 +207,8 @@ def analyse_texte(ev, l: Listing, med_etr: float | None) -> list[str]:
 def main():
     cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
     cat = Catalogue()
-    etr = lire_csv("etranger.csv", True)
-    fra = lire_csv("france.csv", False)
+    etr = lire_csv("etranger.csv", True) + lire_csv("etranger_local.csv", True)
+    fra = lire_csv("france.csv", False) + lire_csv("france_lacentrale.csv", False)
 
     # 1. Base de prix France (prix ramenés à une vente entre particuliers).
     base = BasePrixFR(Path("/dev/null"))
@@ -192,8 +240,9 @@ def main():
         l = ev.listing
         d = ev.to_dict()
         d["ville"] = getattr(l, "ville", "")
-        d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
-        d["source"] = "AutoScout24"
+        if not l.url:
+            d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
+        d["lien_direct"] = bool(l.url)
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
@@ -234,7 +283,8 @@ def main():
         d.update(modele=ident.modele["nom"], moteur=ident.moteur["nom"], verdict_moteur=ident.moteur["verdict"],
                  note_moteur=ident.moteur.get("note", ""), prix_fr_estime=est.prix, methode_prix=est.methode,
                  revente=revente, frais=frais.lignes, frais_total=frais.total, marge=marge,
-                 ville=getattr(l, "ville", ""), source="AutoScout24 France", url=lien_recherche(ident.modele_id, l),
+                 ville=getattr(l, "ville", ""), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
+                 finition=cat.finition(ident.modele, l), revente_niveau=cat.revente(ident.modele, l)[0],
                  options=ev.analyse.options if ev.analyse else [], positifs=[], drapeaux=[],
                  ecart_marche=round((1 - l.prix / est.prix) * 100))
         d["analyse"] = [f"Affichée {d['ecart_marche']} % sous le prix de marché estimé ({est.prix} €).",
@@ -277,10 +327,17 @@ def main():
     out = {
         "date": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "methode": [
-            f"{len(etr)} annonces relevées en Allemagne, Belgique et Pays-Bas, et {len(fra)} en France, sur les pages "
-            "de recherche publiques d'AutoScout24, le 20 décembre 2026.",
+            f"{len(etr)} annonces relevées en Allemagne, Belgique et Pays-Bas (AutoScout24, Marktplaats, 2dehands) et "
+            f"{len(fra)} en France (AutoScout24.fr, La Centrale), le 20 décembre 2026. mobile.de et leboncoin interdisent "
+            "la lecture automatique de leurs pages : ils ne sont pas dans l'étude, mais tes alertes email les couvrent.",
+            "Sur Marktplaats et 2dehands, aucune annonce n'est rentable : les particuliers néerlandais et belges "
+            "affichent des prix proches des prix français. L'Allemagne reste la meilleure source.",
             "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € "
-            "(8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export, utilitaire…).",
+            "(8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), "
+            "Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus.",
+            "Revente : chaque modèle est noté facile, correcte ou lente selon la demande en France. Pour une revente "
+            "correcte ou lente, 3 % ou 7 % de plus sont retirés du prix de revente, car un modèle qui se vend mal se "
+            "vend sous le prix affiché dans les annonces.",
             "Prix de revente France : médiane d'au moins 3 annonces françaises comparables (même moteur, année ±3), ajustée "
             "à l'année et au kilométrage. Les prix des pros sont réduits de 8 % pour estimer une vente entre "
             "particuliers, puis 5 % de négociation sont retirés.",
