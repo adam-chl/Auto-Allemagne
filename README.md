@@ -9,7 +9,7 @@ Rien n'aspire les sites : on utilise uniquement les alertes email qu'ils propose
 ## Comment une annonce est jugée
 
 1. **Modèle** : Polo 5, Clio 4, Golf 6, Golf 7, Classe A W176, BMW Série 1 F20, plus Audi A3 8V,
-   Seat Leon 3, Skoda Octavia 3 et Toyota Yaris 3 hybride (désactivables dans `data/models.yaml`).
+   Seat Leon 3, Skoda Octavia 3, Toyota Yaris 3 et Auris hybrides (désactivables dans `data/models.yaml`).
 2. **Moteur** : reconnu par carburant + puissance + année. Les moteurs à problèmes sont rejetés
    (1.2 TCe 120, 1.2/1.4 TSI EA111, BMW N47 et N13…). Liste complète dans `data/models.yaml`.
 3. **Filtres** : moins de 170 000 km, prix sous le plafond (10 000 €, 8 000 € pour Polo et Clio),
@@ -60,6 +60,7 @@ le site ne propose pas mieux). Filtres communs : kilométrage max 170 000 km, pr
 | BMW Série 1 | 2015-2019 | avant 2015 : moteurs N47/N13, tous rejetés |
 | Audi A3, Seat Leon, Skoda Octavia | 2013-2020 | |
 | Toyota Yaris hybride | 2012-2020 | |
+| Toyota Auris hybride | 2012-2019 | |
 
 Sites à l'étranger : **mobile.de** (« Suche speichern »), **AutoScout24** .de / .nl / .be
 (« Suche speichern » / « Zoekopdracht opslaan »), **Marktplaats** (NL), **2dehands** (BE).

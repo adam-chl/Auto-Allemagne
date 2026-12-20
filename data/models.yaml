@@ -189,6 +189,19 @@ modeles:
     moteurs:
       - {id: hybride-100, nom: "1.5 Hybride 100 ch", carburant: hybride, kw: [55, 74], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 82, cv: 4, note: "très recherchée en France (Crit'Air 1)"}
 
+  auris_hybride:
+    nom: "Toyota Auris Hybride"
+    marque: toyota
+    marque_implicite: true
+    motif: '\bauris\b'
+    annees: [2012, 2019]
+    prix_max_achat: 10000
+    prix_fr: {2012: 8000, 2013: 8700, 2014: 9500, 2015: 10500, 2016: 11500, 2017: 12500, 2018: 13500, 2019: 14500}
+    moteurs:
+      - {id: hybride-136, nom: "1.8 Hybride 136 ch", carburant: hybride, kw: [73, 100], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 84, cv: 5, note: "très recherchée en France (taxis/VTC, Crit'Air 1) : vérifier le kilométrage réel"}
+      - {id: 1.33, nom: "1.33 VVT-i 99 ch", carburant: essence, kw: [73], annees: [2012, 2018], verdict: ok, delta_prix: -2000, co2: 125, cv: 6}
+      - {id: 1.2-t, nom: "1.2 T 116 ch", carburant: essence, kw: [85], annees: [2015, 2019], verdict: ok, delta_prix: -1200, co2: 119, cv: 6}
+
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
 drapeaux_rouges:
   - unfall

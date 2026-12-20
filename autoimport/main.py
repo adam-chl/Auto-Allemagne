@@ -46,6 +46,7 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
         stats["emails"] += 1
         recu = datetime.now(timezone.utc).isoformat(timespec="minutes")
         source, annonces = annonces_depuis_message(msg, recu)
+        stats.setdefault("detail_emails", []).append(f"{source or 'source inconnue'} : {len(annonces)} annonce(s)")
         stats["annonces"] += len(annonces)
         for l in annonces:
             if l.cle in vus_set:

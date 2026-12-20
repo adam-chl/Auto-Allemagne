@@ -136,3 +136,8 @@ def test_annonce_collee_dans_telegram(tmp_path):
     assert ev.retenue and "rentable" in formater_analyse(ev.to_dict())
     l2 = annonce_depuis_texte("BMW 118d 2013 150000 km 105 kW Diesel 6900 €")
     assert "N47" in formater_analyse(evaluer(l2, CAT, CFG, BasePrixFR(tmp_path / "p.csv")).to_dict())
+
+
+def test_auris():
+    a = CAT.identifier(mk("Toyota Auris 1.8 Hybrid Edition", "EZ 2015 100 kW Hybrid"))
+    assert a.modele_id == "auris_hybride" and a.moteur["id"] == "hybride-136"
