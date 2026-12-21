@@ -38,7 +38,7 @@ OPTS_PRIX = {"fenetre": 3, "min_comp": 3, "sans_depart": True}
 
 SLUGS = {
     "polo5": "volkswagen/polo", "golf6": "volkswagen/golf", "golf7": "volkswagen/golf",
-    "clio4": "renault/clio", "classe_a": "mercedes-benz/a-klasse", "serie1": "bmw/1er-reihe",
+    "clio4": "renault/clio", "classe_a": "mercedes-benz", "serie1": "bmw/1er-(alle)",
     "audi_a3": "audi/a3", "leon3": "seat/leon", "octavia3": "skoda/octavia",
     "yaris3_hybride": "toyota/yaris", "auris_hybride": "toyota/auris",
 }
@@ -195,6 +195,8 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
                         boite=boite, vendeur=vendeur, texte=f"{titre} · {d['ville']}", url=d.get("url", ""))
             l.ville = d["ville"]
             l.photo = d.get("photo", "")
+            if not l.url:
+                l.url = lien_annonce_as24(titre, l.photo)
             if any(mot in titre.lower() and v == d["ville"] and p == l.prix for mot, v, p in BREAKS):
                 l.texte += " · break (filtre carrosserie AutoScout24)"
             annonces.append(completer(l))
@@ -215,12 +217,20 @@ def annonces_des_alertes() -> list[Listing]:
     return out
 
 
+def lien_annonce_as24(titre: str, photo: str) -> str:
+    """Lien direct : l'identifiant de l'annonce AutoScout24 est le début du nom de sa photo."""
+    m = re.search(r"listing-images/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})_", photo or "")
+    if not m:
+        return ""
+    slug = "-".join(re.findall(r"[a-z0-9]+", titre.lower())[:6]) or "voiture"
+    return f"https://www.autoscout24.fr/offres/{slug}-{m.group(1)}"
+
+
 def lien_recherche(modele_id: str, l: Listing) -> str:
+    """Secours quand on n'a pas l'annonce : recherche AutoScout24 au même prix et à la même année."""
     q = {"atype": "C", "cy": CODES_PAYS.get(l.pays, "D"), "fregfrom": l.annee, "fregto": l.annee,
-         "pricefrom": l.prix, "priceto": l.prix}
-    if l.km:
-        q.update(kmfrom=max(l.km - 500, 0), kmto=l.km + 500)
-    return f"https://www.autoscout24.com/lst/{SLUGS.get(modele_id, '')}?{urlencode(q)}"
+         "pricefrom": max(l.prix - 100, 0), "priceto": l.prix + 100, "sort": "price"}
+    return f"https://www.autoscout24.fr/lst/{SLUGS.get(modele_id, '')}?{urlencode(q)}"
 
 
 def frais_france(cfg: dict, moteur: dict) -> Frais:
@@ -315,7 +325,11 @@ def main():
         d["ville"] = getattr(l, "ville", "")
         d["trajet"] = trajet_depuis_drancy(d["ville"])
         d["photo"] = l.photo or PHOTOS.get((d["ville"], l.prix))
-        if not l.url:
+        if not l.url and d["photo"]:
+            l.url = lien_annonce_as24(l.titre, d["photo"])
+        if l.url:
+            d["url"] = l.url
+        else:
             d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
         d["lien_direct"] = bool(l.url)
         if ev.retenue:
