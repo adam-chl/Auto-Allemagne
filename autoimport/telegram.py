@@ -98,3 +98,15 @@ def lire_messages(offset: int, token: str | None = None, chat_id: str | None = N
         if t and not t.startswith("/"):
             textes.append(t)
     return textes, offset
+
+
+def nom_bot(token: str | None = None) -> str:
+    """Nom public du bot (@…), pour que le site ouvre la bonne conversation."""
+    token = token or os.environ.get("TELEGRAM_TOKEN")
+    if not token:
+        return ""
+    try:
+        r = requests.get(f"https://api.telegram.org/bot{token}/getMe", timeout=20)
+        return r.json().get("result", {}).get("username", "") if r.ok else ""
+    except requests.RequestException:
+        return ""

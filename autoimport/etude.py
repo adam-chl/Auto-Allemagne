@@ -143,6 +143,35 @@ def _charger_photos() -> dict[tuple[str, int], str]:
 
 
 PHOTOS = _charger_photos()
+
+
+def _charger_verifs() -> dict[str, tuple[str, str]]:
+    """Annonces relues une par une : id AutoScout24 -> (ok | note | ko, raison)."""
+    chemin = ETUDE / "verif_annonces.csv"
+    out = {}
+    if chemin.exists():
+        for ligne in chemin.read_text(encoding="utf-8").splitlines():
+            if ligne.strip() and not ligne.startswith("#"):
+                i, verdict, raison = (ligne.split(";", 2) + [""])[:3]
+                out[i.strip()] = (verdict.strip(), raison.strip())
+    return out
+
+
+VERIFS = _charger_verifs()
+MAINTENANT = datetime.now(timezone.utc).isoformat(timespec="minutes")
+_ECARTEES_FICHIER = Path(__file__).resolve().parent.parent / "data" / "ecartees.json"
+ECARTEES = {e["id"] for e in json.loads(_ECARTEES_FICHIER.read_text(encoding="utf-8"))} if _ECARTEES_FICHIER.exists() else set()
+_PREMIERE_VUE_FICHIER = Path(__file__).resolve().parent.parent / "data" / "etude" / "premiere_vue.json"
+PREMIERE_VUE: dict[str, str] = json.loads(_PREMIERE_VUE_FICHIER.read_text(encoding="utf-8")) if _PREMIERE_VUE_FICHIER.exists() else {}
+_ID_AS24 = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
+
+
+def verif(url: str, photo: str):
+    for x in (url or "", photo or ""):
+        m = _ID_AS24.search(x)
+        if m and m.group(1) in VERIFS:
+            return VERIFS[m.group(1)]
+    return None
 VILLES = json.loads((ETUDE / "villes.json").read_text(encoding="utf-8")) if (ETUDE / "villes.json").exists() else {}
 DEPART = (48.926, 2.445)  # Drancy
 
@@ -332,9 +361,24 @@ def main():
         else:
             d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
         d["lien_direct"] = bool(l.url)
+        m_id = _ID_AS24.search(f"{l.url} {d['photo'] or ''}")
+        d["id"] = m_id.group(1) if m_id else l.cle
+        if d["id"] in ECARTEES or l.cle in ECARTEES:
+            continue
+        d["premiere_vue"] = PREMIERE_VUE.setdefault(d["id"], MAINTENANT)
+        v = verif(l.url, d["photo"])
+        if ev.retenue and v and v[0] == "ko":
+            ev.retenue = False
+            ev.raisons_rejet.insert(0, f"vérifiée sur l'annonce : {v[1]}")
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
+            if v and v[0] == "note":
+                d["analyse"].insert(0, f"⚠️ Lu dans l'annonce : {v[1]}.")
+                d["note"] = round(d["note"] - 0.5, 1)
+            elif v and v[0] == "ok":
+                d["analyse"].insert(0, "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.")
+            d["verifiee"] = bool(v)
             d["mediane_etranger"] = round(m) if m else None
             if ev.estimation and l.prix < SEUIL_PRIX_SUSPECT * ev.estimation.prix:
                 d["alerte"] = "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
@@ -342,6 +386,7 @@ def main():
             importables.append(d)
         else:
             r = ev.raisons_rejet[0].split(" :")[0].split(" <")[0] if ev.raisons_rejet else "?"
+            r = "abîmée ou réservée aux pros (relue sur l'annonce)" if r.startswith("vérifiée") else r
             r = "marge insuffisante" if r.startswith("marge") else r
             r = "kilométrage trop élevé" if " km > " in r else r
             r = "pas assez de prix France" if r.startswith("pas assez") else r
@@ -414,6 +459,7 @@ def main():
                            "ecart": round((1 - statistics.median(ratios)) * 100), "n_ratio": len(ratios)})
     marche.sort(key=lambda x: -x["ecart"])
 
+    _PREMIERE_VUE_FICHIER.write_text(json.dumps(PREMIERE_VUE, indent=0), encoding="utf-8")
     out = {
         "date": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "methode": [

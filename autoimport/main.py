@@ -27,6 +27,7 @@ RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "data"
 SITE = RACINE / "docs"
 MAX_ANNONCES_SITE = 3000
+ECARTEES = DATA / "ecartees.json"   # voitures écartées par Adam, avec sa raison (relues pour affiner les filtres)
 RECENTES = DATA / "etude" / "alertes_recentes.json"   # annonces étrangères reçues par email, pour l'étude
 JOURS_RECENTES = 14
 
@@ -96,6 +97,15 @@ def traiter_telegram(cat: Catalogue, cfg: dict, base: BasePrixFR, envoyer: bool)
     textes, offset = telegram.lire_messages(offset)
     chemin.write_text(json.dumps(offset), encoding="utf-8")
     for t in textes:
+        m = re.match(r"\s*/ecarter\s+(\S+)\s*(.*)", t, re.S)
+        if m:
+            ecartees = charger_json(ECARTEES, [])
+            ecartees.append({"id": m.group(1), "raison": m.group(2).strip(),
+                             "date": datetime.now(timezone.utc).isoformat(timespec="minutes")})
+            ECARTEES.write_text(json.dumps(ecartees, ensure_ascii=False, indent=1), encoding="utf-8")
+            telegram.envoyer("🚫 C'est noté, cette voiture n'apparaîtra plus sur le site."
+                             + (f"\nRaison enregistrée : <i>{telegram._e(m.group(2).strip())}</i>" if m.group(2).strip() else ""))
+            continue
         l = annonce_depuis_texte(t)
         ev = evaluer(l, cat, cfg, base)
         telegram.envoyer(telegram.formater_analyse(ev.to_dict()))
@@ -130,7 +140,10 @@ def alimenter_base(l: Listing, cat: Catalogue, base: BasePrixFR) -> bool:
 
 def publier_site(retenues: list[dict], base: BasePrixFR):
     SITE.mkdir(exist_ok=True)
-    meta = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "prix_fr": len(base.lignes)}
+    meta = {"maj": datetime.now(timezone.utc).isoformat(timespec="minutes"), "prix_fr": len(base.lignes),
+            "bot": telegram.nom_bot()}
+    ecartees = {e["id"] for e in charger_json(ECARTEES, [])}
+    retenues = [r for r in retenues if r.get("cle") not in ecartees and not any(i in (r.get("url") or "") for i in ecartees)]
     (SITE / "annonces.json").write_text(json.dumps({"meta": meta, "annonces": retenues}, ensure_ascii=False),
                                         encoding="utf-8")
 

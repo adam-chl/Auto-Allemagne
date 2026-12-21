@@ -39,6 +39,12 @@
   .fav { font:inherit; font-size:20px; line-height:1; border:0; background:none; cursor:pointer; padding:0 0 0 6px; color:var(--mut); }
   .fav.on { color:#eab308; }
   .photo { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:var(--line); }
+  .nouveau { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#dc2626; border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:middle; }
+  .ecart { font:inherit; font-size:13px; border:1px solid var(--line); background:none; color:var(--mut); border-radius:8px; padding:4px 8px; cursor:pointer; }
+  .ecart-form { display:flex; flex-direction:column; gap:6px; }
+  .ecart-form textarea { font:inherit; font-size:13px; padding:6px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--txt); }
+  .ecart-form button { font:inherit; font-size:13px; padding:6px 10px; border-radius:8px; border:0; background:#dc2626; color:#fff; cursor:pointer; }
+  #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--txt); color:var(--bg); padding:10px 14px; border-radius:10px; font-size:14px; max-width:90vw; z-index:9; }
   .vide { grid-column:1/-1; text-align:center; color:var(--mut); padding:40px; }
 </style>
 </head>
@@ -55,7 +61,11 @@
 <section class="etude" id="v-favoris" hidden>
   <p class="mut">Les annonces que tu as marquées d'une étoile. Elles restent ici même si elles disparaissent de l'étude. Les favoris sont gardés dans ce navigateur : ceux du téléphone et ceux de l'ordinateur sont séparés.</p>
   <div class="grille" id="fav-liste"></div>
+  <h2 id="ec-titre">Voitures écartées</h2>
+  <p class="mut">Elles sont cachées partout sur le site. Ta raison est envoyée au bot Telegram et gardée pour affiner les prochaines alertes.</p>
+  <div class="grille" id="ec-liste"></div>
 </section>
+<div id="toast" hidden></div>
 <section class="etude" id="v-etude" hidden>
   <div class="mut" id="e-date"></div>
   <h2>Méthode</h2><ul id="e-methode" class="mut"></ul>
@@ -96,6 +106,41 @@ function rendreFavoris() {
   document.getElementById("fav-liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucun favori pour l\'instant. Clique sur l\'étoile ☆ d\'une annonce pour la garder ici.</div>';
 }
 
+// Voitures écartées (gardées dans le navigateur + envoyées au bot Telegram)
+let BOT = "";
+const idAnnonce = d => d.id || d.cle || cleFav(d);
+const lireEc = () => { try { return JSON.parse(localStorage.getItem("ecartees") || "{}"); } catch { return {}; } };
+let ECART = lireEc();
+const H48 = 48 * 3600 * 1000;
+const estNouveau = d => { const t = Date.parse(d.premiere_vue || d.recu_le || 0); return t && Date.now() - t < H48; };
+function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 6000); }
+function rendreEcartees() {
+  const l = Object.values(ECART);
+  document.getElementById("ec-titre").textContent = `Voitures écartées (${l.length})`;
+  document.getElementById("ec-liste").innerHTML = l.map(e => `<div class="c"><div class="t">${esc(e.titre)}</div><div class="mut">${esc(e.ville || "")} · ${eur(e.prix)}</div>
+    <div style="font-size:13px">Raison : ${esc(e.raison || "—")}</div><button class="ecart" data-retablir="${esc(e.id)}">Rétablir sur ce navigateur</button></div>`).join("") || '<div class="vide">Aucune voiture écartée.</div>';
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.ecart[data-id]");
+  if (b) { const f = b.nextElementSibling; f.hidden = !f.hidden; if (!f.hidden) f.querySelector("textarea").focus(); return; }
+  const ok = e.target.closest("button[data-ok]");
+  if (ok) {
+    const id = ok.dataset.ok, d = PARID[id], raison = ok.parentElement.querySelector("textarea").value.trim().replace(/\s+/g, " ");
+    ECART = lireEc(); ECART[id] = {id, raison, titre: d ? `${d.modele} · ${d.moteur}` : id, ville: d?.ville, prix: d?.prix, date: new Date().toISOString()};
+    localStorage.setItem("ecartees", JSON.stringify(ECART));
+    const cmd = `/ecarter ${id} ${raison}`.trim();
+    (navigator.clipboard?.writeText(cmd) || Promise.reject()).then(() => {
+      toast(BOT ? "Commande copiée : colle-la dans le chat du bot et envoie-la." : "Commande copiée : colle-la dans le chat de ton bot Telegram.");
+      if (BOT) window.open(`https://t.me/${BOT}`, "_blank", "noopener");
+    }).catch(() => toast("Envoie ceci à ton bot Telegram : " + cmd));
+    RENDUS.forEach(f => f()); rendreEcartees(); rendreFavoris();
+    return;
+  }
+  const r = e.target.closest("button[data-retablir]");
+  if (r) { ECART = lireEc(); delete ECART[r.dataset.retablir]; localStorage.setItem("ecartees", JSON.stringify(ECART)); RENDUS.forEach(f => f()); rendreEcartees(); }
+});
+const PARID = {};
+
 // Filtres communs aux deux onglets
 function filtres(id, donnees, rendu, avecSuspect) {
   const uniq = k => [...new Set(donnees.map(d => d[k]).filter(Boolean))].sort();
@@ -113,6 +158,7 @@ function filtres(id, donnees, rendu, avecSuspect) {
     `<input data-k="finition" type="search" placeholder="Finition (ex : M Sport)" style="width:170px">` +
     num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) + num("trajet_max", "Trajet max (h)", 130) +
     `<label class="mut"><input type="checkbox" data-k="favoris"> ⭐ favoris seulement</label>` +
+    `<label class="mut"><input type="checkbox" data-k="nouveau"> 🆕 nouvelles seulement</label>` +
     (avecSuspect ? `<label class="mut"><input type="checkbox" data-k="sans_suspect"> masquer les prix suspects</label>` : "") +
     `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="trajet">Trajet le plus court</option><option value="date">Reçues en dernier</option></select>` +
     `<button type="button" data-raz>Réinitialiser</button>`;
@@ -131,6 +177,8 @@ function appliquer(donnees, f) {
     (n("annee_min") == null || d.annee >= n("annee_min")) && (n("marge_min") == null || d.marge >= n("marge_min")) &&
     (n("trajet_max") == null || (d.trajet && d.trajet.heures <= n("trajet_max"))) &&
     !(f.favoris && !FAV[cleFav(d)]) &&
+    !(f.nouveau && !estNouveau(d)) &&
+    !ECART[idAnnonce(d)] &&
     !(f.sans_suspect && d.alerte));
   const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0), trajet: d => d.trajet ? d.trajet.heures : 99}[f.tri || "marge"];
   return l.sort((a, b) => (!!a.alerte - !!b.alerte) || (cle(a) - cle(b)));
@@ -138,9 +186,10 @@ function appliquer(donnees, f) {
 
 function carte(d) {
   const cle = cleFav(d); PARCLE[cle] = d;
+  const id = idAnnonce(d); PARID[id] = d;
   return `<div class="c">
     ${d.photo ? `<img class="photo" src="${esc(d.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
+    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}${estNouveau(d) ? '<span class="nouveau">NOUVEAU</span>' : ""}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
     ${d.trajet ? `<div class="mut" style="font-size:13px">🚗 depuis Drancy : ${esc(d.trajet.texte)}</div>` : ""}
     <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>
     <div>${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + (d.boite === "auto" ? "automatique" : "manuelle") : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
@@ -155,12 +204,15 @@ function carte(d) {
     <details><summary>Frais ${eur(d.frais_total)} · prix FR ${eur(d.prix_fr_estime)} (${esc(d.methode_prix)})</summary>
       ${Object.entries(d.frais || {}).map(([k, v]) => `${esc(k)} : ${eur(v)}`).join("<br>")}</details>
     ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${d.lien_direct === false ? "Retrouver l'annonce sur " : "Voir l'annonce sur "}${esc(d.source)}</a>` : ""}
+    <div><button class="ecart" data-id="${esc(id)}">🚫 Écarter cette voiture</button>
+      <div class="ecart-form" hidden><textarea rows="2" placeholder="Pourquoi ? (ex : trop loin, couleur, kilométrage douteux…)"></textarea><button data-ok="${esc(id)}">Écarter et envoyer au bot</button></div></div>
   </div>`;
 }
 
 // Onglet Alertes
 fetch("annonces.json", {cache: "no-store"}).then(r => r.json()).then(j => {
   const data = j.annonces || [];
+  BOT = j.meta?.bot || "";
   const maj = j.meta?.maj ? new Date(j.meta.maj).toLocaleString("fr-FR") : "?";
   document.getElementById("meta").textContent = `${data.length} alertes rentables · mis à jour le ${maj} · ${j.meta?.prix_fr ?? 0} prix France en base`;
   filtres("f-alertes", data, f => {
@@ -192,7 +244,7 @@ function onglet(e) {
   }
   history.replaceState(null, "", e === "alertes" ? "#" : "#" + e);
 }
-rendreFavoris();
+rendreFavoris(); rendreEcartees();
 document.getElementById("t-favoris").onclick = () => onglet("favoris");
 document.getElementById("t-etude").onclick = () => onglet("etude");
 document.getElementById("t-alertes").onclick = () => onglet("alertes");

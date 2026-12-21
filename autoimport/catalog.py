@@ -131,6 +131,9 @@ class Catalogue:
                 # "kein Unfall", "unfallfrei", "geen schade" ne sont pas des drapeaux rouges
                 if re.search(rf"(kein|keine|ohne|geen|sans|pas d.)\s*{motif}|{motif}frei|{motif}vrij", t):
                     continue
+                # « Steuerkette neu », « chaîne remplacée » : pièce déjà changée, c'est plutôt un bon point
+                if re.search(rf"{motif}[\w/ -]{{0,12}}?(neu|erneuert|gewechselt|getauscht|nouvelle|neuve|remplac)", t):
+                    continue
                 a.drapeaux.append(motif)
         return a
 

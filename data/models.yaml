@@ -241,6 +241,27 @@ finitions:
 
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
 drapeaux_rouges:
+  - defekt
+  - steuerkette
+  - notlauf
+  - fehlercode
+  - motor läuft unrund
+  - unrund
+  - springt nicht
+  - raucht
+  - ölverbrauch
+  - zweimassen
+  - endommag
+  - accident
+  - schade
+  - nur an händler
+  - nur für händler
+  - händler/export
+  - gewerbe
+  - no sale to priva
+  - marchand ou export
+  - mode dégradé
+  - lampe leuchtet
   - wildschaden
   - hagelschaden
   - kupplungsschaden
