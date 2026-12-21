@@ -166,6 +166,25 @@ PREMIERE_VUE: dict[str, str] = json.loads(_PREMIERE_VUE_FICHIER.read_text(encodi
 _ID_AS24 = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
 
 
+_PRO = re.compile(r"pro\b|pros\b|export|marchand|particulier|händler|handel|gewerbe|privat|wiederverk", re.I)
+_DEGAT = re.compile(r"endommag|accident|grêle|hagel|défaut|defekt|voyant|lampe|leuchte|moteur|chaîne|steuerkette|huile|öl|"
+                    r"fume|raucht|frein|tôle|carrosserie|pare-chocs|choc|rayure|griffe|calculateur|démarre|dégradé|notlauf|"
+                    r"transmission|bimasse|zweimassen|fehlercode|codes|unrund|schade|schaden|lève-vitres|wastegate|"
+                    r"motopropulseur|témoin|kupplung|getriebe|geräusch|unfall|dégât|abîm", re.I)
+
+
+def types_probleme(probleme: str) -> list[str]:
+    """« pro » (vente réservée aux pros / export) et/ou « endommagee » (dégât ou défaut)."""
+    if not probleme:
+        return []
+    t = []
+    if _PRO.search(probleme):
+        t.append("pro")
+    if _DEGAT.search(probleme.replace("réservée aux pros", "")) or not t:
+        t.append("endommagee")
+    return t
+
+
 def verif(url: str, photo: str):
     for x in (url or "", photo or ""):
         m = _ID_AS24.search(x)
@@ -369,8 +388,10 @@ def main():
         v = verif(l.url, d["photo"])
         # Abîmée ou réservée aux pros : gardée, mais rangée à part (case à cocher sur le site).
         probleme = v[1] if v and v[0] == "ko" else (
-            "mention suspecte dans l'annonce : " + ", ".join(ev.analyse.drapeaux) if ev.analyse and ev.analyse.drapeaux else "")
+            "mention suspecte dans l'annonce : « " + " », « ".join(dict.fromkeys(
+                re.sub(r"\(\?.*\)|[?\\]", "", x).strip() for x in ev.analyse.drapeaux)) + " »" if ev.analyse and ev.analyse.drapeaux else "")
         d["abimee"] = bool(probleme)
+        d["types_probleme"] = types_probleme(probleme)
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
@@ -381,8 +402,11 @@ def main():
                 d["analyse"].insert(0, "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.")
             d["verifiee"] = bool(v)
             if probleme:
-                d["analyse"].insert(0, f"🛠️ Abîmée ou réservée aux pros : {probleme}. Marge calculée comme si elle était saine : "
-                                       "compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.")
+                libelle = " et ".join({"pro": "🏢 réservée aux pros / export", "endommagee": "🔧 endommagée"}[t]
+                                      for t in d["types_probleme"])
+                d["analyse"].insert(0, f"{libelle[0:2]}{libelle[2:3].upper()}{libelle[3:]} : {probleme}. Marge calculée "
+                                       "comme si elle était saine : compte les réparations en plus, ou vérifie qu'un "
+                                       "particulier peut l'acheter.")
                 d["note"] = round(max(0, d["note"] - 3), 1)
             d["mediane_etranger"] = round(m) if m else None
             if ev.estimation and l.prix < SEUIL_PRIX_SUSPECT * ev.estimation.prix:
