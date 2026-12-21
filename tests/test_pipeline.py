@@ -167,3 +167,13 @@ def test_photo_email_ignore_logo():
     b = BeautifulSoup('<div><img src="https://x.de/logo.png"><img src="https://x.de/p.jpg" width="1" height="1">'
                       '<img src="https://img.x.de/abc/640x480.jpg"></div>', "html.parser")
     assert _photo(b) == "https://img.x.de/abc/640x480.jpg"
+
+
+def test_cylindree_departage_moteurs():
+    from autoimport.catalog import Catalogue
+    from autoimport.listing import Listing
+    cat = Catalogue()
+    l = Listing(source="x", pays="BE", titre="Volkswagen Golf 1.0 TSI BMT Comfortline", prix=6800, km=79000,
+                annee=2018, kw=81, carburant="essence")
+    m = cat.identifier(l)
+    assert m.moteur["id"] == "1.0-tsi"

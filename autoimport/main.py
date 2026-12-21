@@ -11,7 +11,7 @@ import email
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -27,6 +27,8 @@ RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "data"
 SITE = RACINE / "docs"
 MAX_ANNONCES_SITE = 3000
+RECENTES = DATA / "etude" / "alertes_recentes.json"   # annonces étrangères reçues par email, pour l'étude
+JOURS_RECENTES = 14
 
 
 def charger_json(p: Path, defaut):
@@ -41,6 +43,7 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
     retenues: list[dict] = charger_json(DATA / "annonces.json", [])
     stats = {"manuelles": traiter_telegram(cat, cfg, base, envoyer), "emails": 0, "annonces": 0, "fr_ajoutees": 0, "evaluees": 0, "retenues": 0, "rejets": {}}
     nouvelles = []
+    recentes = charger_json(RECENTES, [])
 
     for msg in messages:
         stats["emails"] += 1
@@ -59,6 +62,8 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
                 continue
             ev = evaluer(l, cat, cfg, base)
             stats["evaluees"] += 1
+            if ev.modele_id:  # gardée pour l'étude du marché (recalculée toutes les 12 h)
+                recentes.append(l.to_dict())
             if ev.retenue:
                 nouvelles.append(ev.to_dict())
             else:
@@ -73,6 +78,9 @@ def traiter(messages, cfg: dict, envoyer: bool = True) -> dict:
 
     retenues = (nouvelles + retenues)[:MAX_ANNONCES_SITE]
     (DATA / "annonces.json").write_text(json.dumps(retenues, ensure_ascii=False, indent=1), encoding="utf-8")
+    limite = (datetime.now(timezone.utc) - timedelta(days=JOURS_RECENTES)).isoformat(timespec="minutes")
+    recentes = [r for r in recentes if (r.get("recu_le") or "") >= limite]
+    RECENTES.write_text(json.dumps(recentes, ensure_ascii=False, indent=0), encoding="utf-8")
     (DATA / "vus.json").write_text(json.dumps(vus[-50000:]), encoding="utf-8")
     base.sauver()
     publier_site(retenues, base)

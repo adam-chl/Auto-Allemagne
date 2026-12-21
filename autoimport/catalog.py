@@ -105,6 +105,13 @@ class Catalogue:
             trouves.append(mot)
         if not trouves:
             return None
+        if len(trouves) > 1:
+            # La cylindrée écrite dans le titre (« 1.0 TSI », « 1,2 TSI ») départage les moteurs de même puissance.
+            cyl = re.findall(r"\b(\d)[.,](\d)\b", l.titre)
+            if cyl:
+                memes = [mo for mo in trouves if any(f"{a}.{b}" in mo["nom"] for a, b in cyl)]
+                if memes:
+                    trouves = memes
         # Quand deux moteurs correspondent (année charnière), on garde le plus prudent.
         ordre = {"eviter": 0, "prudence": 1, "ok": 2}
         return sorted(trouves, key=lambda x: ordre[x["verdict"]])[0]

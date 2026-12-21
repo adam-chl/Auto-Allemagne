@@ -241,6 +241,15 @@ finitions:
 
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
 drapeaux_rouges:
+  - wildschaden
+  - hagelschaden
+  - kupplungsschaden
+  - getriebeschaden
+  - braucht öl
+  - geräusch
+  - only export
+  - export only
+  - non europe
   - témoins?
   - voyants?
   - warnlampe

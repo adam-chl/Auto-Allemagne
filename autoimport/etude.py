@@ -76,7 +76,7 @@ POINTS_MOTEUR = {
 
 FORMATS = {
     # fichier: (colonnes, pays fixe, source)
-    "etranger.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "pays", "vendeur"], None, "AutoScout24"),
+    "etranger.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "pays", "vendeur", "photo"], None, "AutoScout24"),
     "france.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "vendeur"], "FR", "AutoScout24.fr"),
     "france_lacentrale.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "vendeur", "url"], "FR", "La Centrale"),
     "etranger_local.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "pays", "vendeur", "url"], None, None),
@@ -125,6 +125,8 @@ def _charger_breaks() -> set[tuple[str, str, int]]:
 
 
 BREAKS = _charger_breaks()
+RELEVE_ETRANGER = "21 décembre 2026"
+RELEVE_FRANCE = "20 décembre 2026"
 
 
 def _charger_photos() -> dict[tuple[str, int], str]:
@@ -192,10 +194,25 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
                         km=int(d["km"]) if d["km"].isdigit() else None, annee=annee, kw=kw, carburant=c,
                         boite=boite, vendeur=vendeur, texte=f"{titre} · {d['ville']}", url=d.get("url", ""))
             l.ville = d["ville"]
+            l.photo = d.get("photo", "")
             if any(mot in titre.lower() and v == d["ville"] and p == l.prix for mot, v, p in BREAKS):
                 l.texte += " · break (filtre carrosserie AutoScout24)"
             annonces.append(completer(l))
     return annonces
+
+
+def annonces_des_alertes() -> list[Listing]:
+    """Annonces étrangères reçues par les alertes email des 14 derniers jours (voir main.py)."""
+    chemin = ETUDE / "alertes_recentes.json"
+    if not chemin.exists():
+        return []
+    champs = set(Listing.__dataclass_fields__)
+    out = []
+    for r in json.loads(chemin.read_text(encoding="utf-8")):
+        l = Listing(**{k: v for k, v in r.items() if k in champs})
+        l.ville = ""
+        out.append(l)
+    return out
 
 
 def lien_recherche(modele_id: str, l: Listing) -> str:
@@ -257,6 +274,8 @@ def main():
     cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
     cat = Catalogue()
     etr = lire_csv("etranger.csv", True) + lire_csv("etranger_local.csv", True)
+    n_releve = len(etr)
+    etr += annonces_des_alertes()
     fra = lire_csv("france.csv", False) + lire_csv("france_lacentrale.csv", False)
 
     # 1. Base de prix France (prix ramenés à une vente entre particuliers).
@@ -270,6 +289,11 @@ def main():
         prix_part = round(l.prix * (COEF_PRO_VERS_PARTICULIER if l.vendeur == "pro" else 1))
         base.ajouter(ident.modele_id, ident.moteur["id"], l.annee, l.km, prix_part, "autoscout24.fr", l.titre)
         fr_ident.append((l, ident, prix_part))
+
+    # Prix France reçus par les alertes email (leboncoin, La Centrale…), comme dans les alertes Telegram.
+    base_alertes = BasePrixFR(RACINE / "data" / "prix_fr.csv")
+    base.lignes += base_alertes.lignes
+    n_fr_alertes = len(base_alertes.lignes)
 
     # 2. Médianes étrangères par modèle / moteur / année (pour juger le prix dans son propre marché).
     groupes: dict[tuple, list[int]] = {}
@@ -290,7 +314,7 @@ def main():
         d = ev.to_dict()
         d["ville"] = getattr(l, "ville", "")
         d["trajet"] = trajet_depuis_drancy(d["ville"])
-        d["photo"] = PHOTOS.get((d["ville"], l.prix))
+        d["photo"] = l.photo or PHOTOS.get((d["ville"], l.prix))
         if not l.url:
             d["url"] = lien_recherche(ev.modele_id, l) if ev.modele_id else ""
         d["lien_direct"] = bool(l.url)
@@ -335,7 +359,7 @@ def main():
                  note_moteur=ident.moteur.get("note", ""), prix_fr_estime=est.prix, methode_prix=est.methode,
                  revente=revente, frais=frais.lignes, frais_total=frais.total, marge=marge,
                  ville=getattr(l, "ville", ""), trajet=trajet_depuis_drancy(getattr(l, "ville", "")),
-                 photo=PHOTOS.get((getattr(l, "ville", ""), l.prix)), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
+                 photo=l.photo or PHOTOS.get((getattr(l, "ville", ""), l.prix)), source=l.source, url=l.url or lien_recherche(ident.modele_id, l),
                  finition=cat.finition(ident.modele, l), revente_niveau=cat.revente(ident.modele, l)[0],
                  options=ev.analyse.options if ev.analyse else [], positifs=[], drapeaux=[],
                  ecart_marche=round((1 - l.prix / est.prix) * 100))
@@ -379,11 +403,13 @@ def main():
     out = {
         "date": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "methode": [
-            f"{len(etr)} annonces relevées en Allemagne, Belgique et Pays-Bas (AutoScout24, Marktplaats, 2dehands) et "
-            f"{len(fra)} en France (AutoScout24.fr, La Centrale), le 20 décembre 2026. mobile.de et leboncoin interdisent "
-            "la lecture automatique de leurs pages : ils ne sont pas dans l'étude, mais tes alertes email les couvrent.",
-            "Sur Marktplaats et 2dehands, aucune annonce n'est rentable : les particuliers néerlandais et belges "
-            "affichent des prix proches des prix français. L'Allemagne reste la meilleure source.",
+            f"{n_releve} annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le {RELEVE_ETRANGER} "
+            f"(compactes et berlines seulement), et {len(fra)} en France (AutoScout24.fr, La Centrale) le {RELEVE_FRANCE}.",
+            f"Mise à jour automatique toutes les 12 heures : l'étude ajoute les {len(etr) - n_releve} annonces étrangères "
+            f"reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et {n_fr_alertes} prix France "
+            "reçus par email, puis recalcule toutes les marges.",
+            "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude "
+            "seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
             "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € "
             "(8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), "
             "Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours "
