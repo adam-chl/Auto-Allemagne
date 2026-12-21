@@ -49,7 +49,10 @@ class Evaluation:
         }
 
 
-def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, **opts_prix) -> Evaluation:
+def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_drapeaux: bool = False,
+            **opts_prix) -> Evaluation:
+    """tolerer_drapeaux : l'annonce suspecte (dégâts, réservée aux pros…) est quand même chiffrée ;
+    les drapeaux restent dans ev.analyse.drapeaux pour l'afficher à part sur le site."""
     ev = Evaluation(l, retenue=False)
     crit = cfg["criteres"]
     ident = cat.identifier(l)
@@ -85,7 +88,7 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, **opts_prix
     plafond = min(crit["prix_max_achat"], ident.modele.get("prix_max_achat", crit["prix_max_achat"]))
     if l.prix and l.prix > plafond:
         ev.raisons_rejet.append(f"prix {l.prix} € > plafond {plafond} €")
-    if ev.analyse.drapeaux:
+    if ev.analyse.drapeaux and not tolerer_drapeaux:
         ev.raisons_rejet.append("drapeau rouge : " + ", ".join(ev.analyse.drapeaux))
     if ev.raisons_rejet:
         return ev

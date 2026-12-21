@@ -338,7 +338,7 @@ def main():
     groupes: dict[tuple, list[int]] = {}
     evals = []
     for l in etr:
-        ev = evaluer(l, cat, cfg, base, **OPTS_PRIX)
+        ev = evaluer(l, cat, cfg, base, tolerer_drapeaux=True, **OPTS_PRIX)
         evals.append(ev)
         if ev.moteur_id and not (ev.analyse and ev.analyse.drapeaux):
             groupes.setdefault((ev.modele_id, ev.moteur_id, l.annee), []).append(l.prix)
@@ -367,9 +367,10 @@ def main():
             continue
         d["premiere_vue"] = PREMIERE_VUE.setdefault(d["id"], MAINTENANT)
         v = verif(l.url, d["photo"])
-        if ev.retenue and v and v[0] == "ko":
-            ev.retenue = False
-            ev.raisons_rejet.insert(0, f"vérifiée sur l'annonce : {v[1]}")
+        # Abîmée ou réservée aux pros : gardée, mais rangée à part (case à cocher sur le site).
+        probleme = v[1] if v and v[0] == "ko" else (
+            "mention suspecte dans l'annonce : " + ", ".join(ev.analyse.drapeaux) if ev.analyse and ev.analyse.drapeaux else "")
+        d["abimee"] = bool(probleme)
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
@@ -379,6 +380,10 @@ def main():
             elif v and v[0] == "ok":
                 d["analyse"].insert(0, "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.")
             d["verifiee"] = bool(v)
+            if probleme:
+                d["analyse"].insert(0, f"🛠️ Abîmée ou réservée aux pros : {probleme}. Marge calculée comme si elle était saine : "
+                                       "compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.")
+                d["note"] = round(max(0, d["note"] - 3), 1)
             d["mediane_etranger"] = round(m) if m else None
             if ev.estimation and l.prix < SEUIL_PRIX_SUSPECT * ev.estimation.prix:
                 d["alerte"] = "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."

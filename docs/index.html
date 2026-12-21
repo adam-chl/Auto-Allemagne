@@ -159,6 +159,7 @@ function filtres(id, donnees, rendu, avecSuspect) {
     num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) + num("trajet_max", "Trajet max (h)", 130) +
     `<label class="mut"><input type="checkbox" data-k="favoris"> ⭐ favoris seulement</label>` +
     `<label class="mut"><input type="checkbox" data-k="nouveau"> 🆕 nouvelles seulement</label>` +
+    `<select data-k="etat"><option value="">Saines seulement</option><option value="tout">Saines + abîmées / pros</option><option value="abimee">🛠️ Abîmées / pros seulement</option></select>` +
     (avecSuspect ? `<label class="mut"><input type="checkbox" data-k="sans_suspect"> masquer les prix suspects</label>` : "") +
     `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="trajet">Trajet le plus court</option><option value="date">Reçues en dernier</option></select>` +
     `<button type="button" data-raz>Réinitialiser</button>`;
@@ -178,6 +179,7 @@ function appliquer(donnees, f) {
     (n("trajet_max") == null || (d.trajet && d.trajet.heures <= n("trajet_max"))) &&
     !(f.favoris && !FAV[cleFav(d)]) &&
     !(f.nouveau && !estNouveau(d)) &&
+    (f.etat === "tout" || (f.etat === "abimee" ? !!d.abimee : !d.abimee)) &&
     !ECART[idAnnonce(d)] &&
     !(f.sans_suspect && d.alerte));
   const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0), trajet: d => d.trajet ? d.trajet.heures : 99}[f.tri || "marge"];
@@ -189,7 +191,7 @@ function carte(d) {
   const id = idAnnonce(d); PARID[id] = d;
   return `<div class="c">
     ${d.photo ? `<img class="photo" src="${esc(d.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}${estNouveau(d) ? '<span class="nouveau">NOUVEAU</span>' : ""}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
+    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}${estNouveau(d) ? '<span class="nouveau">NOUVEAU</span>' : ""}${d.abimee ? '<span class="nouveau" style="background:#b45309">🛠️ ABÎMÉE / PRO</span>' : ""}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
     ${d.trajet ? `<div class="mut" style="font-size:13px">🚗 depuis Drancy : ${esc(d.trajet.texte)}</div>` : ""}
     <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>
     <div>${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + (d.boite === "auto" ? "automatique" : "manuelle") : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>
