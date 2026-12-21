@@ -61,8 +61,9 @@
 <section class="etude" id="v-favoris" hidden>
   <p class="mut">Les annonces que tu as marquées d'une étoile. Elles restent ici même si elles disparaissent de l'étude. Les favoris sont gardés dans ce navigateur : ceux du téléphone et ceux de l'ordinateur sont séparés.</p>
   <div class="grille" id="fav-liste"></div>
-  <h2 id="ec-titre">Voitures écartées</h2>
-  <p class="mut">Elles sont cachées partout sur le site. Ta raison est envoyée au bot Telegram et gardée pour affiner les prochaines alertes.</p>
+  <h2 id="ec-titre">Voitures supprimées</h2>
+  <p class="mut">Elles sont cachées partout sur ce navigateur. Pour que Claude ajuste les filtres d'après tes raisons, clique sur « Copier mes raisons » et colle le texte dans la conversation.</p>
+  <p><button class="ecart" id="ec-copier">📋 Copier mes raisons</button></p>
   <div class="grille" id="ec-liste"></div>
 </section>
 <div id="toast" hidden></div>
@@ -116,9 +117,9 @@ const estNouveau = d => { const t = Date.parse(d.premiere_vue || d.recu_le || 0)
 function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 6000); }
 function rendreEcartees() {
   const l = Object.values(ECART);
-  document.getElementById("ec-titre").textContent = `Voitures écartées (${l.length})`;
+  document.getElementById("ec-titre").textContent = `Voitures supprimées (${l.length})`;
   document.getElementById("ec-liste").innerHTML = l.map(e => `<div class="c"><div class="t">${esc(e.titre)}</div><div class="mut">${esc(e.ville || "")} · ${eur(e.prix)}</div>
-    <div style="font-size:13px">Raison : ${esc(e.raison || "—")}</div><button class="ecart" data-retablir="${esc(e.id)}">Rétablir sur ce navigateur</button></div>`).join("") || '<div class="vide">Aucune voiture écartée.</div>';
+    <div style="font-size:13px">Raison : ${esc(e.raison || "—")}</div><button class="ecart" data-retablir="${esc(e.id)}">Rétablir sur ce navigateur</button></div>`).join("") || '<div class="vide">Aucune voiture supprimée.</div>';
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button.ecart[data-id]");
@@ -128,11 +129,7 @@ document.addEventListener("click", e => {
     const id = ok.dataset.ok, d = PARID[id], raison = ok.parentElement.querySelector("textarea").value.trim().replace(/\s+/g, " ");
     ECART = lireEc(); ECART[id] = {id, raison, titre: d ? `${d.modele} · ${d.moteur}` : id, ville: d?.ville, prix: d?.prix, date: new Date().toISOString()};
     localStorage.setItem("ecartees", JSON.stringify(ECART));
-    const cmd = `/ecarter ${id} ${raison}`.trim();
-    (navigator.clipboard?.writeText(cmd) || Promise.reject()).then(() => {
-      toast(BOT ? "Commande copiée : colle-la dans le chat du bot et envoie-la." : "Commande copiée : colle-la dans le chat de ton bot Telegram.");
-      if (BOT) window.open(`https://t.me/${BOT}`, "_blank", "noopener");
-    }).catch(() => toast("Envoie ceci à ton bot Telegram : " + cmd));
+    toast("Voiture supprimée. Tu la retrouves en bas de l'onglet Favoris si tu changes d'avis.");
     RENDUS.forEach(f => f()); rendreEcartees(); rendreFavoris();
     return;
   }
@@ -140,6 +137,11 @@ document.addEventListener("click", e => {
   if (r) { ECART = lireEc(); delete ECART[r.dataset.retablir]; localStorage.setItem("ecartees", JSON.stringify(ECART)); RENDUS.forEach(f => f()); rendreEcartees(); }
 });
 const PARID = {};
+document.getElementById("ec-copier").onclick = () => {
+  const l = Object.values(lireEc());
+  const t = "Voitures que j'ai supprimées du site :\n" + l.map(e => `- ${e.titre}, ${e.ville || "?"}, ${e.prix ?? "?"} € (id ${e.id}) : ${e.raison || "sans raison"}`).join("\n");
+  (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast("Copié : colle-le dans la conversation avec Claude.")).catch(() => toast(t));
+};
 
 // Filtres communs aux deux onglets
 function filtres(id, donnees, rendu, avecSuspect) {
@@ -206,8 +208,8 @@ function carte(d) {
     <details><summary>Frais ${eur(d.frais_total)} · prix FR ${eur(d.prix_fr_estime)} (${esc(d.methode_prix)})</summary>
       ${Object.entries(d.frais || {}).map(([k, v]) => `${esc(k)} : ${eur(v)}`).join("<br>")}</details>
     ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${d.lien_direct === false ? "Retrouver l'annonce sur " : "Voir l'annonce sur "}${esc(d.source)}</a>` : ""}
-    <div><button class="ecart" data-id="${esc(id)}">🚫 Écarter cette voiture</button>
-      <div class="ecart-form" hidden><textarea rows="2" placeholder="Pourquoi ? (ex : trop loin, couleur, kilométrage douteux…)"></textarea><button data-ok="${esc(id)}">Écarter et envoyer au bot</button></div></div>
+    <div><button class="ecart" data-id="${esc(id)}">🗑️ Supprimer</button>
+      <div class="ecart-form" hidden><textarea rows="2" placeholder="Pourquoi ? (ex : trop loin, couleur, kilométrage douteux…)"></textarea><button data-ok="${esc(id)}">Supprimer</button></div></div>
   </div>`;
 }
 
