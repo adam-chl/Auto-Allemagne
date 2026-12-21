@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annonces import auto</title>
+<title>Import auto</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --txt:#1c1f24; --mut:#6b7280; --ok:#15803d; --warn:#b45309; --line:#e5e7eb; --acc:#1d4ed8; }
   @media (prefers-color-scheme: dark) { :root { --bg:#111318; --card:#1a1d24; --txt:#e8eaee; --mut:#9aa1ad; --line:#2a2f39; --ok:#4ade80; --warn:#fbbf24; --acc:#60a5fa; } }
@@ -53,11 +53,27 @@
   <h1>Annonces import auto</h1>
   <div class="mut" id="meta">Chargement…</div>
 </header>
-<div class="onglets"><button id="t-alertes" class="on">Alertes</button><button id="t-etude">Étude du marché</button><button id="t-favoris">⭐ Favoris</button></div>
-<div id="v-alertes">
-<div class="filtres" id="f-alertes"></div>
-<main id="liste"></main>
-</div>
+<div class="onglets"><button id="t-etude" class="on">Étude</button><button id="t-pro">🛠️ Pro / endommagées</button><button id="t-favoris">⭐ Favoris</button><button id="t-infos">ℹ️ Infos site</button></div>
+<section class="etude" id="v-etude">
+  <h2 id="e-titre-imp">Voitures à importer</h2>
+  <div class="filtres" id="f-etude" style="padding:0 0 12px"></div>
+  <div class="grille" id="e-imp"></div>
+  <h2 id="e-titre-fr">Bonnes affaires en France</h2>
+  <div class="grille" id="e-fr"></div>
+</section>
+<section class="etude" id="v-pro" hidden>
+  <p class="mut">Voitures vendues abîmées, avec un défaut signalé, ou réservées aux pros et à l'export. La marge est calculée comme si la voiture était saine : compte les réparations en plus, et vérifie qu'un particulier peut l'acheter.</p>
+  <h2 id="p-titre">Pro / endommagées</h2>
+  <div class="filtres" id="f-pro" style="padding:0 0 12px"></div>
+  <div class="grille" id="p-liste"></div>
+</section>
+<section class="etude" id="v-infos" hidden>
+  <div class="mut" id="e-date"></div>
+  <h2>Écart de prix France / étranger par moteur</h2>
+  <div class="scroll"><table id="e-marche"></table></div>
+  <h2>Méthode</h2><ul id="e-methode" class="mut"></ul>
+  <h2>Annonces écartées par l'étude</h2><div class="mut" id="e-rejets"></div>
+</section>
 <section class="etude" id="v-favoris" hidden>
   <p class="mut">Les annonces que tu as marquées d'une étoile. Elles restent ici même si elles disparaissent de l'étude. Les favoris sont gardés dans ce navigateur : ceux du téléphone et ceux de l'ordinateur sont séparés.</p>
   <div class="grille" id="fav-liste"></div>
@@ -67,18 +83,6 @@
   <div class="grille" id="ec-liste"></div>
 </section>
 <div id="toast" hidden></div>
-<section class="etude" id="v-etude" hidden>
-  <div class="mut" id="e-date"></div>
-  <h2>Méthode</h2><ul id="e-methode" class="mut"></ul>
-  <h2>Écart de prix France / étranger par moteur</h2>
-  <div class="scroll"><table id="e-marche"></table></div>
-  <h2 id="e-titre-imp">Voitures à importer</h2>
-  <div class="filtres" id="f-etude" style="padding:0 0 12px"></div>
-  <div class="grille" id="e-imp"></div>
-  <h2 id="e-titre-fr">Bonnes affaires en France</h2>
-  <div class="grille" id="e-fr"></div>
-  <h2>Annonces écartées</h2><div class="mut" id="e-rejets"></div>
-</section>
 <script>
 const DRAP = {DE:"🇩🇪", NL:"🇳🇱", BE:"🇧🇪", FR:"🇫🇷"};
 const REV = {facile:"🟢 revente facile", correcte:"🟡 revente correcte", lente:"🔴 revente lente"};
@@ -161,7 +165,7 @@ function filtres(id, donnees, rendu, avecSuspect) {
     num("prix_max", "Prix max (€)") + num("km_max", "Km max") + num("annee_min", "Année min", 110) + num("marge_min", "Marge min (€)", 130) + num("trajet_max", "Trajet max (h)", 130) +
     `<label class="mut"><input type="checkbox" data-k="favoris"> ⭐ favoris seulement</label>` +
     `<label class="mut"><input type="checkbox" data-k="nouveau"> 🆕 nouvelles seulement</label>` +
-    `<select data-k="etat"><option value="">Saines seulement</option><option value="tout">Saines + abîmées / pros</option><option value="abimee">🛠️ Abîmées / pros seulement</option></select>` +
+
     (avecSuspect ? `<label class="mut"><input type="checkbox" data-k="sans_suspect"> masquer les prix suspects</label>` : "") +
     `<select data-k="tri"><option value="marge">Meilleure marge</option><option value="note">Meilleure note</option><option value="prix">Prix croissant</option><option value="km">Km croissant</option><option value="annee">Plus récentes</option><option value="trajet">Trajet le plus court</option><option value="date">Reçues en dernier</option></select>` +
     `<button type="button" data-raz>Réinitialiser</button>`;
@@ -181,7 +185,7 @@ function appliquer(donnees, f) {
     (n("trajet_max") == null || (d.trajet && d.trajet.heures <= n("trajet_max"))) &&
     !(f.favoris && !FAV[cleFav(d)]) &&
     !(f.nouveau && !estNouveau(d)) &&
-    (f.etat === "tout" || (f.etat === "abimee" ? !!d.abimee : !d.abimee)) &&
+
     !ECART[idAnnonce(d)] &&
     !(f.sans_suspect && d.alerte));
   const cle = {marge: d => -d.marge, note: d => -d.note, prix: d => d.prix, km: d => d.km ?? 9e9, annee: d => -d.annee, date: d => -Date.parse(d.recu_le || 0), trajet: d => d.trajet ? d.trajet.heures : 99}[f.tri || "marge"];
@@ -213,47 +217,44 @@ function carte(d) {
   </div>`;
 }
 
-// Onglet Alertes
-fetch("annonces.json", {cache: "no-store"}).then(r => r.json()).then(j => {
-  const data = j.annonces || [];
-  BOT = j.meta?.bot || "";
-  const maj = j.meta?.maj ? new Date(j.meta.maj).toLocaleString("fr-FR") : "?";
-  document.getElementById("meta").textContent = `${data.length} alertes rentables · mis à jour le ${maj} · ${j.meta?.prix_fr ?? 0} prix France en base`;
-  filtres("f-alertes", data, f => {
-    const l = appliquer(data, f);
-    document.getElementById("liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune alerte pour ces filtres. Les alertes arrivent avec tes emails de recherche.</div>';
-  }, false);
-}).catch(() => document.getElementById("meta").textContent = "Pas encore de données.");
-
 // Onglet Étude
 fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
   document.getElementById("e-date").textContent = "Étude du " + new Date(j.date).toLocaleDateString("fr-FR", {dateStyle: "long"});
   document.getElementById("e-methode").innerHTML = j.methode.map(x => `<li>${esc(x)}</li>`).join("");
   document.getElementById("e-marche").innerHTML = `<tr><th>Modèle</th><th>Moteur</th><th class="n">Prix FR médian</th><th class="n">Année / km FR</th><th class="n">Prix étranger médian</th><th class="n">Année / km étranger</th><th class="n">Moins cher à l'étranger</th></tr>` +
     j.marche.map(x => `<tr><td>${esc(x.modele)}</td><td>${esc(x.moteur)}</td><td class="n">${eur(x.prix_fr)} <span class="mut">(${x.n_fr})</span></td><td class="n">${Math.round(x.annee_fr)} · ${Math.round(x.km_fr/1000)}k</td><td class="n">${eur(x.prix_etr)} <span class="mut">(${x.n_etr})</span></td><td class="n">${Math.round(x.annee_etr)} · ${Math.round(x.km_etr/1000)}k</td><td class="n"><b>${x.ecart} %</b></td></tr>`).join("");
-  filtres("f-etude", j.importables, f => {
-    const l = appliquer(j.importables, f);
-    document.getElementById("e-titre-imp").textContent = `Voitures à importer (${l.length} sur ${j.importables.length})`;
+  const maj = new Date(j.date).toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"});
+  document.getElementById("meta").textContent = `Mise à jour automatique toutes les 12 h · dernière le ${maj}`;
+  const saines = j.importables.filter(d => !d.abimee), pro = j.importables.filter(d => d.abimee);
+  filtres("f-etude", saines, f => {
+    const l = appliquer(saines, f);
+    document.getElementById("e-titre-imp").textContent = `Voitures à importer (${l.length} sur ${saines.length})`;
     document.getElementById("e-imp").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune annonce pour ces filtres.</div>';
   }, true);
+  filtres("f-pro", pro, f => {
+    const l = appliquer(pro, f);
+    document.getElementById("p-titre").textContent = `Pro / endommagées (${l.length} sur ${pro.length})`;
+    document.getElementById("p-liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune annonce pour ces filtres.</div>';
+  }, true);
+  document.getElementById("t-pro").textContent = `🛠️ Pro / endommagées (${pro.length})`;
   document.getElementById("e-titre-fr").textContent = `Bonnes affaires en France (${j.bonnes_affaires_fr.length})`;
   document.getElementById("e-fr").innerHTML = j.bonnes_affaires_fr.map(carte).join("") || '<div class="vide">Aucune.</div>';
   document.getElementById("e-rejets").textContent = Object.entries(j.rejets).map(([k, v]) => `${k} : ${v}`).join(" · ");
 }).catch(() => {});
 
 function onglet(e) {
-  for (const k of ["alertes", "etude", "favoris"]) {
+  for (const k of ["etude", "pro", "favoris", "infos"]) {
     document.getElementById("v-" + k).hidden = k !== e;
     document.getElementById("t-" + k).classList.toggle("on", k === e);
   }
-  history.replaceState(null, "", e === "alertes" ? "#" : "#" + e);
+  history.replaceState(null, "", e === "etude" ? "#" : "#" + e);
 }
 rendreFavoris(); rendreEcartees();
 document.getElementById("t-favoris").onclick = () => onglet("favoris");
 document.getElementById("t-etude").onclick = () => onglet("etude");
-document.getElementById("t-alertes").onclick = () => onglet("alertes");
-if (location.hash === "#etude") onglet("etude");
-if (location.hash === "#favoris") onglet("favoris");
+document.getElementById("t-pro").onclick = () => onglet("pro");
+document.getElementById("t-infos").onclick = () => onglet("infos");
+if (["#pro", "#favoris", "#infos"].includes(location.hash)) onglet(location.hash.slice(1));
 </script>
 </body>
 </html>
