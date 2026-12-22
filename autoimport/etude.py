@@ -125,7 +125,8 @@ def _charger_breaks() -> set[tuple[str, str, int]]:
 
 
 BREAKS = _charger_breaks()
-RELEVE_ETRANGER = "21 décembre 2026"
+RELEVE_ETRANGER = (json.loads((ETUDE / "releve.json").read_text(encoding="utf-8"))["etranger"]
+                   if (ETUDE / "releve.json").exists() else "21 décembre 2026")
 RELEVE_FRANCE = "20 décembre 2026"
 
 

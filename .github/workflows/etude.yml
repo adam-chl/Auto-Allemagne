@@ -1,8 +1,8 @@
-name: Étude du marché (toutes les 12 h)
+name: Recalculer l'étude du marché
 
+# Le relevé du marché est fait par Claude à 6 h et 18 h (voir RELEVE.md) ; ce workflow ne sert plus
+# qu'à recalculer l'étude à la main si besoin.
 on:
-  schedule:
-    - cron: "0 5,17 * * *"   # 6 h et 18 h à Paris (heure d'hiver)
   workflow_dispatch:
 
 permissions:

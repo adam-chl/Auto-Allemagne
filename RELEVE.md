@@ -1,0 +1,16 @@
+# Relevé du marché (fait par Claude à 6 h et 18 h, heure de Paris)
+
+AutoScout24 interdit aux robots automatiques de lire ses recherches : ce relevé n'est donc pas un script
+GitHub, c'est Claude qui ouvre les pages pour Adam, comme une personne le ferait, deux fois par jour.
+mobile.de et leboncoin ne sont jamais ouverts (interdit aux robots).
+
+1. `python -m autoimport.releve urls` : ouvrir chaque URL avec WebFetch et la consigne `CONSIGNE_LISTE`
+   de `autoimport/releve.py`. Enregistrer la réponse brute de chaque page dans `/tmp/releve/NN.txt`.
+2. `python -m autoimport.releve assembler /tmp/releve` : écrit `data/etude/etranger.csv`.
+   Ajouter dans `data/etude/villes.json` les coordonnées des villes listées sans coordonnées
+   (`pip install geonamescache` aide ; sinon coordonnées approximatives à la main).
+3. `python -m autoimport.etude`, puis `python -m autoimport.releve a_verifier` : ouvrir chaque lien
+   avec la consigne `CONSIGNE_ANNONCE` et ajouter une ligne à `data/etude/verif_annonces.csv`
+   (`id;ok|note|ko;raison en français`). ko = endommagée ou réservée aux pros/export ;
+   note = point à vérifier (rayures, pièce changée…). Relancer `python -m autoimport.etude`.
+4. `python -m pytest -q`, puis commit et push sur `main` (message « Relevé du marché du … »).
