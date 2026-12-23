@@ -1,7 +1,7 @@
 {
- "date": "2026-12-22T17:01+00:00",
+ "date": "2026-12-23T04:49+00:00",
  "methode": [
-  "335 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 22 décembre 2026 à 18 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "326 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 23 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,12 +14,12 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 130,
-  "pas assez de prix France": 52,
+  "marge insuffisante": 123,
+  "pas assez de prix France": 51,
   "moteur à éviter": 34,
   "moteur non reconnu": 15,
   "modèle non surveillé": 8,
-  "carrosserie ou usage exclu": 6,
+  "carrosserie ou usage exclu": 5,
   "année 2023 hors génération": 1
  },
  "marche": [
@@ -27,15 +27,15 @@
    "modele": "Renault Clio 4",
    "moteur": "0.9 TCe 75/90 ch",
    "n_fr": 14,
-   "n_etr": 5,
+   "n_etr": 6,
    "prix_fr": 6670.0,
    "annee_fr": 2017.0,
    "km_fr": 108000.0,
-   "prix_etr": 3800,
-   "annee_etr": 2014,
-   "km_etr": 133000,
-   "ecart": 36,
-   "n_ratio": 5
+   "prix_etr": 3750.0,
+   "annee_etr": 2014.0,
+   "km_etr": 138000.0,
+   "ecart": 35,
+   "n_ratio": 6
   },
   {
    "modele": "Audi A3 (8V)",
@@ -143,7 +143,7 @@
    "prix_fr": 7350,
    "annee_fr": 2015,
    "km_fr": 112000,
-   "prix_etr": 5500.0,
+   "prix_etr": 5400.0,
    "annee_etr": 2015.0,
    "km_etr": 160000.0,
    "ecart": 22,
@@ -164,20 +164,6 @@
    "n_ratio": 36
   },
   {
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.2 TSI 85/105/110 ch",
-   "n_fr": 8,
-   "n_etr": 33,
-   "prix_fr": 8360.0,
-   "annee_fr": 2014.5,
-   "km_fr": 131000.0,
-   "prix_etr": 6000,
-   "annee_etr": 2013,
-   "km_etr": 150000,
-   "ecart": 20,
-   "n_ratio": 31
-  },
-  {
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116d B37 116 ch",
    "n_fr": 11,
@@ -190,6 +176,20 @@
    "km_etr": 159000.0,
    "ecart": 20,
    "n_ratio": 8
+  },
+  {
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.2 TSI 85/105/110 ch",
+   "n_fr": 8,
+   "n_etr": 34,
+   "prix_fr": 8360.0,
+   "annee_fr": 2014.5,
+   "km_fr": 131000.0,
+   "prix_etr": 6000.0,
+   "annee_etr": 2013.0,
+   "km_etr": 153000.0,
+   "ecart": 18,
+   "n_ratio": 32
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -206,6 +206,20 @@
    "n_ratio": 15
   },
   {
+   "modele": "Renault Clio 4",
+   "moteur": "1.5 dCi 75/90/110 ch",
+   "n_fr": 22,
+   "n_etr": 8,
+   "prix_fr": 7350.0,
+   "annee_fr": 2018.0,
+   "km_fr": 123000.0,
+   "prix_etr": 5700.0,
+   "annee_etr": 2015.5,
+   "km_etr": 153000.0,
+   "ecart": 11,
+   "n_ratio": 7
+  },
+  {
    "modele": "Toyota Yaris 3 Hybride",
    "moteur": "1.5 Hybride 100 ch",
    "n_fr": 18,
@@ -217,20 +231,6 @@
    "annee_etr": 2014.0,
    "km_etr": 128000.0,
    "ecart": 3,
-   "n_ratio": 16
-  },
-  {
-   "modele": "Renault Clio 4",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "n_fr": 22,
-   "n_etr": 18,
-   "prix_fr": 7350.0,
-   "annee_fr": 2018.0,
-   "km_fr": 123000.0,
-   "prix_etr": 6500.0,
-   "annee_etr": 2016.0,
-   "km_etr": 149000.0,
-   "ecart": 0,
    "n_ratio": 16
   },
   {
@@ -675,19 +675,19 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Audi A3 AttractionA3 1.4 TFSI",
-   "url": "https://www.autoscout24.fr/offres/audi-a3-attractiona3-1-4-tfsi-569231d7-0189-4e13-98ac-3d9995aa316a",
+   "titre": "Audi A3 Attraction A3 1.4 TFSI",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-attraction-a3-1-4-569231d7-0189-4e13-98ac-3d9995aa316a",
    "prix": 5490,
    "km": 162500,
    "annee": 2013,
    "kw": 90,
    "carburant": "essence",
    "boite": null,
-   "texte": "Audi A3 AttractionA3 1.4 TFSI · Waiblingen",
+   "texte": "Audi A3 Attraction A3 1.4 TFSI · Waiblingen",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/569231d7-0189-4e13-98ac-3d9995aa316a_721817c1-2fea-4f0f-8569-bcdf9fa0bb95.jpg/250x188.webp",
-   "cle": "2d1a5927270455fa",
+   "cle": "4692b5ab3761c2b5",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Audi A3 (8V)",
@@ -713,7 +713,7 @@
    "options": [],
    "positifs": [],
    "drapeaux": [],
-   "finition": null,
+   "finition": "Attraction (≈ Business)",
    "revente_niveau": "facile",
    "revente_textes": [
     "Se revend vite en France (forte demande)."
@@ -1381,7 +1381,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": "auto",
-   "texte": "BMW 118 118i Aut. Sport Line · Mitte (Ludwigshafen am Rhein)",
+   "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a5ceda82-dd1e-446f-be10-1b21b4521fc2_8adced88-4c21-440f-87e2-abc226ee5e63.jpg/250x188.webp",
@@ -1419,7 +1419,7 @@
     "Se revend vite en France (forte demande).",
     "Boîte automatique : très recherchée en France."
    ],
-   "ville": "Mitte (Ludwigshafen am Rhein)",
+   "ville": "Ludwigshafen am Rhein",
    "trajet": {
     "km": 550,
     "heures": 6.6,
@@ -1510,24 +1510,24 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
+   "mediane_etranger": 6250
   },
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Audi A3 A3 1.4 TFSI Ambition",
-   "url": "https://www.autoscout24.fr/offres/audi-a3-a3-1-4-tfsi-a644d893-386f-42e5-939d-f317f24443f7",
+   "titre": "Audi A3 1.4 TFSI Ambition",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-1-4-tfsi-ambition-a644d893-386f-42e5-939d-f317f24443f7",
    "prix": 5990,
    "km": 163500,
    "annee": 2013,
    "kw": 90,
    "carburant": "essence",
    "boite": null,
-   "texte": "Audi A3 A3 1.4 TFSI Ambition · Waiblingen",
+   "texte": "Audi A3 1.4 TFSI Ambition · Waiblingen",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a644d893-386f-42e5-939d-f317f24443f7_0325046f-2874-474e-8de0-bc8d24ab0050.jpg/250x188.webp",
-   "cle": "e87e6176d1f7779b",
+   "cle": "50dfd20b95daa39c",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Audi A3 (8V)",
@@ -2702,11 +2702,11 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 16 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3800
+   "mediane_etranger": 3750
   },
   {
    "source": "AutoScout24",
@@ -2981,12 +2981,12 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : Clim auto."
    ],
    "verifiee": true,
-   "mediane_etranger": 5550
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -3054,7 +3054,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 3699
+   "mediane_etranger": 3574
   },
   {
    "source": "AutoScout24",
@@ -3824,6 +3824,74 @@
   {
    "source": "AutoScout24",
    "pays": "D",
+   "titre": "Mercedes-Benz A 180 CDI (BlueEFFICIENCY) Style",
+   "url": "https://www.autoscout24.fr/offres/mercedes-benz-a-180-cdi-blueefficiency-3247adb5-08de-4bd3-8731-f205981d823b",
+   "prix": 7100,
+   "km": 146000,
+   "annee": 2014,
+   "kw": 80,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Mercedes-Benz A 180 CDI (BlueEFFICIENCY) Style · Konz",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/3247adb5-08de-4bd3-8731-f205981d823b_b7225502-35c0-4a22-83e1-ad6574e7661e.jpg/250x188.webp",
+   "cle": "5b32ccd6363b4ce2",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Mercedes Classe A (W176)",
+   "moteur": "A 180 CDI/d 109 ch",
+   "verdict_moteur": "prudence",
+   "note_moteur": "moteur Renault 1.5 dCi : contrôler injection et préchauffage",
+   "prix_fr_estime": 9580,
+   "methode_prix": "marché (17 annonces FR)",
+   "revente": 9100,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1027,
+   "marge": 973,
+   "note": 3.8,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Style (≈ Inspiration)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Konz",
+   "trajet": {
+    "km": 390,
+    "heures": 4.3,
+    "texte": "≈ 4 h 20 (390 km)"
+   },
+   "lien_direct": true,
+   "id": "3247adb5-08de-4bd3-8731-f205981d823b",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 12 000 km par an en moyenne.",
+    "Moteur A 180 CDI/d 109 ch : à surveiller (moteur Renault 1.5 dCi : contrôler injection et préchauffage).",
+    "Moteur Renault 1.5 dCi : faire contrôler injecteurs et bougies de préchauffage.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7445
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
    "titre": "BMW 116 116i",
    "url": "https://www.autoscout24.fr/offres/bmw-116-116i-fc3320f9-d9d3-45cf-8aad-9449e7a88ef7",
    "prix": 7200,
@@ -4251,7 +4319,7 @@
    "carburant": "essence",
    "boite": null,
    "texte": "Audi A3 1.4TFSI Sportback *KLIMATRONIK *TEILLEDER · Bielefeld",
-   "vendeur": "pro",
+   "vendeur": null,
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/8c46c25e-968c-4777-9c4d-482633a9fae9_dfe0afc8-1815-4ebf-8ba3-67d692bcb5cb.jpg/250x188.webp",
    "cle": "cdbd168d3e0df3af",
@@ -4300,8 +4368,7 @@
     "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
+    "Prix dans la moyenne des annonces étrangères comparables."
    ],
    "verifiee": true,
    "mediane_etranger": 6999
@@ -4370,12 +4437,12 @@
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 10 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : GPS."
    ],
    "verifiee": true,
-   "mediane_etranger": 3800
+   "mediane_etranger": 3625
   },
   {
    "source": "AutoScout24",
@@ -4443,7 +4510,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3800
+   "mediane_etranger": 3625
   },
   {
    "source": "AutoScout24",
@@ -4863,74 +4930,6 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Mercedes-Benz A 180 CDI (BlueEFFICIENCY) Style",
-   "url": "https://www.autoscout24.fr/offres/mercedes-benz-a-180-cdi-blueefficiency-3247adb5-08de-4bd3-8731-f205981d823b",
-   "prix": 7400,
-   "km": 145000,
-   "annee": 2014,
-   "kw": 80,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Mercedes-Benz A 180 CDI (BlueEFFICIENCY) Style · Konz",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/3247adb5-08de-4bd3-8731-f205981d823b_b7225502-35c0-4a22-83e1-ad6574e7661e.jpg/250x188.webp",
-   "cle": "ac06a7854a519f31",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Mercedes Classe A (W176)",
-   "moteur": "A 180 CDI/d 109 ch",
-   "verdict_moteur": "prudence",
-   "note_moteur": "moteur Renault 1.5 dCi : contrôler injection et préchauffage",
-   "prix_fr_estime": 9610,
-   "methode_prix": "marché (17 annonces FR)",
-   "revente": 9130,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (5 CV)": 289,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1027,
-   "marge": 703,
-   "note": 3.3,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Style (≈ Inspiration)",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Konz",
-   "trajet": {
-    "km": 390,
-    "heures": 4.3,
-    "texte": "≈ 4 h 20 (390 km)"
-   },
-   "lien_direct": true,
-   "id": "3247adb5-08de-4bd3-8731-f205981d823b",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 12 000 km par an en moyenne.",
-    "Moteur A 180 CDI/d 109 ch : à surveiller (moteur Renault 1.5 dCi : contrôler injection et préchauffage).",
-    "Moteur Renault 1.5 dCi : faire contrôler injecteurs et bougies de préchauffage.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7445
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
    "titre": "Mercedes-Benz A 180 CDI 1.5 Style Gerne Finanzierung+++",
    "url": "https://www.autoscout24.fr/offres/mercedes-benz-a-180-cdi-1-4f3a5015-19eb-4a1c-a0d8-2a81bcaaf8ca",
    "prix": 7550,
@@ -5130,7 +5129,7 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 5550
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -5270,7 +5269,7 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 5550
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -6116,19 +6115,19 @@
   {
    "source": "AutoScout24",
    "pays": "B",
-   "titre": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
-   "url": "https://www.autoscout24.fr/offres/toyota-yaris-hybrid-only-export-africa-f71cbf20-e227-4416-9f8c-580f7780d751",
+   "titre": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
+   "url": "https://www.autoscout24.fr/offres/toyota-yaris-only-export-africa-non-f71cbf20-e227-4416-9f8c-580f7780d751",
    "prix": 6250,
    "km": 82920,
    "annee": 2016,
    "kw": 55,
    "carburant": "hybride",
    "boite": "auto",
-   "texte": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
+   "texte": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/f71cbf20-e227-4416-9f8c-580f7780d751_f79859cc-e65c-49f4-8f75-50ab763e74fe.jpg/250x188.webp",
-   "cle": "fe933a0936faa1da",
+   "cle": "80a0c4d5a56902cd",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Toyota Yaris 3 Hybride",
@@ -6424,7 +6423,7 @@
    "kw": 54,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel",
+   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel, documenta-Stadt",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/cee82d89-f4fd-47f9-bc1b-7ed092a024c0_0de90f95-57c8-4299-bfe9-a4d2066ff4fc.jpg/250x188.webp",
@@ -6459,7 +6458,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Kassel",
+   "ville": "Kassel, documenta-Stadt",
    "trajet": {
     "km": 710,
     "heures": 8.4,
