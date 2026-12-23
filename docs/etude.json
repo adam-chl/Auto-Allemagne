@@ -1,7 +1,7 @@
 {
- "date": "2026-12-23T04:49+00:00",
+ "date": "2026-12-23T16:45+00:00",
  "methode": [
-  "326 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 23 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 23 décembre 2026 à 17 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,12 +14,12 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 123,
+  "marge insuffisante": 136,
   "pas assez de prix France": 51,
-  "moteur à éviter": 34,
-  "moteur non reconnu": 15,
+  "moteur à éviter": 35,
+  "moteur non reconnu": 16,
   "modèle non surveillé": 8,
-  "carrosserie ou usage exclu": 5,
+  "carrosserie ou usage exclu": 6,
   "année 2023 hors génération": 1
  },
  "marche": [
@@ -27,14 +27,28 @@
    "modele": "Renault Clio 4",
    "moteur": "0.9 TCe 75/90 ch",
    "n_fr": 14,
-   "n_etr": 6,
+   "n_etr": 5,
    "prix_fr": 6670.0,
    "annee_fr": 2017.0,
    "km_fr": 108000.0,
-   "prix_etr": 3750.0,
-   "annee_etr": 2014.0,
-   "km_etr": 138000.0,
-   "ecart": 35,
+   "prix_etr": 3450,
+   "annee_etr": 2014,
+   "km_etr": 144000,
+   "ecart": 34,
+   "n_ratio": 4
+  },
+  {
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.4 TSI 122/125/140/150 ch",
+   "n_fr": 6,
+   "n_etr": 6,
+   "prix_fr": 10740.0,
+   "annee_fr": 2015.5,
+   "km_fr": 126000.0,
+   "prix_etr": 6000.0,
+   "annee_etr": 2013.0,
+   "km_etr": 145000.0,
+   "ecart": 31,
    "n_ratio": 6
   },
   {
@@ -50,34 +64,6 @@
    "km_etr": 164000,
    "ecart": 31,
    "n_ratio": 11
-  },
-  {
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.6 TDI 90/105/110/115 ch",
-   "n_fr": 17,
-   "n_etr": 3,
-   "prix_fr": 9560,
-   "annee_fr": 2016,
-   "km_fr": 135000,
-   "prix_etr": 5800,
-   "annee_etr": 2014,
-   "km_etr": 145000,
-   "ecart": 30,
-   "n_ratio": 3
-  },
-  {
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.4 TSI 122/125/140/150 ch",
-   "n_fr": 6,
-   "n_etr": 6,
-   "prix_fr": 10740.0,
-   "annee_fr": 2015.5,
-   "km_fr": 126000.0,
-   "prix_etr": 6000.0,
-   "annee_etr": 2013.0,
-   "km_etr": 145000.0,
-   "ecart": 29,
-   "n_ratio": 6
   },
   {
    "modele": "Seat Leon 3",
@@ -97,43 +83,43 @@
    "modele": "Volkswagen Polo 5",
    "moteur": "1.0 MPI 60/75 ch",
    "n_fr": 10,
-   "n_etr": 6,
+   "n_etr": 5,
    "prix_fr": 6370.0,
    "annee_fr": 2016.0,
    "km_fr": 118000.0,
-   "prix_etr": 4140.0,
-   "annee_etr": 2015.0,
-   "km_etr": 162000.0,
+   "prix_etr": 4090,
+   "annee_etr": 2015,
+   "km_etr": 161000,
    "ecart": 26,
-   "n_ratio": 6
+   "n_ratio": 5
   },
   {
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "118i B38 136 ch",
    "n_fr": 10,
-   "n_etr": 13,
+   "n_etr": 14,
    "prix_fr": 12410.0,
    "annee_fr": 2018.0,
    "km_fr": 117000.0,
-   "prix_etr": 7500,
-   "annee_etr": 2016,
-   "km_etr": 141000,
+   "prix_etr": 7500.0,
+   "annee_etr": 2015.5,
+   "km_etr": 144000.0,
    "ecart": 24,
-   "n_ratio": 12
+   "n_ratio": 13
   },
   {
    "modele": "Mercedes Classe A (W176)",
    "moteur": "A 180 CDI/d 109 ch",
    "n_fr": 20,
-   "n_etr": 3,
+   "n_etr": 4,
    "prix_fr": 11900.0,
    "annee_fr": 2016.0,
    "km_fr": 115000.0,
-   "prix_etr": 7440,
-   "annee_etr": 2014,
-   "km_etr": 150000,
+   "prix_etr": 7500.0,
+   "annee_etr": 2014.0,
+   "km_etr": 156000.0,
    "ecart": 23,
-   "n_ratio": 3
+   "n_ratio": 4
   },
   {
    "modele": "Volkswagen Polo 5",
@@ -150,18 +136,32 @@
    "n_ratio": 16
   },
   {
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.6 TDI 90/105/110/115 ch",
+   "n_fr": 17,
+   "n_etr": 6,
+   "prix_fr": 9560,
+   "annee_fr": 2016,
+   "km_fr": 135000,
+   "prix_etr": 6220.0,
+   "annee_etr": 2013.5,
+   "km_etr": 149000.0,
+   "ecart": 22,
+   "n_ratio": 6
+  },
+  {
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 12,
-   "n_etr": 36,
+   "n_etr": 35,
    "prix_fr": 10520.0,
    "annee_fr": 2017.0,
    "km_fr": 119000.0,
-   "prix_etr": 7000.0,
-   "annee_etr": 2016.0,
-   "km_etr": 157000.0,
+   "prix_etr": 7000,
+   "annee_etr": 2015,
+   "km_etr": 155000,
    "ecart": 22,
-   "n_ratio": 36
+   "n_ratio": 35
   },
   {
    "modele": "BMW Série 1 (F20/F21)",
@@ -171,53 +171,39 @@
    "prix_fr": 10570,
    "annee_fr": 2017,
    "km_fr": 142000,
-   "prix_etr": 7520.0,
+   "prix_etr": 7320.0,
    "annee_etr": 2016.0,
    "km_etr": 159000.0,
    "ecart": 20,
    "n_ratio": 8
   },
   {
+   "modele": "Mercedes Classe A (W176)",
+   "moteur": "A 180 122 ch",
+   "n_fr": 13,
+   "n_etr": 14,
+   "prix_fr": 10570,
+   "annee_fr": 2015,
+   "km_fr": 129000,
+   "prix_etr": 7940.0,
+   "annee_etr": 2013.0,
+   "km_etr": 155000.0,
+   "ecart": 17,
+   "n_ratio": 14
+  },
+  {
    "modele": "Volkswagen Golf 7",
    "moteur": "1.2 TSI 85/105/110 ch",
    "n_fr": 8,
-   "n_etr": 34,
+   "n_etr": 40,
    "prix_fr": 8360.0,
    "annee_fr": 2014.5,
    "km_fr": 131000.0,
    "prix_etr": 6000.0,
    "annee_etr": 2013.0,
-   "km_etr": 153000.0,
-   "ecart": 18,
-   "n_ratio": 32
-  },
-  {
-   "modele": "Mercedes Classe A (W176)",
-   "moteur": "A 180 122 ch",
-   "n_fr": 13,
-   "n_etr": 15,
-   "prix_fr": 10570,
-   "annee_fr": 2015,
-   "km_fr": 129000,
-   "prix_etr": 8000,
-   "annee_etr": 2013,
-   "km_etr": 155000,
-   "ecart": 13,
-   "n_ratio": 15
-  },
-  {
-   "modele": "Renault Clio 4",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "n_fr": 22,
-   "n_etr": 8,
-   "prix_fr": 7350.0,
-   "annee_fr": 2018.0,
-   "km_fr": 123000.0,
-   "prix_etr": 5700.0,
-   "annee_etr": 2015.5,
-   "km_etr": 153000.0,
-   "ecart": 11,
-   "n_ratio": 7
+   "km_etr": 152000.0,
+   "ecart": 16,
+   "n_ratio": 38
   },
   {
    "modele": "Toyota Yaris 3 Hybride",
@@ -234,18 +220,32 @@
    "n_ratio": 16
   },
   {
+   "modele": "Renault Clio 4",
+   "moteur": "1.5 dCi 75/90/110 ch",
+   "n_fr": 22,
+   "n_etr": 18,
+   "prix_fr": 7350.0,
+   "annee_fr": 2018.0,
+   "km_fr": 123000.0,
+   "prix_etr": 6500.0,
+   "annee_etr": 2016.0,
+   "km_etr": 149000.0,
+   "ecart": 0,
+   "n_ratio": 16
+  },
+  {
    "modele": "Toyota Auris Hybride",
    "moteur": "1.8 Hybride 136 ch",
    "n_fr": 14,
-   "n_etr": 6,
+   "n_etr": 5,
    "prix_fr": 12640.0,
    "annee_fr": 2016.0,
    "km_fr": 120000.0,
-   "prix_etr": 9940.0,
-   "annee_etr": 2014.0,
-   "km_etr": 151000.0,
-   "ecart": -1,
-   "n_ratio": 6
+   "prix_etr": 9990,
+   "annee_etr": 2014,
+   "km_etr": 156000,
+   "ecart": -2,
+   "n_ratio": 5
   }
  ],
  "importables": [
@@ -874,11 +874,11 @@
     "🔧 Endommagée : ne démarre plus (combiné d'instruments défectueux). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 1.2 TSI 85/105/110 ch : réputé fiable.",
-    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 20 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 6000
+   "mediane_etranger": 6200
   },
   {
    "source": "AutoScout24",
@@ -948,7 +948,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -1093,6 +1093,79 @@
   {
    "source": "AutoScout24",
    "pays": "D",
+   "titre": "BMW 116 116i Sport Line Tüw Neu 2028 1 Hand",
+   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-sport-line-t-539b74fe-b708-4ec8-8739-ba4279bdf648",
+   "prix": 5000,
+   "km": 170000,
+   "annee": 2015,
+   "kw": 100,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "BMW 116 116i Sport Line Tüw Neu 2028 1 Hand · Mannheim",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/539b74fe-b708-4ec8-8739-ba4279bdf648_9744da10-4800-440c-b5f3-d840ad314588.jpg/250x188.webp",
+   "cle": "c1bc446f521b4439",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "118i B38 136 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 8510,
+   "methode_prix": "marché (9 annonces FR)",
+   "revente": 8080,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (7 CV)": 398,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1136,
+   "marge": 1944,
+   "note": 6.4,
+   "options": [
+    "Finition haute"
+   ],
+   "positifs": [
+    "Première main"
+   ],
+   "drapeaux": [],
+   "finition": "Sport Line",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Mannheim",
+   "trajet": {
+    "km": 550,
+    "heures": 6.6,
+    "texte": "≈ 6 h 37 (550 km)"
+   },
+   "lien_direct": true,
+   "id": "539b74fe-b708-4ec8-8739-ba4279bdf648",
+   "premiere_vue": "2026-12-23T16:45+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : léger dégât à l'arrière droit (à voir sur place, à négocier).",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 118i B38 136 ch : réputé fiable.",
+    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
+    "Prix 33 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Équipements repérés : Finition haute."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7499
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
    "titre": "BMW 116 116 i Advantage",
    "url": "https://www.autoscout24.fr/offres/bmw-116-116-i-advantage-e6ae6fdb-5538-4848-bb4b-40ba746ee27e",
    "prix": 5300,
@@ -1158,75 +1231,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "B",
-   "titre": "BMW 116 116i Edition",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-edition-5df77efe-ebb4-4006-aece-c443dafc5825",
-   "prix": 5900,
-   "km": 157000,
-   "annee": 2017,
-   "kw": 80,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 116 116i Edition · Zaventem",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/5df77efe-ebb4-4006-aece-c443dafc5825_1a56dcaa-78eb-4628-901c-6d842b9e49b8.jpg/250x188.webp",
-   "cle": "aa88cca0584733a5",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "116i B38 109 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 9360,
-   "methode_prix": "marché (12 annonces FR)",
-   "revente": 8890,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (6 CV)": 343,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1081,
-   "marge": 1909,
-   "note": 6.2,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Edition",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Zaventem",
-   "trajet": {
-    "km": 330,
-    "heures": 3.7,
-    "texte": "≈ 3 h 40 (330 km)"
-   },
-   "lien_direct": true,
-   "id": "5df77efe-ebb4-4006-aece-c443dafc5825",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 17 000 km par an en moyenne.",
-    "Moteur 116i B38 109 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 16 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -1368,7 +1373,7 @@
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -1438,12 +1443,12 @@
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
     "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
-    "Prix 23 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 21 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7300
   },
   {
    "source": "AutoScout24",
@@ -1510,7 +1515,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6250
+   "mediane_etranger": 6540
   },
   {
    "source": "AutoScout24",
@@ -1794,7 +1799,7 @@
     "Équipements repérés : Clim auto, Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7300
   },
   {
    "source": "AutoScout24",
@@ -2081,7 +2086,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -2489,11 +2494,11 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -2636,7 +2641,7 @@
     "Équipements repérés : Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -2706,7 +2711,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3750
+   "mediane_etranger": 3625
   },
   {
    "source": "AutoScout24",
@@ -2777,6 +2782,74 @@
    ],
    "verifiee": true,
    "mediane_etranger": 9499
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
+   "titre": "BMW 116 116i Beschikbaar VANAF 4 januari",
+   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-beschikbaar-vanaf-4-b7a944a9-7871-4744-ab9e-b28fd8d879d1",
+   "prix": 5200,
+   "km": 165000,
+   "annee": 2015,
+   "kw": 80,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "BMW 116 116i Beschikbaar VANAF 4 januari · Tielt",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/b7a944a9-7871-4744-ab9e-b28fd8d879d1_698b34cb-fa5b-4291-a84d-48cc043597c3.jpg/250x188.webp",
+   "cle": "43c45400e71d95b5",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "116i B38 109 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 7910,
+   "methode_prix": "marché (10 annonces FR)",
+   "revente": 7510,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (6 CV)": 343,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1081,
+   "marge": 1229,
+   "note": 4.3,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Tielt",
+   "trajet": {
+    "km": 300,
+    "heures": 3.3,
+    "texte": "≈ 3 h 20 (300 km)"
+   },
+   "lien_direct": true,
+   "id": "b7a944a9-7871-4744-ab9e-b28fd8d879d1",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : dégât sous le pare-chocs avant (à voir sur place).",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 116i B38 109 ch : réputé fiable.",
+    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
+    "Prix 26 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -2909,10 +2982,11 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
     "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": null
+   "mediane_etranger": 5800
   },
   {
    "source": "AutoScout24",
@@ -2990,74 +3064,6 @@
   },
   {
    "source": "AutoScout24",
-   "pays": "D",
-   "titre": "Renault Clio 0.9 TCE",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-0-9-tce-a1341496-8588-4095-b25f-d9d5b072ac14",
-   "prix": 3699,
-   "km": 89724,
-   "annee": 2013,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Clio 0.9 TCE · Sandersdorf-Brehna",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/a1341496-8588-4095-b25f-d9d5b072ac14_e8a4dadd-4c31-49a4-8ccc-a0749576392d.jpg/250x188.webp",
-   "cle": "c9645678efe70e85",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 6120,
-   "methode_prix": "marché (6 annonces FR)",
-   "revente": 5810,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 1139,
-   "note": 5.4,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Sandersdorf-Brehna",
-   "trajet": {
-    "km": 950,
-    "heures": 11.1,
-    "texte": "≈ 11 h 03 (950 km)"
-   },
-   "lien_direct": true,
-   "id": "a1341496-8588-4095-b25f-d9d5b072ac14",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage faible : 7 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 3574
-  },
-  {
-   "source": "AutoScout24",
    "pays": "B",
    "titre": "Volkswagen Golf 1.2 TSI Trendline",
    "url": "https://www.autoscout24.fr/offres/volkswagen-golf-1-2-tsi-trendline-1a83dce3-bf29-4a84-bf6b-6d016baf0e67",
@@ -3123,80 +3129,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
-   "titre": "BMW 118 i 5-TÜRER ADVANTAGE AHK GRA PDC REGENSENOR",
-   "url": "https://www.autoscout24.fr/offres/bmw-118-i-5-t-rer-fa63c82e-a3c0-4e4b-b051-f4dcb9d85efc",
-   "prix": 7900,
-   "km": 95900,
-   "annee": 2015,
-   "kw": 100,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 118 i 5-TÜRER ADVANTAGE AHK GRA PDC REGENSENOR · Wetzlar",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/fa63c82e-a3c0-4e4b-b051-f4dcb9d85efc_2c0078a2-c6bc-44a9-8b86-1990e5d444bc.jpg/250x188.webp",
-   "cle": "93538bbd5374224a",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 10660,
-   "methode_prix": "marché (9 annonces FR)",
-   "revente": 10130,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (7 CV)": 398,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1136,
-   "marge": 1094,
-   "note": 2.5,
-   "options": [
-    "Radar recul"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Advantage (≈ Lounge)",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Wetzlar",
-   "trajet": {
-    "km": 590,
-    "heures": 7.1,
-    "texte": "≈ 7 h 03 (590 km)"
-   },
-   "lien_direct": true,
-   "id": "fa63c82e-a3c0-4e4b-b051-f4dcb9d85efc",
-   "premiere_vue": "2026-12-22T17:01+00:00",
-   "abimee": true,
-   "types_probleme": [
-    "pro"
-   ],
-   "analyse": [
-    "🏢 Réservée aux pros / export : réservée aux pros et aux revendeurs, sans garantie. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
-    "Kilométrage faible : 9 000 km par an en moyenne.",
-    "Moteur 118i B38 136 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : Radar recul."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7600
+   "mediane_etranger": 6000
   },
   {
    "source": "AutoScout24",
@@ -3264,7 +3197,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7525
+   "mediane_etranger": 7325
   },
   {
    "source": "AutoScout24",
@@ -3340,7 +3273,7 @@
     "Équipements repérés : GPS."
    ],
    "verifiee": false,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -3408,7 +3341,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -3479,74 +3412,6 @@
    ],
    "verifiee": true,
    "mediane_etranger": 6000
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "B",
-   "titre": "BMW 116 116i Beschikbaar VANAF 4 januari",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-beschikbaar-vanaf-4-b7a944a9-7871-4744-ab9e-b28fd8d879d1",
-   "prix": 5350,
-   "km": 165000,
-   "annee": 2015,
-   "kw": 80,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 116 116i Beschikbaar VANAF 4 januari · Tielt",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/b7a944a9-7871-4744-ab9e-b28fd8d879d1_698b34cb-fa5b-4291-a84d-48cc043597c3.jpg/250x188.webp",
-   "cle": "caa2bc62d7e66814",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "116i B38 109 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 7910,
-   "methode_prix": "marché (10 annonces FR)",
-   "revente": 7510,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (6 CV)": 343,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1081,
-   "marge": 1079,
-   "note": 4.0,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Tielt",
-   "trajet": {
-    "km": 300,
-    "heures": 3.3,
-    "texte": "≈ 3 h 20 (300 km)"
-   },
-   "lien_direct": true,
-   "id": "b7a944a9-7871-4744-ab9e-b28fd8d879d1",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : dégât sous le pare-chocs avant (à voir sur place).",
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 116i B38 109 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 24 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -3684,7 +3549,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 5800
+   "mediane_etranger": 6225
   },
   {
    "source": "AutoScout24",
@@ -3819,7 +3684,75 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
+   "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
+   "titre": "BMW 118 LCI F21 1er Steuerkette Neu Turbo Neu TÜV",
+   "url": "https://www.autoscout24.fr/offres/bmw-118-lci-f21-1er-steuerkette-5be06c5d-c593-4484-bb21-3feb3d72217c",
+   "prix": 7890,
+   "km": 99950,
+   "annee": 2015,
+   "kw": 100,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "BMW 118 LCI F21 1er Steuerkette Neu Turbo Neu TÜV · Biebesheim am Rhein",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/5be06c5d-c593-4484-bb21-3feb3d72217c_adc4e4f3-c129-464a-bf3c-bccb9de6ccff.jpg/250x188.webp",
+   "cle": "0a841e04467fbdb4",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "118i B38 136 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 10540,
+   "methode_prix": "marché (9 annonces FR)",
+   "revente": 10010,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (7 CV)": 398,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1136,
+   "marge": 984,
+   "note": 4.5,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Biebesheim am Rhein",
+   "trajet": {
+    "km": 560,
+    "heures": 6.7,
+    "texte": "≈ 6 h 43 (560 km)"
+   },
+   "lien_direct": true,
+   "id": "5be06c5d-c593-4484-bb21-3feb3d72217c",
+   "premiere_vue": "2026-12-23T16:45+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : les deux pneus avant sont à remplacer bientôt.",
+    "Kilométrage faible : 9 000 km par an en moyenne.",
+    "Moteur 118i B38 136 ch : réputé fiable.",
+    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7499
   },
   {
    "source": "AutoScout24",
@@ -3892,6 +3825,76 @@
   {
    "source": "AutoScout24",
    "pays": "D",
+   "titre": "Volkswagen Golf Comfortline BMT - KLIMAAUT. - NAVI - SHZ - ALU - EURO 5 -",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-golf-comfortline-bmt-klimaaut-navi-cc238acd-8790-4fab-9af2-e95dae9d2bf0",
+   "prix": 5350,
+   "km": 170000,
+   "annee": 2013,
+   "kw": 103,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Volkswagen Golf Comfortline BMT - KLIMAAUT. - NAVI - SHZ - ALU - EURO 5 - · Rottenburg a. N.",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/cc238acd-8790-4fab-9af2-e95dae9d2bf0_becd6bd4-3d06-4baa-92fd-4c983f5ec703.jpg/250x188.webp",
+   "cle": "7d8da836785a4a16",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.4 TSI 122/125/140/150 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 7790,
+   "methode_prix": "marché (6 annonces FR)",
+   "revente": 7400,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (6 CV)": 343,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1081,
+   "marge": 969,
+   "note": 4.5,
+   "options": [
+    "GPS"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Comfortline (≈ Confortline FR)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Rottenburg a. N.",
+   "trajet": {
+    "km": 600,
+    "heures": 7.2,
+    "texte": "≈ 7 h 10 (600 km)"
+   },
+   "lien_direct": true,
+   "id": "cc238acd-8790-4fab-9af2-e95dae9d2bf0",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 13 000 km par an en moyenne.",
+    "Moteur 1.4 TSI 122/125/140/150 ch : réputé fiable.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : GPS."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
    "titre": "BMW 116 116i",
    "url": "https://www.autoscout24.fr/offres/bmw-116-116i-fc3320f9-d9d3-45cf-8aad-9449e7a88ef7",
    "prix": 7200,
@@ -3955,7 +3958,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -4233,7 +4236,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
+   "mediane_etranger": 6000
   },
   {
    "source": "AutoScout24",
@@ -4376,77 +4379,6 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Renault Clio *90PS*Navigation*5Türig*Klima*TÜV*Euro5*",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-90ps-navigation-5t-rig-dcc40da9-904b-4b23-8a2f-41ef1d80a457",
-   "prix": 3998,
-   "km": 132107,
-   "annee": 2015,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Clio *90PS*Navigation*5Türig*Klima*TÜV*Euro5* · Holzgerlingen",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/dcc40da9-904b-4b23-8a2f-41ef1d80a457_907f3bd3-5795-43a7-a457-e155d3cda549.jpg/250x188.webp",
-   "cle": "c4d7e1dcb0ba1806",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 6140,
-   "methode_prix": "marché (11 annonces FR)",
-   "revente": 5830,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 860,
-   "note": 4.7,
-   "options": [
-    "GPS"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Holzgerlingen",
-   "trajet": {
-    "km": 600,
-    "heures": 7.2,
-    "texte": "≈ 7 h 10 (600 km)"
-   },
-   "lien_direct": true,
-   "id": "dcc40da9-904b-4b23-8a2f-41ef1d80a457",
-   "premiere_vue": "2026-12-22T17:01+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 12 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 10 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : GPS."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 3625
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
    "titre": "Renault Clio TCe 90 Luxe",
    "url": "https://www.autoscout24.fr/offres/renault-clio-tce-90-luxe-b8fbcd97-7a42-43b6-a547-2dfed9c2b78d",
    "prix": 3800,
@@ -4506,11 +4438,11 @@
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 10 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 3450
   },
   {
    "source": "AutoScout24",
@@ -4648,7 +4580,7 @@
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7300
   },
   {
    "source": "AutoScout24",
@@ -4717,7 +4649,78 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
+   "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
+   "titre": "Mercedes-Benz A 180 🔺A180*LOOK AMG*XENON/CARPASS*CARPLAY🔺",
+   "url": "https://www.autoscout24.fr/lst/mercedes-benz?atype=C&cy=D&fregfrom=2016&fregto=2016&pricefrom=7899&priceto=8099&sort=price",
+   "prix": 7999,
+   "km": 163000,
+   "annee": 2016,
+   "kw": 80,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Mercedes-Benz A 180 🔺A180*LOOK AMG*XENON/CARPASS*CARPLAY🔺 · Polleur",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": null,
+   "cle": "cbbdf82b191a814d",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Mercedes Classe A (W176)",
+   "moteur": "A 180 CDI/d 109 ch",
+   "verdict_moteur": "prudence",
+   "note_moteur": "moteur Renault 1.5 dCi : contrôler injection et préchauffage",
+   "prix_fr_estime": 10340,
+   "methode_prix": "marché (20 annonces FR)",
+   "revente": 9820,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1027,
+   "marge": 794,
+   "note": 4.2,
+   "options": [
+    "Phares LED/Xénon",
+    "CarPlay",
+    "Finition haute"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Pack AMG",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Polleur",
+   "trajet": {
+    "km": 380,
+    "heures": 4.2,
+    "texte": "≈ 4 h 13 (380 km)"
+   },
+   "lien_direct": false,
+   "id": "cbbdf82b191a814d",
+   "premiere_vue": "2026-12-23T16:45+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "Kilométrage normal : 16 000 km par an en moyenne.",
+    "Moteur A 180 CDI/d 109 ch : à surveiller (moteur Renault 1.5 dCi : contrôler injection et préchauffage).",
+    "Moteur Renault 1.5 dCi : faire contrôler injecteurs et bougies de préchauffage.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : Phares LED/Xénon, CarPlay, Finition haute."
+   ],
+   "verifiee": false,
+   "mediane_etranger": null
   },
   {
    "source": "AutoScout24",
@@ -4925,7 +4928,80 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 5999
+   "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
+   "titre": "Volkswagen Golf MOTOR BRAUCHT ÖL !!!! / Für EXPORT oder Reperatur",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-golf-motor-braucht-l-f-2c36f643-d0d7-4bd9-bd86-23187de0d9cb",
+   "prix": 6700,
+   "km": 154000,
+   "annee": 2014,
+   "kw": 90,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Volkswagen Golf MOTOR BRAUCHT ÖL !!!! / Für EXPORT oder Reperatur · Kandern",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/2c36f643-d0d7-4bd9-bd86-23187de0d9cb_2f79f3e2-c2f7-40e7-8d20-9472c573621f.jpg/250x188.webp",
+   "cle": "493a2c702ca0df43",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.4 TSI 122/125/140/150 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 8940,
+   "methode_prix": "marché (6 annonces FR)",
+   "revente": 8490,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (6 CV)": 343,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1081,
+   "marge": 709,
+   "note": 0.9,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [
+    "braucht öl",
+    "export"
+   ],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Kandern",
+   "trajet": {
+    "km": 510,
+    "heures": 6.2,
+    "texte": "≈ 6 h 10 (510 km)"
+   },
+   "lien_direct": true,
+   "id": "2c36f643-d0d7-4bd9-bd86-23187de0d9cb",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "pro",
+    "endommagee"
+   ],
+   "analyse": [
+    "🏢 Réservée aux pros / export et 🔧 endommagée : mention suspecte dans l'annonce : « braucht öl », « export ». Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage normal : 13 000 km par an en moyenne.",
+    "Moteur 1.4 TSI 122/125/140/150 ch : réputé fiable.",
+    "Prix 12 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
+   ],
+   "verifiee": false,
+   "mediane_etranger": 6000
   },
   {
    "source": "AutoScout24",
@@ -5337,7 +5413,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7999
+   "mediane_etranger": 7800
   },
   {
    "source": "AutoScout24",
@@ -5412,6 +5488,76 @@
   {
    "source": "AutoScout24",
    "pays": "D",
+   "titre": "Volkswagen Golf Trendline BlueMotion",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-golf-trendline-bluemotion-506cb900-6561-4bed-a8d9-9b609d9518f2",
+   "prix": 6500,
+   "km": 152069,
+   "annee": 2015,
+   "kw": 81,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Golf Trendline BlueMotion · Memmingen",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/506cb900-6561-4bed-a8d9-9b609d9518f2_c0a3e8b5-5610-4f3b-87be-71e522cb3875.jpg/250x188.webp",
+   "cle": "b372fdc73a735f1f",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.6 TDI 90/105/110/115 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 8570,
+   "methode_prix": "marché (16 annonces FR)",
+   "revente": 8140,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1027,
+   "marge": 613,
+   "note": 0.7,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Trendline",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Memmingen",
+   "trajet": {
+    "km": 720,
+    "heures": 8.5,
+    "texte": "≈ 8 h 30 (720 km)"
+   },
+   "lien_direct": true,
+   "id": "506cb900-6561-4bed-a8d9-9b609d9518f2",
+   "premiere_vue": "2026-12-23T16:45+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : embrayage défectueux, et le coffre ne s'ouvre plus. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage normal : 14 000 km par an en moyenne.",
+    "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
+    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
+    "Prix 12 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 5800
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
    "titre": "BMW 116 116i",
    "url": "https://www.autoscout24.fr/offres/bmw-116-116i-a433ae9b-3a53-4313-b311-ab48af7c79ec",
    "prix": 5700,
@@ -5471,11 +5617,11 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 19 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -5543,7 +5689,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7600
+   "mediane_etranger": 7499
   },
   {
    "source": "AutoScout24",
@@ -5614,7 +5760,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -5821,7 +5967,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7000
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -5889,7 +6035,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7525
+   "mediane_etranger": 7325
   },
   {
    "source": "AutoScout24",
@@ -6339,7 +6485,75 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 7000,
+   "mediane_etranger": 6995,
+   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
+   "titre": "Renault Clio TCe 90 Zen",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-tce-90-zen-0e943445-4c98-4fee-b184-f380474af624",
+   "prix": 2990,
+   "km": 120000,
+   "annee": 2018,
+   "kw": 66,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Renault Clio TCe 90 Zen · Mouscron",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/0e943445-4c98-4fee-b184-f380474af624_b9b9734e-04e8-44b4-813a-cb4ce98effd6.jpg/250x188.webp",
+   "cle": "19b2cfcb170d79ca",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Clio 4",
+   "moteur": "0.9 TCe 75/90 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 6940,
+   "methode_prix": "marché (10 annonces FR)",
+   "revente": 6590,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (4 CV)": 234,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 972,
+   "marge": 2628,
+   "note": 5.8,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Zen",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Mouscron",
+   "trajet": {
+    "km": 260,
+    "heures": 2.9,
+    "texte": "≈ 2 h 53 (260 km)"
+   },
+   "lien_direct": true,
+   "id": "0e943445-4c98-4fee-b184-f380474af624",
+   "premiere_vue": "2026-12-23T16:45+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
+    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": null,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
