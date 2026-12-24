@@ -1,7 +1,7 @@
 {
- "date": "2026-12-23T16:45+00:00",
+ "date": "2026-12-24T04:47+00:00",
  "methode": [
-  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 23 décembre 2026 à 17 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 24 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,12 +14,12 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 136,
-  "pas assez de prix France": 51,
-  "moteur à éviter": 35,
+  "marge insuffisante": 137,
+  "pas assez de prix France": 52,
+  "moteur à éviter": 34,
   "moteur non reconnu": 16,
-  "modèle non surveillé": 8,
-  "carrosserie ou usage exclu": 6,
+  "modèle non surveillé": 9,
+  "carrosserie ou usage exclu": 5,
   "année 2023 hors génération": 1
  },
  "marche": [
@@ -50,20 +50,6 @@
    "km_etr": 145000.0,
    "ecart": 31,
    "n_ratio": 6
-  },
-  {
-   "modele": "Audi A3 (8V)",
-   "moteur": "1.4 TFSI 122/125/140/150 ch",
-   "n_fr": 6,
-   "n_etr": 11,
-   "prix_fr": 11680.0,
-   "annee_fr": 2013.5,
-   "km_fr": 139000.0,
-   "prix_etr": 7000,
-   "annee_etr": 2013,
-   "km_etr": 164000,
-   "ecart": 31,
-   "n_ratio": 11
   },
   {
    "modele": "Seat Leon 3",
@@ -97,15 +83,43 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "118i B38 136 ch",
    "n_fr": 10,
-   "n_etr": 14,
+   "n_etr": 13,
    "prix_fr": 12410.0,
    "annee_fr": 2018.0,
    "km_fr": 117000.0,
-   "prix_etr": 7500.0,
-   "annee_etr": 2015.5,
-   "km_etr": 144000.0,
+   "prix_etr": 7500,
+   "annee_etr": 2016,
+   "km_etr": 141000,
+   "ecart": 25,
+   "n_ratio": 12
+  },
+  {
+   "modele": "Audi A3 (8V)",
+   "moteur": "1.4 TFSI 122/125/140/150 ch",
+   "n_fr": 6,
+   "n_etr": 12,
+   "prix_fr": 11680.0,
+   "annee_fr": 2013.5,
+   "km_fr": 139000.0,
+   "prix_etr": 7390.0,
+   "annee_etr": 2013.0,
+   "km_etr": 162000.0,
+   "ecart": 25,
+   "n_ratio": 12
+  },
+  {
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.6 TDI 90/105/110/115 ch",
+   "n_fr": 17,
+   "n_etr": 5,
+   "prix_fr": 9560,
+   "annee_fr": 2016,
+   "km_fr": 135000,
+   "prix_etr": 5950,
+   "annee_etr": 2014,
+   "km_etr": 152000,
    "ecart": 24,
-   "n_ratio": 13
+   "n_ratio": 5
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -122,34 +136,6 @@
    "n_ratio": 4
   },
   {
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.4 TDI 75/90/105 ch",
-   "n_fr": 11,
-   "n_etr": 16,
-   "prix_fr": 7350,
-   "annee_fr": 2015,
-   "km_fr": 112000,
-   "prix_etr": 5400.0,
-   "annee_etr": 2015.0,
-   "km_etr": 160000.0,
-   "ecart": 22,
-   "n_ratio": 16
-  },
-  {
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.6 TDI 90/105/110/115 ch",
-   "n_fr": 17,
-   "n_etr": 6,
-   "prix_fr": 9560,
-   "annee_fr": 2016,
-   "km_fr": 135000,
-   "prix_etr": 6220.0,
-   "annee_etr": 2013.5,
-   "km_etr": 149000.0,
-   "ecart": 22,
-   "n_ratio": 6
-  },
-  {
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 12,
@@ -162,6 +148,20 @@
    "km_etr": 155000,
    "ecart": 22,
    "n_ratio": 35
+  },
+  {
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 TDI 75/90/105 ch",
+   "n_fr": 11,
+   "n_etr": 16,
+   "prix_fr": 7350,
+   "annee_fr": 2015,
+   "km_fr": 112000,
+   "prix_etr": 5500.0,
+   "annee_etr": 2015.0,
+   "km_etr": 159000.0,
+   "ecart": 21,
+   "n_ratio": 16
   },
   {
    "modele": "BMW Série 1 (F20/F21)",
@@ -195,41 +195,41 @@
    "modele": "Volkswagen Golf 7",
    "moteur": "1.2 TSI 85/105/110 ch",
    "n_fr": 8,
-   "n_etr": 40,
+   "n_etr": 41,
    "prix_fr": 8360.0,
    "annee_fr": 2014.5,
    "km_fr": 131000.0,
-   "prix_etr": 6000.0,
-   "annee_etr": 2013.0,
-   "km_etr": 152000.0,
-   "ecart": 16,
-   "n_ratio": 38
+   "prix_etr": 6000,
+   "annee_etr": 2013,
+   "km_etr": 154000,
+   "ecart": 15,
+   "n_ratio": 39
   },
   {
    "modele": "Toyota Yaris 3 Hybride",
    "moteur": "1.5 Hybride 100 ch",
    "n_fr": 18,
-   "n_etr": 16,
+   "n_etr": 17,
    "prix_fr": 11310.0,
    "annee_fr": 2017.0,
    "km_fr": 117000.0,
-   "prix_etr": 9470.0,
-   "annee_etr": 2014.0,
-   "km_etr": 128000.0,
-   "ecart": 3,
-   "n_ratio": 16
+   "prix_etr": 9490,
+   "annee_etr": 2014,
+   "km_etr": 125000,
+   "ecart": 2,
+   "n_ratio": 17
   },
   {
    "modele": "Renault Clio 4",
    "moteur": "1.5 dCi 75/90/110 ch",
    "n_fr": 22,
-   "n_etr": 18,
+   "n_etr": 17,
    "prix_fr": 7350.0,
    "annee_fr": 2018.0,
    "km_fr": 123000.0,
-   "prix_etr": 6500.0,
-   "annee_etr": 2016.0,
-   "km_etr": 149000.0,
+   "prix_etr": 6500,
+   "annee_etr": 2016,
+   "km_etr": 149000,
    "ecart": 0,
    "n_ratio": 16
   },
@@ -249,80 +249,6 @@
   }
  ],
  "importables": [
-  {
-   "source": "AutoScout24",
-   "pays": "D",
-   "titre": "Toyota Yaris Hybrid 1.5 Dual-VVT-i *Unfall* +Navi +Klimaautomat",
-   "url": "https://www.autoscout24.fr/offres/toyota-yaris-hybrid-1-5-dual-26f023ef-f214-4549-95e6-5e650582858f",
-   "prix": 8460,
-   "km": 44833,
-   "annee": 2019,
-   "kw": 74,
-   "carburant": "hybride",
-   "boite": null,
-   "texte": "Toyota Yaris Hybrid 1.5 Dual-VVT-i *Unfall* +Navi +Klimaautomat · Widdern",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/26f023ef-f214-4549-95e6-5e650582858f_2b5727b4-e240-4c31-9e7b-9d0fed80ee11.jpg/250x188.webp",
-   "cle": "e6f7fcdea236a446",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Toyota Yaris 3 Hybride",
-   "moteur": "1.5 Hybride 100 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "très recherchée en France (Crit'Air 1)",
-   "prix_fr_estime": 13860,
-   "methode_prix": "marché (12 annonces FR)",
-   "revente": 13170,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 3738,
-   "note": 5.9,
-   "options": [
-    "GPS"
-   ],
-   "positifs": [],
-   "drapeaux": [
-    "unfall"
-   ],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Widdern",
-   "trajet": {
-    "km": 640,
-    "heures": 7.6,
-    "texte": "≈ 7 h 37 (640 km)"
-   },
-   "lien_direct": true,
-   "id": "26f023ef-f214-4549-95e6-5e650582858f",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": true,
-   "types_probleme": [
-    "endommagee"
-   ],
-   "analyse": [
-    "🔧 Endommagée : mention suspecte dans l'annonce : « unfall ». Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
-    "Kilométrage faible : 6 000 km par an en moyenne.",
-    "Moteur 1.5 Hybride 100 ch : réputé fiable.",
-    "Hybride Toyota : très fiable. Vérifier l'historique d'entretien et l'état de la batterie hybride (diagnostic Toyota).",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : GPS."
-   ],
-   "verifiee": false,
-   "mediane_etranger": null
-  },
   {
    "source": "AutoScout24",
    "pays": "D",
@@ -675,19 +601,19 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Audi A3 Attraction A3 1.4 TFSI",
-   "url": "https://www.autoscout24.fr/offres/audi-a3-attraction-a3-1-4-569231d7-0189-4e13-98ac-3d9995aa316a",
+   "titre": "Audi A3 AttractionA3 1.4 TFSI",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-attractiona3-1-4-tfsi-569231d7-0189-4e13-98ac-3d9995aa316a",
    "prix": 5490,
    "km": 162500,
    "annee": 2013,
    "kw": 90,
    "carburant": "essence",
    "boite": null,
-   "texte": "Audi A3 Attraction A3 1.4 TFSI · Waiblingen",
+   "texte": "Audi A3 AttractionA3 1.4 TFSI · Waiblingen",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/569231d7-0189-4e13-98ac-3d9995aa316a_721817c1-2fea-4f0f-8569-bcdf9fa0bb95.jpg/250x188.webp",
-   "cle": "4692b5ab3761c2b5",
+   "cle": "2d1a5927270455fa",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Audi A3 (8V)",
@@ -713,7 +639,7 @@
    "options": [],
    "positifs": [],
    "drapeaux": [],
-   "finition": "Attraction (≈ Business)",
+   "finition": null,
    "revente_niveau": "facile",
    "revente_textes": [
     "Se revend vite en France (forte demande)."
@@ -733,11 +659,11 @@
     "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
-    "Prix 22 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 25 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6994
+   "mediane_etranger": 7290
   },
   {
    "source": "AutoScout24",
@@ -1156,12 +1082,12 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 33 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 31 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7250
   },
   {
    "source": "AutoScout24",
@@ -1386,7 +1312,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": "auto",
-   "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
+   "texte": "BMW 118 118i Aut. Sport Line · Mitte (Ludwigshafen am Rhein)",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a5ceda82-dd1e-446f-be10-1b21b4521fc2_8adced88-4c21-440f-87e2-abc226ee5e63.jpg/250x188.webp",
@@ -1424,7 +1350,7 @@
     "Se revend vite en France (forte demande).",
     "Boîte automatique : très recherchée en France."
    ],
-   "ville": "Ludwigshafen am Rhein",
+   "ville": "Mitte (Ludwigshafen am Rhein)",
    "trajet": {
     "km": 550,
     "heures": 6.6,
@@ -1443,12 +1369,12 @@
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
     "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
-    "Prix 21 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7300
+   "mediane_etranger": 7100
   },
   {
    "source": "AutoScout24",
@@ -1520,19 +1446,19 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Audi A3 1.4 TFSI Ambition",
-   "url": "https://www.autoscout24.fr/offres/audi-a3-1-4-tfsi-ambition-a644d893-386f-42e5-939d-f317f24443f7",
+   "titre": "Audi A3 A3 1.4 TFSI Ambition",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-a3-1-4-tfsi-a644d893-386f-42e5-939d-f317f24443f7",
    "prix": 5990,
    "km": 163500,
    "annee": 2013,
    "kw": 90,
    "carburant": "essence",
    "boite": null,
-   "texte": "Audi A3 1.4 TFSI Ambition · Waiblingen",
+   "texte": "Audi A3 A3 1.4 TFSI Ambition · Waiblingen",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a644d893-386f-42e5-939d-f317f24443f7_0325046f-2874-474e-8de0-bc8d24ab0050.jpg/250x188.webp",
-   "cle": "50dfd20b95daa39c",
+   "cle": "e87e6176d1f7779b",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Audi A3 (8V)",
@@ -1578,11 +1504,11 @@
     "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6994
+   "mediane_etranger": 7290
   },
   {
    "source": "AutoScout24",
@@ -1799,7 +1725,7 @@
     "Équipements repérés : Clim auto, Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 7300
+   "mediane_etranger": 7100
   },
   {
    "source": "AutoScout24",
@@ -1874,7 +1800,7 @@
     "Équipements repérés : Régulateur, Phares LED/Xénon."
    ],
    "verifiee": true,
-   "mediane_etranger": 7488
+   "mediane_etranger": 7490
   },
   {
    "source": "AutoScout24",
@@ -2012,7 +1938,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 6994
+   "mediane_etranger": 7290
   },
   {
    "source": "AutoScout24",
@@ -2156,7 +2082,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 5290
+   "mediane_etranger": 5395
   },
   {
    "source": "AutoScout24",
@@ -2228,79 +2154,6 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Audi A3 Automatik+Xenon+Bang&Olufsen+SHZ+TÜV9/28*",
-   "url": "https://www.autoscout24.fr/offres/audi-a3-automatik-xenon-bang-olufsen-ad1e8bc6-0613-437c-800b-11476fe38b23",
-   "prix": 6999,
-   "km": 164000,
-   "annee": 2014,
-   "kw": 110,
-   "carburant": "essence",
-   "boite": "auto",
-   "texte": "Audi A3 Automatik+Xenon+Bang&Olufsen+SHZ+TÜV9/28* · Montabaur",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/ad1e8bc6-0613-437c-800b-11476fe38b23_66a2eddc-2525-453b-a9d1-55bcdf78e12b.jpg/250x188.webp",
-   "cle": "ec7caa7d37bd8b6e",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Audi A3 (8V)",
-   "moteur": "1.4 TFSI 122/125/140/150 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 10080,
-   "methode_prix": "marché (6 annonces FR)",
-   "revente": 9580,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (7 CV)": 398,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1136,
-   "marge": 1445,
-   "note": 5.8,
-   "options": [
-    "Phares LED/Xénon",
-    "Boîte auto"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande).",
-    "Boîte automatique : très recherchée en France."
-   ],
-   "ville": "Montabaur",
-   "trajet": {
-    "km": 530,
-    "heures": 6.4,
-    "texte": "≈ 6 h 23 (530 km)"
-   },
-   "lien_direct": true,
-   "id": "ad1e8bc6-0613-437c-800b-11476fe38b23",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
-    "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : Phares LED/Xénon, Boîte auto."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 6999
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
    "titre": "Audi A3 1.4 TFSI Ambition",
    "url": "https://www.autoscout24.fr/offres/audi-a3-1-4-tfsi-ambition-3d3e4564-1bb6-48ab-8aa7-ceaf4539c67c",
    "prix": 6899,
@@ -2363,7 +2216,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6994
+   "mediane_etranger": 7290
   },
   {
    "source": "AutoScout24",
@@ -3055,12 +2908,12 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : Clim auto."
    ],
    "verifiee": true,
-   "mediane_etranger": 5500
+   "mediane_etranger": 5550
   },
   {
    "source": "AutoScout24",
@@ -3549,7 +3402,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6225
+   "mediane_etranger": 5950
   },
   {
    "source": "AutoScout24",
@@ -3752,7 +3605,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7250
   },
   {
    "source": "AutoScout24",
@@ -4099,7 +3952,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 9470
+   "mediane_etranger": 9490
   },
   {
    "source": "AutoScout24",
@@ -4169,7 +4022,7 @@
     "Équipements repérés : Phares LED/Xénon."
    ],
    "verifiee": true,
-   "mediane_etranger": 6999
+   "mediane_etranger": 7388
   },
   {
    "source": "AutoScout24",
@@ -4322,7 +4175,7 @@
    "carburant": "essence",
    "boite": null,
    "texte": "Audi A3 1.4TFSI Sportback *KLIMATRONIK *TEILLEDER · Bielefeld",
-   "vendeur": null,
+   "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/8c46c25e-968c-4777-9c4d-482633a9fae9_dfe0afc8-1815-4ebf-8ba3-67d692bcb5cb.jpg/250x188.webp",
    "cle": "cdbd168d3e0df3af",
@@ -4371,10 +4224,11 @@
     "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
-    "Prix dans la moyenne des annonces étrangères comparables."
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 6999
+   "mediane_etranger": 7388
   },
   {
    "source": "AutoScout24",
@@ -4580,7 +4434,7 @@
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7300
+   "mediane_etranger": 7100
   },
   {
    "source": "AutoScout24",
@@ -4933,6 +4787,75 @@
   {
    "source": "AutoScout24",
    "pays": "D",
+   "titre": "Audi A3 1.4 TFSI Sportback Attraction",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-1-4-tfsi-sportback-f699cd16-3b87-44b6-bffc-8cd779b47a6f",
+   "prix": 7650,
+   "km": 143000,
+   "annee": 2013,
+   "kw": 90,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Audi A3 1.4 TFSI Sportback Attraction · Bensheim",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/f699cd16-3b87-44b6-bffc-8cd779b47a6f_021035e9-13f8-488b-967a-2bf09781cd87.jpg/250x188.webp",
+   "cle": "02920cdc21fcc665",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Audi A3 (8V)",
+   "moteur": "1.4 TFSI 122/125/140/150 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 10010,
+   "methode_prix": "marché (6 annonces FR)",
+   "revente": 9510,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (7 CV)": 398,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1136,
+   "marge": 724,
+   "note": 1.0,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Attraction (≈ Business)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Bensheim",
+   "trajet": {
+    "km": 570,
+    "heures": 6.8,
+    "texte": "≈ 6 h 50 (570 km)"
+   },
+   "lien_direct": true,
+   "id": "f699cd16-3b87-44b6-bffc-8cd779b47a6f",
+   "premiere_vue": "2026-12-24T04:47+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : alerte « capteur de choc défectueux » allumée, non réparée, et bosse sur la porte passager. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage faible : 11 000 km par an en moyenne.",
+    "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7290
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
    "titre": "Volkswagen Golf MOTOR BRAUCHT ÖL !!!! / Für EXPORT oder Reperatur",
    "url": "https://www.autoscout24.fr/offres/volkswagen-golf-motor-braucht-l-f-2c36f643-d0d7-4bd9-bd86-23187de0d9cb",
    "prix": 6700,
@@ -5140,75 +5063,6 @@
   },
   {
    "source": "AutoScout24",
-   "pays": "NL",
-   "titre": "Volkswagen Polo 1.4 TDI BlueMotion",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-4-tdi-bluemotion-fa28933c-7e04-4c82-978d-8aa41d535c2b",
-   "prix": 4750,
-   "km": 161338,
-   "annee": 2015,
-   "kw": 55,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Volkswagen Polo 1.4 TDI BlueMotion · Veenendaal",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/fa28933c-7e04-4c82-978d-8aa41d535c2b_c6ed93c9-1047-4355-84bf-bf4ad90258e5.jpg/250x188.webp",
-   "cle": "fbb6923a66cd4a65",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.4 TDI 75/90/105 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 6580,
-   "methode_prix": "marché (11 annonces FR)",
-   "revente": 6250,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 844,
-   "marge": 656,
-   "note": 3.2,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Veenendaal",
-   "trajet": {
-    "km": 510,
-    "heures": 6.2,
-    "texte": "≈ 6 h 10 (510 km)"
-   },
-   "lien_direct": true,
-   "id": "fa28933c-7e04-4c82-978d-8aa41d535c2b",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : turbo remplacé à 133 000 km (septembre 2024) : demande la facture.",
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
-    "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 5500
-  },
-  {
-   "source": "AutoScout24",
    "pays": "B",
    "titre": "BMW 116 i Edition + NAVIGATION + CUIR + EURO 6b",
    "url": "https://www.autoscout24.fr/offres/bmw-116-i-edition-navigation-cuir-3dccb864-34e4-4973-8323-cb726a2cd518",
@@ -5289,7 +5143,7 @@
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Volkswagen Polo Polo 1.4 TDI Comfortline · Tilburg",
+   "texte": "Volkswagen Polo Polo 1.4 TDI Comfortline · TILBURG",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/0c395e35-4f85-484b-ba70-77bad1ea5135_6cd490c4-f95a-4c4e-8b22-4f0e2f1e00d4.jpg/250x188.webp",
@@ -5324,11 +5178,11 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Tilburg",
+   "ville": "TILBURG",
    "trajet": {
-    "km": 430,
-    "heures": 5.3,
-    "texte": "≈ 5 h 17 (430 km)"
+    "km": 440,
+    "heures": 5.4,
+    "texte": "≈ 5 h 23 (440 km)"
    },
    "lien_direct": true,
    "id": "0c395e35-4f85-484b-ba70-77bad1ea5135",
@@ -5345,7 +5199,7 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 5500
+   "mediane_etranger": 5550
   },
   {
    "source": "AutoScout24",
@@ -5483,7 +5337,81 @@
     "Équipements repérés : Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 6994
+   "mediane_etranger": 7290
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
+   "titre": "Audi A3 Sportback attraction*Automatik*1.4*",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-sportback-attraction-automatik-1-6d205554-3fda-424a-b49d-9ae051bdc472",
+   "prix": 7699,
+   "km": 145000,
+   "annee": 2013,
+   "kw": 90,
+   "carburant": "essence",
+   "boite": "auto",
+   "texte": "Audi A3 Sportback attraction*Automatik*1.4* · Gundelsheim",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/6d205554-3fda-424a-b49d-9ae051bdc472_298632a1-8aa8-42e6-8907-de6ff2af88b0.jpg/250x188.webp",
+   "cle": "db37ae0aa6354a8c",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Audi A3 (8V)",
+   "moteur": "1.4 TFSI 122/125/140/150 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 9950,
+   "methode_prix": "marché (6 annonces FR)",
+   "revente": 9450,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (7 CV)": 398,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1136,
+   "marge": 615,
+   "note": 1.1,
+   "options": [
+    "Boîte auto"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Attraction (≈ Business)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande).",
+    "Boîte automatique : très recherchée en France."
+   ],
+   "ville": "Gundelsheim",
+   "trajet": {
+    "km": 610,
+    "heures": 7.3,
+    "texte": "≈ 7 h 17 (610 km)"
+   },
+   "lien_direct": true,
+   "id": "6d205554-3fda-424a-b49d-9ae051bdc472",
+   "premiere_vue": "2026-12-24T04:47+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : classée endommagée, problèmes de turbo par moments. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage faible : 11 000 km par an en moyenne.",
+    "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
+    "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : Boîte auto."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7290
   },
   {
    "source": "AutoScout24",
@@ -5689,7 +5617,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7499
+   "mediane_etranger": 7250
   },
   {
    "source": "AutoScout24",
@@ -6122,7 +6050,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": null,
-   "texte": "BMW 118 1er (5-Türer) 118i Advantage · Markt Schwaben",
+   "texte": "BMW 118 1er (5-Türer) 118i Advantage · Markt Schwaben, M",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/aeb563ed-aaf3-4bd5-a7d9-9c7c807c69cc_3f2d7572-2382-4b25-b4f8-db991d052868.jpg/250x188.webp",
@@ -6158,7 +6086,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Markt Schwaben",
+   "ville": "Markt Schwaben, M",
    "trajet": {
     "km": 870,
     "heures": 10.2,
@@ -6330,12 +6258,12 @@
     "Moteur 1.5 Hybride 100 ch : réputé fiable.",
     "Hybride Toyota : très fiable. Vérifier l'historique d'entretien et l'état de la batterie hybride (diagnostic Toyota).",
     "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
-    "Prix 33 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 34 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : Boîte auto."
    ],
    "verifiee": false,
-   "mediane_etranger": 9344,
+   "mediane_etranger": 9499,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -6637,7 +6565,7 @@
    "kw": 54,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel, documenta-Stadt",
+   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/cee82d89-f4fd-47f9-bc1b-7ed092a024c0_0de90f95-57c8-4299-bfe9-a4d2066ff4fc.jpg/250x188.webp",
@@ -6672,7 +6600,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Kassel, documenta-Stadt",
+   "ville": "Kassel",
    "trajet": {
     "km": 710,
     "heures": 8.4,
