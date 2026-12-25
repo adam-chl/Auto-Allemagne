@@ -1,7 +1,7 @@
 {
- "date": "2026-12-24T16:49+00:00",
+ "date": "2026-12-25T04:49+00:00",
  "methode": [
-  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 24 décembre 2026 à 17 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 25 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,9 +14,9 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 136,
-  "pas assez de prix France": 50,
-  "moteur à éviter": 34,
+  "marge insuffisante": 137,
+  "pas assez de prix France": 49,
+  "moteur à éviter": 33,
   "moteur non reconnu": 16,
   "modèle non surveillé": 10,
   "carrosserie ou usage exclu": 6,
@@ -52,6 +52,20 @@
    "n_ratio": 6
   },
   {
+   "modele": "Audi A3 (8V)",
+   "moteur": "1.6 TDI 90/105/110/116 ch",
+   "n_fr": 3,
+   "n_etr": 3,
+   "prix_fr": 9190,
+   "annee_fr": 2014,
+   "km_fr": 160000,
+   "prix_etr": 7400,
+   "annee_etr": 2013,
+   "km_etr": 145000,
+   "ecart": 29,
+   "n_ratio": 3
+  },
+  {
    "modele": "Seat Leon 3",
    "moteur": "1.4 TSI 122/125/140/150 ch",
    "n_fr": 4,
@@ -75,7 +89,7 @@
    "km_fr": 118000.0,
    "prix_etr": 4140.0,
    "annee_etr": 2015.0,
-   "km_etr": 162000.0,
+   "km_etr": 160000.0,
    "ecart": 26,
    "n_ratio": 6
   },
@@ -108,20 +122,6 @@
    "n_ratio": 11
   },
   {
-   "modele": "Volkswagen Golf 7",
-   "moteur": "1.6 TDI 90/105/110/115 ch",
-   "n_fr": 17,
-   "n_etr": 5,
-   "prix_fr": 9560,
-   "annee_fr": 2016,
-   "km_fr": 135000,
-   "prix_etr": 5950,
-   "annee_etr": 2014,
-   "km_etr": 152000,
-   "ecart": 24,
-   "n_ratio": 5
-  },
-  {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.4 TDI 75/90/105 ch",
    "n_fr": 11,
@@ -150,6 +150,20 @@
    "n_ratio": 3
   },
   {
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.6 TDI 90/105/110/115 ch",
+   "n_fr": 17,
+   "n_etr": 6,
+   "prix_fr": 9560,
+   "annee_fr": 2016,
+   "km_fr": 135000,
+   "prix_etr": 6220.0,
+   "annee_etr": 2013.5,
+   "km_etr": 149000.0,
+   "ecart": 22,
+   "n_ratio": 6
+  },
+  {
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 12,
@@ -167,43 +181,43 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116d B37 116 ch",
    "n_fr": 11,
-   "n_etr": 8,
+   "n_etr": 9,
    "prix_fr": 10570,
    "annee_fr": 2017,
    "km_fr": 142000,
-   "prix_etr": 7320.0,
-   "annee_etr": 2016.0,
-   "km_etr": 159000.0,
-   "ecart": 20,
-   "n_ratio": 8
+   "prix_etr": 7450,
+   "annee_etr": 2016,
+   "km_etr": 160000,
+   "ecart": 19,
+   "n_ratio": 9
   },
   {
    "modele": "Volkswagen Golf 7",
    "moteur": "1.2 TSI 85/105/110 ch",
    "n_fr": 8,
-   "n_etr": 41,
+   "n_etr": 40,
    "prix_fr": 8360.0,
    "annee_fr": 2014.5,
    "km_fr": 131000.0,
-   "prix_etr": 6000,
-   "annee_etr": 2013,
-   "km_etr": 156000,
-   "ecart": 15,
-   "n_ratio": 39
+   "prix_etr": 6000.0,
+   "annee_etr": 2013.0,
+   "km_etr": 152000.0,
+   "ecart": 16,
+   "n_ratio": 38
   },
   {
    "modele": "Mercedes Classe A (W176)",
    "moteur": "A 180 122 ch",
    "n_fr": 13,
-   "n_etr": 16,
+   "n_etr": 15,
    "prix_fr": 10570,
    "annee_fr": 2015,
    "km_fr": 129000,
-   "prix_etr": 7990.0,
-   "annee_etr": 2013.0,
-   "km_etr": 155000.0,
-   "ecart": 15,
-   "n_ratio": 16
+   "prix_etr": 7990,
+   "annee_etr": 2013,
+   "km_etr": 155000,
+   "ecart": 16,
+   "n_ratio": 15
   },
   {
    "modele": "Toyota Yaris 3 Hybride",
@@ -227,11 +241,11 @@
    "prix_fr": 7350.0,
    "annee_fr": 2018.0,
    "km_fr": 123000.0,
-   "prix_etr": 6500,
+   "prix_etr": 6950,
    "annee_etr": 2016,
    "km_etr": 149000,
    "ecart": -1,
-   "n_ratio": 14
+   "n_ratio": 15
   },
   {
    "modele": "Toyota Auris Hybride",
@@ -249,6 +263,81 @@
   }
  ],
  "importables": [
+  {
+   "source": "AutoScout24",
+   "pays": "D",
+   "titre": "Mercedes-Benz A 180 A 180 BlueEfficie Navi Urban Wildschaden",
+   "url": "https://www.autoscout24.fr/offres/mercedes-benz-a-180-a-180-95d492da-1ba3-4d07-b383-56241639c76f",
+   "prix": 6999,
+   "km": 144000,
+   "annee": 2017,
+   "kw": 90,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Mercedes-Benz A 180 A 180 BlueEfficie Navi Urban Wildschaden · Freystadt",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/95d492da-1ba3-4d07-b383-56241639c76f_a1c609a4-b096-451c-8b7b-c776861191cd.jpg/250x188.webp",
+   "cle": "3c9d6126570d3cf0",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Mercedes Classe A (W176)",
+   "moteur": "A 180 122 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 11780,
+   "methode_prix": "marché (12 annonces FR)",
+   "revente": 11190,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (7 CV)": 398,
+    "Contrôle technique": 80,
+    "Malus import (estim.)": 24,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1160,
+   "marge": 3031,
+   "note": 4.9,
+   "options": [
+    "GPS"
+   ],
+   "positifs": [],
+   "drapeaux": [
+    "wildschaden"
+   ],
+   "finition": "Urban (≈ Inspiration)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Freystadt",
+   "trajet": {
+    "km": 810,
+    "heures": 9.5,
+    "texte": "≈ 9 h 30 (810 km)"
+   },
+   "lien_direct": true,
+   "id": "95d492da-1ba3-4d07-b383-56241639c76f",
+   "premiere_vue": "2026-12-22T17:01+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : mention suspecte dans l'annonce : « wildschaden ». Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage normal : 16 000 km par an en moyenne.",
+    "Moteur A 180 122 ch : réputé fiable.",
+    "Essence M270 : vérifier thermostat et circuit de refroidissement.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : GPS."
+   ],
+   "verifiee": false,
+   "mediane_etranger": null
+  },
   {
    "source": "AutoScout24",
    "pays": "D",
@@ -1237,7 +1326,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": null,
-   "texte": "BMW 118 118i Aut. Sport Line · Mitte (Ludwigshafen am Rhein)",
+   "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a5ceda82-dd1e-446f-be10-1b21b4521fc2_8adced88-4c21-440f-87e2-abc226ee5e63.jpg/250x188.webp",
@@ -1274,7 +1363,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Mitte (Ludwigshafen am Rhein)",
+   "ville": "Ludwigshafen am Rhein",
    "trajet": {
     "km": 550,
     "heures": 6.6,
@@ -1364,7 +1453,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6500
+   "mediane_etranger": 6540
   },
   {
    "source": "AutoScout24",
@@ -1724,6 +1813,73 @@
    ],
    "verifiee": true,
    "mediane_etranger": 7490
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
+   "titre": "Audi A3 A3 Sportback 1.6 TDi 5 Portes prêt à immatriculer C.T ok",
+   "url": "https://www.autoscout24.fr/offres/audi-a3-a3-sportback-1-6-e7f1c78e-15a8-42a7-88f8-1b487d26ed9e",
+   "prix": 7500,
+   "km": 145000,
+   "annee": 2016,
+   "kw": 81,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Audi A3 A3 Sportback 1.6 TDi 5 Portes prêt à immatriculer C.T ok · Roux",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/e7f1c78e-15a8-42a7-88f8-1b487d26ed9e_48d9fe29-b592-4b6a-ac31-a128d24ad5bc.jpg/250x188.webp",
+   "cle": "8f05a172289aa2fe",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Audi A3 (8V)",
+   "moteur": "1.6 TDI 90/105/110/116 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 10600,
+   "methode_prix": "marché (3 annonces FR)",
+   "revente": 10070,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1027,
+   "marge": 1543,
+   "note": 5.6,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Roux",
+   "trajet": {
+    "km": 270,
+    "heures": 3.0,
+    "texte": "≈ 3 h 00 (270 km)"
+   },
+   "lien_direct": true,
+   "id": "e7f1c78e-15a8-42a7-88f8-1b487d26ed9e",
+   "premiere_vue": "2026-12-25T04:49+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 14 000 km par an en moyenne.",
+    "Moteur 1.6 TDI 90/105/110/116 ch : réputé fiable.",
+    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
+   ],
+   "verifiee": true,
+   "mediane_etranger": null
   },
   {
    "source": "AutoScout24",
@@ -2973,7 +3129,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7325
+   "mediane_etranger": 7450
   },
   {
    "source": "AutoScout24",
@@ -3325,7 +3481,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 5950
+   "mediane_etranger": 6225
   },
   {
    "source": "AutoScout24",
@@ -3815,7 +3971,7 @@
    "kw": 55,
    "carburant": "hybride",
    "boite": null,
-   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht - Bruxelles - Brussel",
+   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/41a7ddff-14c3-420c-987d-82543a9b18dc_6ce1793d-948c-4324-b8df-22e59fcfe84a.jpg/250x188.webp",
@@ -3853,7 +4009,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Anderlecht - Bruxelles - Brussel",
+   "ville": "Anderlecht",
    "trajet": {
     "km": 310,
     "heures": 3.4,
@@ -5066,7 +5222,7 @@
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Volkswagen Polo Polo 1.4 TDI Comfortline · TILBURG",
+   "texte": "Volkswagen Polo Polo 1.4 TDI Comfortline · Tilburg",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/0c395e35-4f85-484b-ba70-77bad1ea5135_6cd490c4-f95a-4c4e-8b22-4f0e2f1e00d4.jpg/250x188.webp",
@@ -5101,11 +5257,11 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "TILBURG",
+   "ville": "Tilburg",
    "trajet": {
-    "km": 440,
-    "heures": 5.4,
-    "texte": "≈ 5 h 23 (440 km)"
+    "km": 430,
+    "heures": 5.3,
+    "texte": "≈ 5 h 17 (430 km)"
    },
    "lien_direct": true,
    "id": "0c395e35-4f85-484b-ba70-77bad1ea5135",
@@ -5190,7 +5346,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7950
+   "mediane_etranger": 7900
   },
   {
    "source": "AutoScout24",
@@ -5812,7 +5968,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7325
+   "mediane_etranger": 7450
   },
   {
    "source": "AutoScout24",
@@ -6271,7 +6427,7 @@
    "kw": 80,
    "carburant": "essence",
    "boite": null,
-   "texte": "BMW 116 i Advantage Motorschaden ! Engine failure !! · Paderborn Schloß-Neuhaus",
+   "texte": "BMW 116 i Advantage Motorschaden ! Engine failure !! · Paderborn",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/ff9c9bdd-7457-4a76-90ed-5e260c9a5225_7f5527a4-8b39-413d-a473-9596f8d93ad1.jpg/250x188.webp",
@@ -6309,7 +6465,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Paderborn Schloß-Neuhaus",
+   "ville": "Paderborn",
    "trajet": {
     "km": 680,
     "heures": 8.1,
@@ -6332,77 +6488,6 @@
    ],
    "verifiee": false,
    "mediane_etranger": 6995,
-   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "B",
-   "titre": "Renault Clio 1.5 dCi Corporate Edition (Fl.)(EU6c)",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-1-5-dci-corporate-da069c2d-e48f-4aed-8256-0a7c3d7995e6",
-   "prix": 4000,
-   "km": 115000,
-   "annee": 2019,
-   "kw": 66,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Renault Clio 1.5 dCi Corporate Edition (Fl.)(EU6c) · Overijse",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/da069c2d-e48f-4aed-8256-0a7c3d7995e6_b66f5243-ac44-4a5b-89c3-e4eb6da073ff.jpg/250x188.webp",
-   "cle": "144850ff447c11c1",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "faire contrôler les injecteurs",
-   "prix_fr_estime": 8050,
-   "methode_prix": "marché (20 annonces FR)",
-   "revente": 7650,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 2678,
-   "note": 2.8,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Overijse",
-   "trajet": {
-    "km": 320,
-    "heures": 3.6,
-    "texte": "≈ 3 h 33 (320 km)"
-   },
-   "lien_direct": true,
-   "id": "da069c2d-e48f-4aed-8256-0a7c3d7995e6",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": true,
-   "types_probleme": [
-    "endommagee"
-   ],
-   "analyse": [
-    "🔧 Endommagée : classée endommagée, capteur ABS à remplacer et plusieurs rayures. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
-    "Kilométrage normal : 16 000 km par an en moyenne.",
-    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
-    "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 35 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 6200,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -6624,7 +6709,7 @@
    "kw": 54,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel, documenta-Stadt",
+   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/cee82d89-f4fd-47f9-bc1b-7ed092a024c0_0de90f95-57c8-4299-bfe9-a4d2066ff4fc.jpg/250x188.webp",
@@ -6659,7 +6744,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Kassel, documenta-Stadt",
+   "ville": "Kassel",
    "trajet": {
     "km": 710,
     "heures": 8.4,
