@@ -3270,5 +3270,405 @@
 "Leverkusen": [
 51.046,
 7.006
+],
+"ALBERGEN": [
+52.37,
+6.76
+],
+"Alken": [
+50.88,
+5.31
+],
+"Alsemberg": [
+50.74,
+4.34
+],
+"Am Mellensee": [
+52.17,
+13.37
+],
+"Antoing": [
+50.57,
+3.45
+],
+"Appenheim": [
+49.93,
+8.03
+],
+"Bad Bramstedt": [
+53.92,
+9.88
+],
+"Bad Nauheim": [
+50.37,
+8.74
+],
+"Bardowick": [
+53.29,
+10.39
+],
+"Bergeijk": [
+51.32,
+5.36
+],
+"Beveren-Waas": [
+51.21,
+4.26
+],
+"Biercée": [
+50.34,
+4.25
+],
+"Blieskastel": [
+49.24,
+7.26
+],
+"Bolsterlang": [
+47.46,
+10.23
+],
+"Brackenheim": [
+49.08,
+9.07
+],
+"Böblingen": [
+48.69,
+9.01
+],
+"Büdingen": [
+50.29,
+9.12
+],
+"Châtelet": [
+50.4,
+4.52
+],
+"Dermbach": [
+50.71,
+10.12
+],
+"Dilbeek - Schepdaal": [
+50.84,
+4.19
+],
+"Dommelen": [
+51.35,
+5.44
+],
+"Dour": [
+50.4,
+3.78
+],
+"Drachten": [
+53.11,
+6.1
+],
+"Drei Gleichen": [
+50.87,
+10.84
+],
+"Ecaussinnes": [
+50.57,
+4.17
+],
+"Eerbeek": [
+52.1,
+6.07
+],
+"Emsdetten": [
+52.17,
+7.53
+],
+"Erkelenz": [
+51.08,
+6.32
+],
+"Erlenbach am Main": [
+49.8,
+9.16
+],
+"Fosses-la-Ville": [
+50.4,
+4.7
+],
+"Frameries": [
+50.41,
+3.89
+],
+"Fürstenwalde": [
+52.36,
+14.06
+],
+"Groß Zimmern": [
+49.87,
+8.83
+],
+"Grub a.Forst": [
+50.23,
+11.02
+],
+"Güstrow": [
+53.79,
+12.18
+],
+"Haacht": [
+50.98,
+4.64
+],
+"Haaksbergen": [
+52.16,
+6.74
+],
+"Haaren": [
+51.6,
+5.22
+],
+"Haarlemmermeer": [
+52.3,
+4.69
+],
+"Habay": [
+49.73,
+5.64
+],
+"Hagen": [
+51.36,
+7.47
+],
+"Halen": [
+50.95,
+5.11
+],
+"Heide": [
+54.2,
+9.1
+],
+"Helmond": [
+51.48,
+5.66
+],
+"Honnelles": [
+50.36,
+3.73
+],
+"Jette": [
+50.88,
+4.33
+],
+"Kaiserslautern": [
+49.44,
+7.77
+],
+"Kleve": [
+51.79,
+6.14
+],
+"Laarne": [
+51.03,
+3.85
+],
+"Lauf a. d. Pegnitz": [
+49.51,
+11.28
+],
+"Lauingen": [
+48.57,
+10.43
+],
+"Leonberg": [
+48.8,
+9.01
+],
+"Liedekerke": [
+50.87,
+4.09
+],
+"Lindenberg im Allgäu": [
+47.6,
+9.89
+],
+"Londerzeel": [
+51.0,
+4.3
+],
+"Malmedy": [
+50.43,
+6.03
+],
+"Mammendorf": [
+48.21,
+11.16
+],
+"Markranstädt": [
+51.3,
+12.22
+],
+"Mayen": [
+50.33,
+7.22
+],
+"Moorrege": [
+53.67,
+9.67
+],
+"Mühlheim am Main": [
+50.12,
+8.83
+],
+"NIJKERK": [
+52.22,
+5.49
+],
+"Naila": [
+50.33,
+11.7
+],
+"Nazareth-De Pinte": [
+50.98,
+3.62
+],
+"Nieuwegein": [
+52.03,
+5.08
+],
+"Nieuwerkerk ad IJssel": [
+51.97,
+4.62
+],
+"Ninove": [
+50.84,
+4.02
+],
+"Noordbergum": [
+53.23,
+6.01
+],
+"Noordoostpolder": [
+52.71,
+5.75
+],
+"Oberkirch": [
+48.53,
+8.08
+],
+"Obrigheim": [
+49.35,
+9.09
+],
+"Ofterdingen": [
+48.42,
+9.03
+],
+"Profondeville": [
+50.38,
+4.87
+],
+"Romedenne": [
+50.17,
+4.69
+],
+"Rottendorf": [
+49.79,
+10.03
+],
+"Russelsheim": [
+49.99,
+8.41
+],
+"Rüsselsheim": [
+49.99,
+8.41
+],
+"Saarlouis": [
+49.31,
+6.75
+],
+"Schechen": [
+47.93,
+12.12
+],
+"Schiphluiden": [
+51.98,
+4.31
+],
+"Seneffe": [
+50.53,
+4.26
+],
+"Seraing": [
+50.58,
+5.5
+],
+"Sint-Pieters-Leeuw": [
+50.78,
+4.24
+],
+"Sint-Truiden": [
+50.82,
+5.19
+],
+"Solms": [
+50.54,
+8.41
+],
+"Staufen": [
+47.88,
+7.73
+],
+"Stekene": [
+51.21,
+4.04
+],
+"Tettnang-Pfingstweid": [
+47.65,
+9.56
+],
+"Treuchtlingen": [
+48.95,
+10.91
+],
+"Twello": [
+52.24,
+6.1
+],
+"Ulm": [
+48.4,
+9.99
+],
+"Villers-le-Bouillet": [
+50.58,
+5.26
+],
+"Wedel": [
+53.58,
+9.7
+],
+"Weimar": [
+50.98,
+11.33
+],
+"Weingarten": [
+47.81,
+9.64
+],
+"Wichelen": [
+51.0,
+3.98
+],
+"Wingene": [
+51.06,
+3.27
+],
+"Woluwe-Saint-Pierre": [
+50.83,
+4.44
+],
+"Zerbst/Anhalt": [
+51.97,
+12.08
+],
+"Zeulenroda-Triebes": [
+50.65,
+11.98
 ]
 }
