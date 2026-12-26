@@ -69,6 +69,8 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     ev.analyse = cat.analyser_texte(l)
     ev.finition = cat.finition(ident.modele, l)
     ev.revente_niveau, ev.revente_textes = cat.revente(ident.modele, l)
+    if ident.modele.get("pays") and l.pays not in ident.modele["pays"]:
+        ev.raisons_rejet.append("modèle suivi seulement en " + ", ".join(ident.modele["pays"]))
     exclu = cat.carrosserie_exclue(l)
     if exclu:
         ev.raisons_rejet.append(f"carrosserie ou usage exclu : {exclu}")

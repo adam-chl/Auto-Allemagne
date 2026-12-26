@@ -154,6 +154,7 @@ function filtres(id, donnees, rendu, avecSuspect) {
   const num = (k, ph, w = 120) => `<input data-k="${k}" type="number" placeholder="${ph}" style="width:${w}px">`;
   const el = document.getElementById(id);
   el.innerHTML =
+    sel("type", "Voitures et utilitaires", ["voiture", "utilitaire"], v => v === "voiture" ? "Voitures seulement" : "Utilitaires seulement") +
     sel("modele", "Tous les modèles", uniq("modele")) +
     sel("pays", "Tous les pays", uniq("pays")) +
     sel("carburant", "Tous carburants", uniq("carburant")) +
@@ -179,6 +180,7 @@ function appliquer(donnees, f) {
   const n = k => f[k] === "" || f[k] == null ? null : Number(f[k]);
   let l = donnees.filter(d =>
     ["modele", "pays", "carburant", "boite", "vendeur", "revente_niveau", "source"].every(k => !f[k] || d[k] === f[k]) &&
+    (!f.type || (f.type === "utilitaire") === !!d.utilitaire) &&
     (!f.finition || (d.finition || d.titre || "").toLowerCase().includes(f.finition.toLowerCase())) &&
     (n("prix_max") == null || d.prix <= n("prix_max")) && (n("km_max") == null || (d.km ?? 0) <= n("km_max")) &&
     (n("annee_min") == null || d.annee >= n("annee_min")) && (n("marge_min") == null || d.marge >= n("marge_min")) &&
@@ -197,7 +199,7 @@ function carte(d) {
   const id = idAnnonce(d); PARID[id] = d;
   return `<div class="c">
     ${d.photo ? `<img class="photo" src="${esc(d.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}${estNouveau(d) ? '<span class="nouveau">NOUVEAU</span>' : ""}${(d.types_probleme || (d.abimee ? ["endommagee"] : [])).map(t => t === "pro" ? '<span class="nouveau" style="background:#1d4ed8">PRO / EXPORT</span>' : '<span class="nouveau" style="background:#b45309">ENDOMMAGÉE</span>').join("")}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
+    <div class="row"><span class="t">${DRAP[d.pays] || ""} ${esc(d.modele)}${estNouveau(d) ? '<span class="nouveau">NOUVEAU</span>' : ""}${d.utilitaire ? '<span class="nouveau" style="background:#475569">UTILITAIRE</span>' : ""}${(d.types_probleme || (d.abimee ? ["endommagee"] : [])).map(t => t === "pro" ? '<span class="nouveau" style="background:#1d4ed8">PRO / EXPORT</span>' : '<span class="nouveau" style="background:#b45309">ENDOMMAGÉE</span>').join("")}</span><span class="mut">${esc(d.ville || "")}<button class="fav${FAV[cle] ? " on" : ""}" data-cle="${esc(cle)}" title="${FAV[cle] ? "Retirer des favoris" : "Ajouter aux favoris"}">${FAV[cle] ? "★" : "☆"}</button></span></div>
     ${d.trajet ? `<div class="mut" style="font-size:13px">🚗 depuis Drancy : ${esc(d.trajet.texte)}</div>` : ""}
     <div>${esc(d.moteur)}${d.finition ? " · <b>" + esc(d.finition) + "</b>" : ""}</div>
     <div>${d.annee} · ${(d.km ?? 0).toLocaleString("fr-FR")} km${d.boite ? " · " + (d.boite === "auto" ? "automatique" : "manuelle") : ""}${d.vendeur ? " · " + esc(d.vendeur) : ""}</div>

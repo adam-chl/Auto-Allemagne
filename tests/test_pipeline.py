@@ -177,3 +177,32 @@ def test_cylindree_departage_moteurs():
                 annee=2018, kw=81, carburant="essence")
     m = cat.identifier(l)
     assert m.moteur["id"] == "1.0-tsi"
+
+
+def test_nouveaux_modeles_et_utilitaires():
+    from autoimport.catalog import Catalogue
+    from autoimport.listing import Listing
+    cat = Catalogue()
+    l = Listing(source="x", pays="BE", titre="Renault Clio III 1.2 16V", prix=2500, km=120000, annee=2011, kw=55, carburant="essence")
+    assert cat.identifier(l).modele_id == "clio3"
+    l = Listing(source="x", pays="DE", titre="Renault Clio 1.5 dCi", prix=6000, km=100000, annee=2015, kw=66, carburant="diesel")
+    assert cat.identifier(l).modele_id == "clio4"
+    l = Listing(source="x", pays="DE", titre="Mercedes-Benz Vito 110 CDI Lang", prix=7000, km=120000, annee=2013, kw=70, carburant="diesel")
+    assert cat.identifier(l).moteur["id"] == "vt-639-om651"
+    # « utilitaire 2 places » n'est pas un drapeau rouge sur un Kangoo, mais l'est sur une Clio
+    kg = Listing(source="x", pays="BE", titre="Renault Kangoo Express 1.5 dCi utilitaire 2 places", prix=4000, km=120000, annee=2015, kw=66, carburant="diesel")
+    assert not cat.analyser_texte(kg).drapeaux and not cat.carrosserie_exclue(kg)
+    cl = Listing(source="x", pays="BE", titre="Renault Clio 1.5 dCi société 2 places", prix=4000, km=120000, annee=2015, kw=66, carburant="diesel")
+    assert cat.carrosserie_exclue(cl)
+
+
+def test_clio3_seulement_en_belgique():
+    from autoimport.catalog import Catalogue
+    from autoimport.listing import Listing
+    from autoimport.scoring import evaluer
+    import yaml
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config.yaml").read_text(encoding="utf-8"))
+    l = Listing(source="x", pays="DE", titre="Renault Clio III 1.2 16V", prix=2500, km=120000, annee=2011, kw=55, carburant="essence")
+    ev = evaluer(l, Catalogue(), cfg, None)
+    assert any("seulement en BE" in r for r in ev.raisons_rejet)

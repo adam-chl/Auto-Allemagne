@@ -3,6 +3,8 @@
     python -m autoimport.releve urls            # les recherches AutoScout24 à ouvrir
     python -m autoimport.releve assembler DIR   # DIR/*.txt -> data/etude/etranger.csv
     python -m autoimport.releve a_verifier      # annonces rentables pas encore relues une par une
+    python -m autoimport.releve urls_france     # les recherches du marché français (AutoScout24.fr)
+    python -m autoimport.releve assembler_france DIR   # DIR/*.txt -> data/etude/france.csv
 """
 from __future__ import annotations
 
@@ -15,38 +17,112 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 ETUDE = RACINE / "data" / "etude"
 PHOTO = "https://prod.pictures.autoscout24.net/listing-images/{}.jpg/250x188.webp"
-BASE = "https://www.autoscout24.fr/lst/{}?atype=C&cy=D%2CNL%2CB&kmto=170000&body=1%2C6&sort=price&desc=0"
+BASE = "https://www.autoscout24.fr/lst/{}?atype=C&cy=D%2CNL%2CB&kmto=170000&sort=price&desc=0"
+BASE_FR = "https://www.autoscout24.fr/lst/{}?atype=C&cy=F&kmto=190000"
+VOITURE = "body=1%2C6&"   # compactes et berlines : pas de break
+CLIO3_BE = "https://www.autoscout24.fr/lst/renault/clio?atype=C&cy=B&kmto=170000&sort=price&desc=0"
 
 # (chemin, filtres en plus, nombre de pages)
 RECHERCHES = [
-    ("bmw/1er-(alle)", "fregfrom=2015&pricefrom=3500&priceto=10000", 4),
-    ("volkswagen/golf", "fregfrom=2013&pricefrom=4500&priceto=10000", 3),
-    ("volkswagen/polo", "fregfrom=2012&pricefrom=3000&priceto=8000", 2),
-    ("volkswagen/polo", "fregfrom=2014&pricefrom=4500&priceto=8000&fuel=D", 1),
-    ("renault/clio", "fregfrom=2013&pricefrom=2500&priceto=8000", 1),
-    ("renault/clio", "fregfrom=2013&pricefrom=3500&priceto=8000&fuel=D", 1),
-    ("mercedes-benz/a-180", "fregfrom=2013&pricefrom=5500&priceto=10000", 1),
-    ("audi/a3", "fregfrom=2013&pricefrom=4500&priceto=10000", 1),
-    ("seat/leon", "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
-    ("skoda/octavia", "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
-    ("toyota/yaris", "fregfrom=2014&pricefrom=6000&priceto=10000&fuel=2", 1),
-    ("toyota/auris", "fregfrom=2013&pricefrom=6000&priceto=10000&fuel=2", 1),
+    ("bmw/1er-(alle)", VOITURE + "fregfrom=2015&pricefrom=3500&priceto=10000", 4),
+    ("volkswagen/golf", VOITURE + "fregfrom=2013&pricefrom=4500&priceto=10000", 3),
+    ("volkswagen/polo", VOITURE + "fregfrom=2012&pricefrom=3000&priceto=8000", 2),
+    ("volkswagen/polo", VOITURE + "fregfrom=2014&pricefrom=4500&priceto=8000&fuel=D", 1),
+    ("renault/clio", VOITURE + "fregfrom=2013&pricefrom=2500&priceto=8000", 1),
+    ("renault/clio", VOITURE + "fregfrom=2013&pricefrom=3500&priceto=8000&fuel=D", 1),
+    ("mercedes-benz/a-180", VOITURE + "fregfrom=2013&pricefrom=5500&priceto=10000", 1),
+    ("audi/a3", VOITURE + "fregfrom=2013&pricefrom=4500&priceto=10000", 1),
+    ("seat/leon", VOITURE + "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
+    ("skoda/octavia", VOITURE + "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
+    ("toyota/yaris", VOITURE + "fregfrom=2014&pricefrom=6000&priceto=10000&fuel=2", 1),
+    ("toyota/auris", VOITURE + "fregfrom=2013&pricefrom=6000&priceto=10000&fuel=2", 1),
+    # ajoutés le 26/12 : Audi A1 et 208 partout, Clio 3 en Belgique seulement (voir CLIO3_BE), utilitaires
+    ("audi/a1", VOITURE + "fregfrom=2011&pricefrom=4000&priceto=10000", 2),
+    ("peugeot/208", VOITURE + "fregfrom=2013&pricefrom=3000&priceto=8000", 2),
+    ("renault/kangoo", "fregfrom=2011&pricefrom=3500&priceto=10000", 2),
+    ("citroen/berlingo", "fregfrom=2011&pricefrom=3500&priceto=10000", 1),
+    ("peugeot/partner", "fregfrom=2011&pricefrom=3500&priceto=10000", 1),
+    ("volkswagen/caddy", "fregfrom=2011&pricefrom=4000&priceto=10000", 2),
+    ("mercedes-benz/citan", "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
+    ("mercedes-benz/vito", "fregfrom=2010&pricefrom=4500&priceto=10000", 2),
+    ("renault/trafic", "fregfrom=2010&pricefrom=4500&priceto=10000", 1),
 ]
+RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=5000"]
+
+# Marché français : tri par défaut d'AutoScout24 (mélange de prix), pour avoir un vrai prix moyen et pas
+# seulement les moins chères. (chemin, filtres, pages)
+RECHERCHES_FR = [
+    ("volkswagen/polo", VOITURE + "fregfrom=2010&fregto=2017&pricefrom=3000&priceto=14000", 2),
+    ("renault/clio", VOITURE + "fregfrom=2012&fregto=2019&pricefrom=3000&priceto=14000", 2),
+    ("renault/clio", VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=8000", 1),
+    ("volkswagen/golf", VOITURE + "fregfrom=2009&fregto=2013&pricefrom=3000&priceto=12000", 1),
+    ("volkswagen/golf", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=5000&priceto=20000", 3),
+    ("mercedes-benz/a-klasse-(alle)", VOITURE + "fregfrom=2013&fregto=2018&pricefrom=6000&priceto=20000", 2),
+    ("bmw/1er-(alle)", VOITURE + "fregfrom=2015&fregto=2019&pricefrom=6000&priceto=22000", 2),
+    ("audi/a3", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=6000&priceto=22000", 2),
+    ("seat/leon", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=5000&priceto=18000", 1),
+    ("skoda/octavia", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=5000&priceto=18000", 1),
+    ("toyota/yaris", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=6000&priceto=18000&fuel=2", 1),
+    ("toyota/auris", VOITURE + "fregfrom=2013&fregto=2019&pricefrom=6000&priceto=18000&fuel=2", 1),
+    ("audi/a1", VOITURE + "fregfrom=2011&fregto=2018&pricefrom=5000&priceto=18000", 2),
+    ("peugeot/208", VOITURE + "fregfrom=2013&fregto=2019&pricefrom=3500&priceto=14000", 2),
+    ("renault/kangoo", "fregfrom=2011&fregto=2020&pricefrom=3500&priceto=16000", 2),
+    ("citroen/berlingo", "fregfrom=2011&fregto=2018&pricefrom=3500&priceto=16000", 1),
+    ("peugeot/partner", "fregfrom=2011&fregto=2018&pricefrom=3500&priceto=16000", 1),
+    ("volkswagen/caddy", "fregfrom=2011&fregto=2020&pricefrom=4000&priceto=18000", 1),
+    ("mercedes-benz/citan", "fregfrom=2013&fregto=2021&pricefrom=4000&priceto=16000", 1),
+    ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=22000", 2),
+    ("renault/trafic", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=22000", 1),
+]
+CONSIGNE_FRANCE = ('Output one line per listing, semicolon-separated, no header, no code fence, no other text: '
+                   'title;price digits;MM/YYYY;km digits;kW digits;fuel;gearbox (auto/manuelle/?);city;pro/particulier')
 
 CONSIGNE_LISTE = ('Output one line per listing, semicolon-separated, no header, no code fence, no other text: '
                   'title;price digits;MM/YYYY;km digits;kW digits;fuel;gearbox (auto/manuelle/?);city;country (D/NL/B);'
                   'pro/particulier;IMG where IMG is only the part of the first image URL between "listing-images/" and ".jpg"')
 CONSIGNE_ANNONCE = ("One line: DAMAGED=yes/no (vehicle marked damaged/endommagé/accidenté/non roulant, or description mentions "
                     "defect, engine/gearbox/timing chain/clutch problem, warning lights, emergency mode, export/trade only); "
-                    "short evidence quote.")
+                    "short evidence quote. Then VAT=incl/excl: excl if the displayed price is net of VAT (netto, zzgl. MwSt., "
+                    "excl. BTW, HTVA, hors TVA), and then the price including VAT.")
 
 
-def urls() -> list[str]:
+def urls(recherches=RECHERCHES, base=BASE, en_plus=RECHERCHES_URL) -> list[str]:
     out = []
-    for chemin, filtres, pages in RECHERCHES:
+    for chemin, filtres, pages in recherches:
         for p in range(1, pages + 1):
-            out.append(BASE.format(chemin) + "&" + filtres + (f"&page={p}" if p > 1 else ""))
-    return out
+            out.append(base.format(chemin) + "&" + filtres + (f"&page={p}" if p > 1 else ""))
+    return out + list(en_plus)
+
+
+def noter_date(cle: str) -> None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+    n = datetime.now(ZoneInfo("Europe/Paris"))
+    f = ETUDE / "releve.json"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    d[cle] = f"{n.day} {mois[n.month - 1]} {n.year} à {n.hour} h"
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+
+def assembler_france(dossier: Path) -> int:
+    lignes, vus = [], set()
+    for f in sorted(dossier.glob("*.txt")):
+        for ligne in f.read_text(encoding="utf-8").splitlines():
+            c = [x.strip() for x in ligne.split(";")]
+            if len(c) < 9 or not c[1].isdigit() or not 1000 <= int(c[1]) <= 60000:
+                continue
+            c[0] = c[0].replace("|", " ")
+            c[5] = "Hybride" if re.search(r"lectri|hybr", c[5], re.I) else c[5]
+            c[8] = c[8].lower()
+            cle = (c[0], c[1], c[3], c[7])
+            if cle in vus:
+                continue
+            vus.add(cle)
+            lignes.append(";".join(c[:9]))
+    (ETUDE / "france.csv").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    noter_date("france")
+    return len(lignes)
 
 
 def assembler(dossier: Path) -> int:
@@ -69,12 +145,7 @@ def assembler(dossier: Path) -> int:
             vus.add(cle)
             lignes.append(";".join(c[:11]))
     (ETUDE / "etranger.csv").write_text("\n".join(lignes) + "\n", encoding="utf-8")
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
-    n = datetime.now(ZoneInfo("Europe/Paris"))
-    (ETUDE / "releve.json").write_text(json.dumps({"etranger": f"{n.day} {mois[n.month - 1]} {n.year} à {n.hour} h"},
-                                                  ensure_ascii=False), encoding="utf-8")
+    noter_date("etranger")
     return len(lignes)
 
 
@@ -98,6 +169,10 @@ if __name__ == "__main__":
     elif cmd == "assembler":
         print(assembler(Path(sys.argv[2])), "annonces")
         print("villes sans coordonnées :", villes_manquantes())
+    elif cmd == "urls_france":
+        print("\n".join(urls(RECHERCHES_FR, BASE_FR, [])))
+    elif cmd == "assembler_france":
+        print(assembler_france(Path(sys.argv[2])), "annonces France")
     elif cmd == "a_verifier":
         print("\n".join(a_verifier()))
     else:

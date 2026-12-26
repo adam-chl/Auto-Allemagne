@@ -31,6 +31,9 @@ ETUDE = RACINE / "data" / "etude"
 
 # Les annonces AutoScout24.fr sont surtout des pros : un particulier revend en moyenne ~8 % moins cher.
 COEF_PRO_VERS_PARTICULIER = 0.92
+# Utilitaire : l'acheteur est souvent un artisan qui récupère la TVA chez un pro (prix TTC / 1,2),
+# donc un particulier qui revend doit s'aligner à peu près sur le prix HT des pros.
+COEF_PRO_UTILITAIRE = 0.85
 SEUIL_PRIX_SUSPECT = 0.55        # prix < 55 % du prix France estimé : on signale
 SEUIL_BONNE_AFFAIRE_FR = 0.85    # annonce française < 85 % de son prix de marché
 # Étude : uniquement des prix de marché réels (aucune estimation de départ), années ±3, 3 annonces minimum.
@@ -41,6 +44,9 @@ SLUGS = {
     "clio4": "renault/clio", "classe_a": "mercedes-benz", "serie1": "bmw/1er-(alle)",
     "audi_a3": "audi/a3", "leon3": "seat/leon", "octavia3": "skoda/octavia",
     "yaris3_hybride": "toyota/yaris", "auris_hybride": "toyota/auris",
+    "clio3": "renault/clio", "audi_a1": "audi/a1", "p208": "peugeot/208", "kangoo2": "renault/kangoo",
+    "berlingo2": "citroen/berlingo", "partner2": "peugeot/partner", "caddy": "volkswagen/caddy",
+    "citan": "mercedes-benz/citan", "vito": "mercedes-benz/vito", "trafic": "renault/trafic",
 }
 CODES_PAYS = {"DE": "D", "NL": "NL", "BE": "B", "FR": "F"}
 NOMS_PAYS = {"allemagne": "DE", "pays-bas": "NL", "belgique": "BE"}
@@ -69,6 +75,19 @@ POINTS_MOTEUR = {
     "b38-118i": "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
     "b37-116d": "Diesel B37 : vérifier le rappel injecteurs et l'entretien du FAP.",
     "b47-118d": "Diesel B47 : vérifier le rappel injecteurs et l'entretien du FAP.",
+    "208-1.2-82": "1.2 PureTech atmosphérique : courroie de distribution dans l'huile. Exige la facture de remplacement (ou un contrôle de la courroie) avant d'acheter.",
+    "208-bluehdi": "1.6 BlueHDi : sain. Vérifier l'AdBlue (à partir de 2016) et le FAP.",
+    "bp-bluehdi": "1.6 BlueHDi : sain. Vérifier l'AdBlue (à partir de 2016) et le FAP.",
+    "bp-1.6-hdi": "1.6 HDi : faire contrôler turbo, injecteurs (joints) et FAP (additif Eolys).",
+    "kg-1.5-dci": "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
+    "ct-cdi": "1.5 dCi Renault : faire tester les injecteurs. Courroie de distribution tous les 120 000 km.",
+    "c3-1.5-dci": "1.5 dCi : faire tester les injecteurs et écouter le moteur à chaud (coussinets).",
+    "vt-639-om651": "2.1 CDI : vérifier que le rappel injecteurs Delphi a été fait et écouter la chaîne à froid.",
+    "vt-447-om651": "2.1 CDI : vérifier l'entretien et l'état de l'embrayage sur un utilitaire chargé.",
+    "tf-2.0-dci": "2.0 dCi : chaîne de distribution, robuste. Vérifier embrayage et volant moteur.",
+    "tf-1.6-dci": "1.6 dCi : courroie de distribution, vérifier embrayage et volant moteur.",
+    "cd-1.6-tdi": "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si le Caddy en approche.",
+    "cd-2.0-tdi": "2.0 TDI : vérifier FAP, vanne EGR et facture de distribution.",
     "hybride-100": "Hybride Toyota : très fiable. Vérifier l'historique d'entretien et l'état de la batterie hybride (diagnostic Toyota).",
     "hybride-136": "Hybride Toyota : très fiable. Vérifier l'historique d'entretien et l'état de la batterie hybride (diagnostic Toyota).",
 }
@@ -125,9 +144,9 @@ def _charger_breaks() -> set[tuple[str, str, int]]:
 
 
 BREAKS = _charger_breaks()
-RELEVE_ETRANGER = (json.loads((ETUDE / "releve.json").read_text(encoding="utf-8"))["etranger"]
-                   if (ETUDE / "releve.json").exists() else "21 décembre 2026")
-RELEVE_FRANCE = "20 décembre 2026"
+_RELEVES = json.loads((ETUDE / "releve.json").read_text(encoding="utf-8")) if (ETUDE / "releve.json").exists() else {}
+RELEVE_ETRANGER = _RELEVES.get("etranger", "21 décembre 2026")
+RELEVE_FRANCE = _RELEVES.get("france", "20 décembre 2026")
 
 
 def _charger_photos() -> dict[tuple[str, int], str]:
@@ -146,19 +165,23 @@ def _charger_photos() -> dict[tuple[str, int], str]:
 PHOTOS = _charger_photos()
 
 
-def _charger_verifs() -> dict[str, tuple[str, str]]:
-    """Annonces relues une par une : id AutoScout24 -> (ok | note | ko, raison)."""
+def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
+    """Annonces relues une par une : id AutoScout24 -> (ok | note | ko, raison), et le prix TTC relu
+    quand l'annonce affiche un prix hors TVA (jeton « [TTC=12345] » dans la raison)."""
     chemin = ETUDE / "verif_annonces.csv"
-    out = {}
+    out, ttc = {}, {}
     if chemin.exists():
         for ligne in chemin.read_text(encoding="utf-8").splitlines():
             if ligne.strip() and not ligne.startswith("#"):
                 i, verdict, raison = (ligne.split(";", 2) + [""])[:3]
-                out[i.strip()] = (verdict.strip(), raison.strip())
-    return out
+                m = re.search(r"\[TTC=(\d+)\]", raison)
+                if m:
+                    ttc[i.strip()] = int(m.group(1))
+                out[i.strip()] = (verdict.strip(), re.sub(r"\s*\[TTC=\d+\]", "", raison).strip())
+    return out, ttc
 
 
-VERIFS = _charger_verifs()
+VERIFS, PRIX_TTC = _charger_verifs()
 MAINTENANT = datetime.now(timezone.utc).isoformat(timespec="minutes")
 _ECARTEES_FICHIER = Path(__file__).resolve().parent.parent / "data" / "ecartees.json"
 ECARTEES = {e["id"] for e in json.loads(_ECARTEES_FICHIER.read_text(encoding="utf-8"))} if _ECARTEES_FICHIER.exists() else set()
@@ -345,7 +368,8 @@ def main():
         ident = cat.identifier(l)
         if not ident or not ident.moteur or not l.km or cat.analyser_texte(l).drapeaux or cat.carrosserie_exclue(l):
             continue
-        prix_part = round(l.prix * (COEF_PRO_VERS_PARTICULIER if l.vendeur == "pro" else 1))
+        coef_pro = COEF_PRO_UTILITAIRE if ident.modele.get("utilitaire") else COEF_PRO_VERS_PARTICULIER
+        prix_part = round(l.prix * (coef_pro if l.vendeur == "pro" else 1))
         base.ajouter(ident.modele_id, ident.moteur["id"], l.annee, l.km, prix_part, "autoscout24.fr", l.titre)
         fr_ident.append((l, ident, prix_part))
 
@@ -353,6 +377,14 @@ def main():
     base_alertes = BasePrixFR(RACINE / "data" / "prix_fr.csv")
     base.lignes += base_alertes.lignes
     n_fr_alertes = len(base_alertes.lignes)
+
+    # Prix affiché hors TVA (fréquent sur les utilitaires vendus par des pros) : on prend le prix TTC relu sur l'annonce.
+    for l in etr:
+        m_id = _ID_AS24.search(f"{l.url} {l.photo or ''}")
+        ttc = PRIX_TTC.get(m_id.group(1)) if m_id else None
+        if ttc and ttc > (l.prix or 0):
+            l.texte = f"{l.texte} Prix affiché {l.prix} € hors TVA, soit {ttc} € TTC.".strip()
+            l.prix = ttc
 
     # 2. Médianes étrangères par modèle / moteur / année (pour juger le prix dans son propre marché).
     groupes: dict[tuple, list[int]] = {}
@@ -396,6 +428,13 @@ def main():
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
+            if cat.modeles[ev.modele_id].get("utilitaire"):
+                d["utilitaire"] = True
+                d["analyse"].append("Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des "
+                                    "garages. La revente est calculée sur cette base (prix pro France moins 15 %).")
+                if l.vendeur == "pro" and "TTC" not in (l.texte or ""):
+                    d["analyse"].append("Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros "
+                                        "allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %).")
             if v and v[0] == "note":
                 d["analyse"].insert(0, f"⚠️ Lu dans l'annonce : {v[1]}.")
                 d["note"] = round(d["note"] - 0.5, 1)
@@ -494,15 +533,21 @@ def main():
         "date": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "methode": [
             f"{n_releve} annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le {RELEVE_ETRANGER} "
-            f"(compactes et berlines seulement), et {len(fra)} en France (AutoScout24.fr, La Centrale) le {RELEVE_FRANCE}.",
-            f"Mise à jour automatique toutes les 12 heures : l'étude ajoute les {len(etr) - n_releve} annonces étrangères "
-            f"reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et {n_fr_alertes} prix France "
-            "reçus par email, puis recalcule toutes les marges.",
+            f"(compactes et berlines, plus les utilitaires légers), et {len(fra)} en France (AutoScout24.fr, La Centrale), "
+            f"relevé France du {RELEVE_FRANCE}.",
+            "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle "
+            "annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). "
+            "Le marché français est relevé à nouveau chaque lundi matin.",
+            "Modèles suivis : Polo 5, Clio 4 (et Clio 3 en Belgique seulement), Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, "
+            "Peugeot 208, Leon 3, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Caddy, "
+            "Citan, Vito et Trafic/Vivaro.",
+            "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est "
+            "calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
             "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude "
             "seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
             "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € "
             "(8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), "
-            "Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours "
+            "Golf Plus et Sportsvan, et versions société sont exclus. Comme le titre ne dit pas toujours "
             "qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 "
             "pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
             "Trajet : estimation rapide depuis Drancy (distance à vol d'oiseau × 1,25, 90 km/h de moyenne, pause comprise "

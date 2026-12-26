@@ -213,8 +213,198 @@ modeles:
       - {id: 1.33, nom: "1.33 VVT-i 99 ch", carburant: essence, kw: [73], annees: [2012, 2018], verdict: ok, delta_prix: -2000, co2: 125, cv: 6}
       - {id: 1.2-t, nom: "1.2 T 116 ch", carburant: essence, kw: [85], annees: [2015, 2019], verdict: ok, delta_prix: -1200, co2: 119, cv: 6}
 
+  # ---- Ajouts demandés par Adam le 26/12 : Clio 3 (Belgique seulement), Audi A1 et 208 partout,
+  # et des utilitaires légers (pas de gros camions).
+
+  clio3:
+    revente: correcte
+    marque_implicite: true
+    nom: "Renault Clio 3"
+    marque: renault
+    motif: '\bclio\b'
+    gen_motif: '\bclio\s*(3|iii)\b(?![.,]\d)'
+    exclure_motif: '\bclio\s*(4|iv|5|v|2|ii)\b(?![.,]\d)|\brs\b'
+    pays: [BE]
+    annees: [2009, 2014]
+    prix_max_achat: 5000
+    prix_fr: {2009: 3300, 2010: 3700, 2011: 4100, 2012: 4500, 2013: 4900, 2014: 5300}
+    moteurs:
+      - {id: c3-1.2-16v, nom: "1.2 16V 75 ch", carburant: essence, kw: [55], annees: [2009, 2014], verdict: ok, delta_prix: -300, co2: 139, cv: 5}
+      - {id: c3-1.2-tce, nom: "1.2 TCe 100 ch", carburant: essence, kw: [74], annees: [2009, 2014], verdict: prudence, delta_prix: 0, co2: 137, cv: 5, note: "petit turbo : vérifier l'entretien"}
+      - {id: c3-1.4-16v, nom: "1.4 16V 98 ch", carburant: essence, kw: [72], annees: [2009, 2012], verdict: ok, delta_prix: -200, co2: 155, cv: 6}
+      - {id: c3-1.6-16v, nom: "1.6 16V 110/128 ch", carburant: essence, kw: [82, 94], annees: [2009, 2014], verdict: prudence, delta_prix: 0, co2: 160, cv: 7, note: "éviter la boîte automatique DP0"}
+      - {id: c3-1.5-dci, nom: "1.5 dCi 75/85/90 ch", carburant: diesel, kw: [55, 63, 66], annees: [2009, 2014], verdict: ok, delta_prix: 400, co2: 105, cv: 4, note: "faire contrôler injecteurs et coussinets de bielle"}
+      - {id: c3-1.5-dci-105, nom: "1.5 dCi 105/106 ch", carburant: diesel, kw: [76, 78], annees: [2009, 2014], verdict: prudence, delta_prix: 500, co2: 115, cv: 5, note: "injecteurs et turbo à vérifier"}
+      - {id: c3-rs, nom: "RS 2.0 200 ch", carburant: essence, kw: [145, 150], annees: [2009, 2014], verdict: eviter, note: "hors cible"}
+
+  audi_a1:
+    revente: facile
+    nom: "Audi A1 (8X)"
+    marque: audi
+    motif: '\ba1\b'
+    exclure_motif: '\b(gb|citycarver|s1|e-tron|quattro)\b'
+    annees: [2010, 2018]
+    prix_max_achat: 10000
+    prix_fr: {2010: 7500, 2011: 8000, 2012: 8800, 2013: 9500, 2014: 10500, 2015: 11500, 2016: 12500, 2017: 13500, 2018: 14500}
+    moteurs:
+      - {id: a1-1.0-tfsi, nom: "1.0 TFSI 82/95 ch", carburant: essence, kw: [60, 70], annees: [2015, 2018], verdict: ok, delta_prix: -300, co2: 99, cv: 4}
+      - {id: a1-1.2-tfsi, nom: "1.2 TFSI 86 ch (EA111 chaîne)", carburant: essence, kw: [63], annees: [2010, 2015], verdict: eviter, note: "tendeur de chaîne EA111"}
+      - {id: a1-1.4-tfsi-122, nom: "1.4 TFSI 122 ch (EA111)", carburant: essence, kw: [90], annees: [2010, 2014], verdict: eviter, note: "chaîne de distribution EA111"}
+      - {id: a1-1.4-tfsi-ea211, nom: "1.4 TFSI 125/150 ch (EA211)", carburant: essence, kw: [92, 103, 110], annees: [2015, 2018], verdict: ok, delta_prix: 400, co2: 110, cv: 6}
+      - {id: a1-1.4-tfsi-185, nom: "1.4 TFSI 185 ch twincharger", carburant: essence, kw: [136], annees: [2010, 2015], verdict: eviter, note: "twincharger fragile"}
+      - {id: a1-1.6-tdi, nom: "1.6 TDI 90/105 ch", carburant: diesel, kw: [66, 77], annees: [2010, 2015], verdict: ok, delta_prix: 0, co2: 99, cv: 4}
+      - {id: a1-1.4-tdi, nom: "1.4 TDI 90 ch", carburant: diesel, kw: [66], annees: [2015, 2018], verdict: ok, delta_prix: 0, co2: 92, cv: 4}
+      - {id: a1-2.0-tdi, nom: "2.0 TDI 143 ch", carburant: diesel, kw: [105], annees: [2012, 2015], verdict: ok, delta_prix: 800, co2: 105, cv: 6}
+
+  p208:
+    revente: facile
+    nom: "Peugeot 208 (1re génération)"
+    marque: peugeot
+    motif: '\b208\b'
+    exclure_motif: '\b(e-208|gti|208\s*(ii|2)\b|allure\s*pack\s*gt)\b'
+    annees: [2012, 2019]
+    prix_max_achat: 8000
+    prix_fr: {2012: 5300, 2013: 5800, 2014: 6400, 2015: 7000, 2016: 7700, 2017: 8500, 2018: 9300, 2019: 10200}
+    moteurs:
+      - {id: 208-1.0-vti, nom: "1.0 VTi 68 ch", carburant: essence, kw: [50], annees: [2012, 2016], verdict: ok, delta_prix: -800, co2: 99, cv: 4}
+      - {id: 208-1.2-82, nom: "1.2 VTi / PureTech 82 ch (atmosphérique)", carburant: essence, kw: [60, 61], annees: [2012, 2019], verdict: prudence, delta_prix: -300, co2: 104, cv: 4, note: "courroie de distribution dans l'huile : exiger la facture de remplacement ou un contrôle"}
+      - {id: 208-1.2-thp, nom: "1.2 PureTech 110/130 ch turbo", carburant: essence, kw: [81, 96], annees: [2014, 2019], verdict: eviter, note: "courroie humide qui se délite, réputation qui plombe la revente"}
+      - {id: 208-1.4-vti, nom: "1.4 VTi 95 ch", carburant: essence, kw: [70], annees: [2012, 2015], verdict: prudence, delta_prix: -300, co2: 129, cv: 6, note: "chaîne de distribution à écouter"}
+      - {id: 208-1.6-vti, nom: "1.6 VTi/THP essence 120 ch et plus", carburant: essence, kw: [88, 115, 121, 147, 153], annees: [2012, 2019], verdict: eviter, note: "moteur Prince EP6 fragile"}
+      - {id: 208-1.4-hdi, nom: "1.4 HDi 68 ch", carburant: diesel, kw: [50], annees: [2012, 2015], verdict: ok, delta_prix: -300, co2: 98, cv: 4}
+      - {id: 208-1.6-hdi, nom: "1.6 e-HDi 92/115 ch", carburant: diesel, kw: [68, 84], annees: [2012, 2015], verdict: prudence, delta_prix: 0, co2: 98, cv: 4, note: "turbo et injecteurs à vérifier (calamine)"}
+      - {id: 208-bluehdi, nom: "1.6 BlueHDi 75/100/120 ch", carburant: diesel, kw: [55, 73, 88], annees: [2014, 2019], verdict: ok, delta_prix: 200, co2: 90, cv: 4}
+      - {id: 208-1.5-bluehdi, nom: "1.5 BlueHDi 100 ch", carburant: diesel, kw: [75], annees: [2018, 2019], verdict: ok, delta_prix: 400, co2: 95, cv: 4}
+
+  # ---- Utilitaires légers. Le revendeur visé est souvent un artisan : un pro lui vend HT, donc le prix
+  # de marché France des pros est ramené plus bas que pour une voiture (voir etude.py). Pas de malus.
+  kangoo2:
+    revente: facile
+    utilitaire: true
+    nom: "Renault Kangoo 2 (utilitaire ou ludospace)"
+    marque: renault
+    marque_implicite: true
+    motif: '\bkangoo\b'
+    exclure_motif: '\b(z\.?e|e-tech|electric|elektro)\b'
+    annees: [2010, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2010: 4500, 2011: 5000, 2012: 5500, 2013: 6000, 2014: 6800, 2015: 7500, 2016: 8300, 2017: 9000, 2018: 10000, 2019: 11000, 2020: 12000}
+    moteurs:
+      - {id: kg-1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [50, 55, 59, 63, 66, 70, 76, 81, 85], annees: [2010, 2020], verdict: ok, delta_prix: 0, cv: 5, note: "faire contrôler injecteurs ; courroie tous les 120 000 km"}
+      - {id: kg-1.6-16v, nom: "1.6 16V 105 ch", carburant: essence, kw: [78], annees: [2010, 2014], verdict: ok, delta_prix: -800, cv: 7}
+      - {id: kg-1.6-8v, nom: "1.6 8V 90 ch", carburant: essence, kw: [64, 66], annees: [2010, 2014], verdict: ok, delta_prix: -900, cv: 6}
+      - {id: kg-1.2-tce, nom: "1.2 TCe 115 ch", carburant: essence, kw: [84], annees: [2013, 2020], verdict: eviter, note: "surconsommation d'huile"}
+
+  berlingo2:
+    revente: facile
+    utilitaire: true
+    nom: "Citroën Berlingo 2 (utilitaire ou ludospace)"
+    marque: citroen
+    marque_implicite: true
+    motif: '\bberlingo\b'
+    exclure_motif: '\b(electrique|électrique|elektro|e-berlingo|multispace\s*electric)\b'
+    annees: [2010, 2018]
+    prix_max_achat: 10000
+    prix_fr: {2010: 4500, 2011: 5000, 2012: 5500, 2013: 6000, 2014: 6800, 2015: 7500, 2016: 8300, 2017: 9000, 2018: 10000}
+    moteurs:
+      - {id: bp-1.6-hdi, nom: "1.6 HDi 75/90/110 ch", carburant: diesel, kw: [55, 66, 68, 80, 82], annees: [2010, 2015], verdict: prudence, delta_prix: 0, cv: 5, note: "turbo, injecteurs et FAP à vérifier"}
+      - {id: bp-bluehdi, nom: "1.6 BlueHDi 75/100/120 ch", carburant: diesel, kw: [55, 73, 88], annees: [2014, 2018], verdict: ok, delta_prix: 300, cv: 5}
+      - {id: bp-1.6-essence, nom: "1.6 essence 90 ch", carburant: essence, kw: [66], annees: [2010, 2014], verdict: ok, delta_prix: -900, cv: 6}
+      - {id: bp-1.6-vti, nom: "1.6 VTi 98/120 ch", carburant: essence, kw: [72, 88], annees: [2010, 2018], verdict: eviter, note: "moteur Prince EP6 fragile"}
+      - {id: bp-1.2-thp, nom: "1.2 PureTech 110 ch", carburant: essence, kw: [81], annees: [2016, 2018], verdict: eviter, note: "courroie humide PureTech"}
+
+  partner2:
+    revente: facile
+    utilitaire: true
+    nom: "Peugeot Partner 2 (utilitaire ou Tepee)"
+    marque: peugeot
+    marque_implicite: true
+    motif: '\bpartner\b'
+    exclure_motif: '\b(electrique|électrique|elektro|e-partner|rifter)\b'
+    annees: [2010, 2018]
+    prix_max_achat: 10000
+    prix_fr: {2010: 4500, 2011: 5000, 2012: 5500, 2013: 6000, 2014: 6800, 2015: 7500, 2016: 8300, 2017: 9000, 2018: 10000}
+    moteurs:
+      - {id: bp-1.6-hdi, nom: "1.6 HDi 75/90/110 ch", carburant: diesel, kw: [55, 66, 68, 80, 82], annees: [2010, 2015], verdict: prudence, delta_prix: 0, cv: 5, note: "turbo, injecteurs et FAP à vérifier"}
+      - {id: bp-bluehdi, nom: "1.6 BlueHDi 75/100/120 ch", carburant: diesel, kw: [55, 73, 88], annees: [2014, 2018], verdict: ok, delta_prix: 300, cv: 5}
+      - {id: bp-1.6-essence, nom: "1.6 essence 90 ch", carburant: essence, kw: [66], annees: [2010, 2014], verdict: ok, delta_prix: -900, cv: 6}
+      - {id: bp-1.6-vti, nom: "1.6 VTi 98/120 ch", carburant: essence, kw: [72, 88], annees: [2010, 2018], verdict: eviter, note: "moteur Prince EP6 fragile"}
+      - {id: bp-1.2-thp, nom: "1.2 PureTech 110 ch", carburant: essence, kw: [81], annees: [2016, 2018], verdict: eviter, note: "courroie humide PureTech"}
+
+  caddy:
+    revente: facile
+    utilitaire: true
+    nom: "Volkswagen Caddy 3/4"
+    marque: volkswagen
+    marque_implicite: true
+    motif: '\bcaddy\b'
+    exclure_motif: '\b(caddy\s*(5|v)\b|e-caddy|tgi|ecofuel)\b'
+    annees: [2010, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2010: 5000, 2011: 5500, 2012: 6000, 2013: 6500, 2014: 7200, 2015: 8000, 2016: 9000, 2017: 10000, 2018: 11000, 2019: 12000, 2020: 13000}
+    moteurs:
+      - {id: cd-1.6-tdi, nom: "1.6 TDI 75/102 ch", carburant: diesel, kw: [55, 75], annees: [2010, 2015], verdict: ok, delta_prix: 0, cv: 5}
+      - {id: cd-2.0-tdi, nom: "2.0 TDI 75 à 150 ch", carburant: diesel, kw: [55, 75, 81, 90, 103, 110], annees: [2010, 2020], verdict: ok, delta_prix: 300, cv: 6}
+      - {id: cd-1.2-tsi-ea111, nom: "1.2 TSI 86/105 ch (EA111)", carburant: essence, kw: [63, 77], annees: [2010, 2015], verdict: eviter, note: "tendeur de chaîne EA111"}
+      - {id: cd-tsi-ea211, nom: "1.0/1.2/1.4 TSI (EA211)", carburant: essence, kw: [62, 75, 81, 92], annees: [2015, 2020], verdict: ok, delta_prix: -600, cv: 6}
+
+  citan:
+    revente: correcte
+    utilitaire: true
+    nom: "Mercedes Citan (W415)"
+    marque: mercedes
+    marque_implicite: true
+    motif: '\bcitan\b'
+    exclure_motif: '\b(e-citan)\b'
+    annees: [2012, 2021]
+    prix_max_achat: 10000
+    prix_fr: {2013: 6000, 2014: 6500, 2015: 7200, 2016: 8000, 2017: 8800, 2018: 9800, 2019: 10800, 2020: 11800, 2021: 12800}
+    moteurs:
+      - {id: ct-cdi, nom: "108/109/111 CDI (1.5 dCi Renault)", carburant: diesel, kw: [55, 66, 70, 81], annees: [2012, 2021], verdict: ok, delta_prix: 0, cv: 5, note: "même moteur que le Kangoo : injecteurs à contrôler"}
+      - {id: ct-112, nom: "112 essence 1.2 TCe", carburant: essence, kw: [84], annees: [2012, 2021], verdict: eviter, note: "surconsommation d'huile"}
+
+  vito:
+    revente: correcte
+    utilitaire: true
+    nom: "Mercedes Vito (W639 / W447)"
+    marque: mercedes
+    marque_implicite: true
+    motif: '\bvito\b'
+    exclure_motif: '\b(e-vito|eqv|marco\s*polo|camper|wohnmobil)\b'
+    annees: [2010, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2010: 7500, 2011: 8000, 2012: 8800, 2013: 9500, 2014: 10500, 2015: 12500, 2016: 14000, 2017: 15500, 2018: 17000, 2019: 18500, 2020: 20000}
+    moteurs:
+      - {id: vt-639-om651, nom: "110/113/116 CDI 2.1 (W639)", carburant: diesel, kw: [70, 80, 100, 120], annees: [2010, 2014], verdict: prudence, delta_prix: 0, cv: 8, note: "injecteurs (rappel Delphi) et chaîne de distribution à vérifier"}
+      - {id: vt-639-om646, nom: "109/111/115 CDI 2.2 (W639)", carburant: diesel, kw: [65, 85, 110], annees: [2010, 2010], verdict: ok, delta_prix: -300, cv: 8}
+      - {id: vt-447-1.6, nom: "109/111 CDI 1.6 Renault (W447)", carburant: diesel, kw: [65, 84], annees: [2014, 2020], verdict: prudence, delta_prix: -800, cv: 7, note: "moteur un peu juste pour un Vito chargé"}
+      - {id: vt-447-om651, nom: "114/116/119 CDI 2.1 (W447)", carburant: diesel, kw: [100, 120, 140], annees: [2014, 2019], verdict: ok, delta_prix: 0, cv: 9}
+      - {id: vt-447-om622, nom: "110/114 CDI 1.7 (W447)", carburant: diesel, kw: [75, 85], annees: [2019, 2020], verdict: ok, delta_prix: 0, cv: 8}
+
+  trafic:
+    revente: correcte
+    utilitaire: true
+    nom: "Renault Trafic / Opel Vivaro"
+    marque: renault
+    marque_implicite: true
+    motif: '\b(trafic|vivaro)\b'
+    exclure_motif: '\b(e-vivaro|e-tech|camper|wohnmobil|vivaro[\s-]?e)\b'
+    annees: [2010, 2020]
+    prix_max_achat: 10000
+    prix_fr: {2010: 7000, 2011: 7500, 2012: 8000, 2013: 8800, 2014: 9500, 2015: 11500, 2016: 12500, 2017: 13500, 2018: 15000, 2019: 16500, 2020: 18000}
+    moteurs:
+      - {id: tf-2.0-dci, nom: "2.0 dCi/CDTI 90/115 ch", carburant: diesel, kw: [66, 84, 85], annees: [2010, 2014], verdict: ok, delta_prix: 0, cv: 7}
+      - {id: tf-2.5-dci, nom: "2.5 dCi/CDTI 146 ch", carburant: diesel, kw: [107], annees: [2010, 2014], verdict: prudence, delta_prix: 300, cv: 9, note: "joint de culasse et turbo à vérifier"}
+      - {id: tf-1.6-dci, nom: "1.6 dCi/CDTI 95/115/120 ch", carburant: diesel, kw: [66, 70, 84, 85, 88], annees: [2014, 2020], verdict: ok, delta_prix: 0, cv: 7, note: "faire vérifier l'embrayage et le volant moteur"}
+      - {id: tf-1.6-dci-bt, nom: "1.6 dCi/CDTI biturbo 125/145 ch", carburant: diesel, kw: [92, 107], annees: [2014, 2020], verdict: prudence, delta_prix: 400, cv: 7, note: "double turbo plus fragile"}
+
 # Carrosseries et usages exclus (demande d'Adam : pas de break ni de véhicule société).
 carrosseries_exclues: '\b(variant|estate|grand\s?tour\w*|sw|break|touring|sports\s?tourer|st|combi|kombi|avant|sportsvan|golf\s?plus|alltrack|stationwagen|soci[ée]t[ée]|utilitaire|2\s?places|n1|lkw|bedrijfswagen|grijs\s?kenteken|vu)\b'
+
+# Pour les utilitaires, seuls ces usages-là sont exclus (frigo, benne, camping-car…).
+carrosseries_exclues_utilitaires: '\b(frigo\w*|kühl\w*|koel\w*|benne|kipper|pritsche|plateau|nacelle|wohnmobil|camping\w*|camper|soci[ée]t[ée])\b'
+# Mots qui ne sont pas des drapeaux rouges sur un utilitaire.
+drapeaux_ignores_utilitaires: ['utilitaire', '2 ?places', 'gewerbe']
 
 # Facilité de revente en France. Le prix de marché vient d'annonces (prix demandés) : plus un modèle
 # se vend lentement, plus l'écart avec le prix réellement obtenu est grand.
@@ -237,6 +427,8 @@ finitions:
   audi: {attraction: "Attraction (≈ Business)", ambition: Ambition, ambiente: Ambiente, "s line": S line, "s-line": S line, design: Design, sport: Sport, business: Business, advanced: Advanced}
   seat: {reference: Reference, style: Style, fr: FR, xcellence: Xcellence, connect: Connect, "i-tech": I-Tech, "x-perience": X-Perience, mycanal: MyCanal}
   skoda: {active: Active, ambition: Ambition, style: Style, elegance: Elegance, business: Business, drive: Drive, clever: Clever}
+  citroen: {attraction: Attraction, confort: Confort, club: Club, business: Business, feel: Feel, shine: Shine, xtr: XTR, multispace: Multispace}
+  peugeot: {access: Access, active: Active, allure: Allure, "gt line": GT Line, style: Style, premium: Premium, "like": Like, signature: Signature, tepee: Tepee, outdoor: Outdoor, "pack cd clim": "Pack CD Clim"}
   toyota: {comfort: Comfort, dynamic: Dynamic, lounge: Lounge, active: Active, aspiration: Aspiration, executive: Executive, design: Design, collection: Collection, edition: Edition, life: Life, style: Style, france: France, tendance: Tendance, premium: Premium}
 
 # Mots qui font rejeter une annonce (allemand, néerlandais, français).
@@ -315,6 +507,10 @@ drapeaux_rouges:
   - 2 ?places
   - test listing
   - rechts fron
+  - motorproblem
+  - frontschaden
+  - voorschade
+  - unfallschaden
 
 # Signes positifs (bonus au score).
 signes_positifs:

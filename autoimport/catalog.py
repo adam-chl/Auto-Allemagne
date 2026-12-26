@@ -20,6 +20,8 @@ _MARQUES = {
     "seat": r"\b(seat|cupra)\b",
     "skoda": r"\b(skoda|škoda)\b",
     "toyota": r"\btoyota\b",
+    "peugeot": r"\bpeugeot\b",
+    "citroen": r"\bcitro[eë]n\b",
 }
 
 
@@ -63,17 +65,24 @@ class Catalogue:
             return None
         if len(candidats) == 1:
             return candidats[0]
+        # Génération écrite dans le titre (« Clio III ») : elle tranche.
+        for mid, m in candidats:
+            if m.get("gen_motif") and re.search(m["gen_motif"], t, re.I):
+                return mid, m
         # Golf 6 / Golf 7 : génération explicite dans le titre, sinon l'année tranche.
         for mid, m in candidats:
             gen = "(6|vi)" if mid.endswith("6") else "(7|vii)"
             if re.search(rf"\bgolf\s*{gen}\b", t):
                 return mid, m
         if l.annee:
-            for mid, m in candidats:
-                a0, a1 = m["annees"]
-                # bornes de chevauchement : 2012-2013 -> on préfère la génération la plus récente si ≥ 2013
-                if a0 <= l.annee <= a1 and not (mid == "golf6" and l.annee >= 2013):
-                    return mid, m
+            # bornes de chevauchement : 2012-2013 -> on préfère la génération la plus récente si ≥ 2013 ;
+            # l'année de lancement d'une génération appartient plutôt à la précédente.
+            dans = [(mid, m) for mid, m in candidats if m["annees"][0] <= l.annee <= m["annees"][1]
+                    and not (mid == "golf6" and l.annee >= 2013)]
+            if len(dans) > 1:
+                dans = [x for x in dans if x[1]["annees"][0] != l.annee] or dans
+            if dans:
+                return dans[0]
         return None
 
     # ---------- moteur ----------
@@ -117,9 +126,14 @@ class Catalogue:
         return sorted(trouves, key=lambda x: ordre[x["verdict"]])[0]
 
     # ---------- texte ----------
+    def est_utilitaire(self, l: Listing) -> bool:
+        r = self.identifier_modele(l)
+        return bool(r and r[1].get("utilitaire"))
+
     def analyser_texte(self, l: Listing) -> Analyse:
         t = f"{l.titre}\n{l.texte}".lower()
         a = Analyse()
+        ignores = set(self.cfg.get("drapeaux_ignores_utilitaires", [])) if self.est_utilitaire(l) else set()
         for nom, motif in self.cfg["options"].items():
             if re.search(motif, t):
                 a.options.append(nom)
@@ -127,6 +141,8 @@ class Catalogue:
             if re.search(motif, t):
                 a.positifs.append(nom)
         for motif in self.cfg["drapeaux_rouges"]:
+            if motif in ignores:
+                continue
             if re.search(rf"\b{motif}", t):
                 # "kein Unfall", "unfallfrei", "geen schade" ne sont pas des drapeaux rouges
                 if re.search(rf"(kein|keine|ohne|geen|sans|pas d.)\s*{motif}|{motif}frei|{motif}vrij", t):
@@ -138,7 +154,8 @@ class Catalogue:
         return a
 
     def carrosserie_exclue(self, l: Listing) -> str | None:
-        m = re.search(self.cfg.get("carrosseries_exclues", r"(?!)"), f"{l.titre} {l.texte[:200]}".lower())
+        cle = "carrosseries_exclues_utilitaires" if self.est_utilitaire(l) else "carrosseries_exclues"
+        m = re.search(self.cfg.get(cle, r"(?!)"), f"{l.titre} {l.texte[:200]}".lower())
         return m.group(0) if m else None
 
     def finition(self, modele: dict, l: Listing) -> str | None:

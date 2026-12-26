@@ -13,4 +13,10 @@ mobile.de et leboncoin ne sont jamais ouverts (interdit aux robots).
    avec la consigne `CONSIGNE_ANNONCE` et ajouter une ligne à `data/etude/verif_annonces.csv`
    (`id;ok|note|ko;raison en français`). ko = endommagée ou réservée aux pros/export ;
    note = point à vérifier (rayures, pièce changée…). Relancer `python -m autoimport.etude`.
-4. `python -m pytest -q`, puis commit et push sur `main` (message « Relevé du marché du … »).
+   Si l'annonce affiche un prix hors TVA (netto, zzgl. MwSt., excl. BTW, HTVA), ajoute à la fin de la raison
+   le jeton `[TTC=prix]` : l'étude refait alors le calcul avec le prix TTC.
+4. Le lundi au relevé de 6 h seulement : refaire aussi le marché français. `python -m autoimport.releve urls_france`,
+   ouvrir chaque URL avec la consigne `CONSIGNE_FRANCE`, enregistrer dans `/tmp/fr/NN.txt`, ajouter l'ancien fichier
+   (`cp data/etude/france.csv /tmp/fr/zz_ancien.txt`) pour ne pas perdre d'historique, puis
+   `python -m autoimport.releve assembler_france /tmp/fr` et relancer `python -m autoimport.etude`.
+5. `python -m pytest -q`, puis commit et push sur `main` (message « Relevé du marché du … »).
