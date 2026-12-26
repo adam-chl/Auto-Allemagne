@@ -1,7 +1,7 @@
 {
- "date": "2026-12-25T16:48+00:00",
+ "date": "2026-12-26T04:48+00:00",
  "methode": [
-  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 25 décembre 2026 à 17 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 26 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,11 +14,11 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 140,
-  "pas assez de prix France": 48,
+  "marge insuffisante": 139,
+  "pas assez de prix France": 49,
   "moteur à éviter": 33,
   "moteur non reconnu": 15,
-  "modèle non surveillé": 10,
+  "modèle non surveillé": 9,
   "carrosserie ou usage exclu": 6,
   "année 2023 hors génération": 1
  },
@@ -27,15 +27,15 @@
    "modele": "Renault Clio 4",
    "moteur": "0.9 TCe 75/90 ch",
    "n_fr": 14,
-   "n_etr": 6,
+   "n_etr": 5,
    "prix_fr": 6670.0,
    "annee_fr": 2017.0,
    "km_fr": 108000.0,
-   "prix_etr": 3570.0,
-   "annee_etr": 2015.0,
-   "km_etr": 133000.0,
-   "ecart": 35,
-   "n_ratio": 4
+   "prix_etr": 3450,
+   "annee_etr": 2015,
+   "km_etr": 133000,
+   "ecart": 36,
+   "n_ratio": 3
   },
   {
    "modele": "Volkswagen Golf 7",
@@ -167,13 +167,13 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 12,
-   "n_etr": 35,
+   "n_etr": 36,
    "prix_fr": 10520.0,
    "annee_fr": 2017.0,
    "km_fr": 119000.0,
-   "prix_etr": 7000,
-   "annee_etr": 2015,
-   "km_etr": 155000,
+   "prix_etr": 7000.0,
+   "annee_etr": 2015.0,
+   "km_etr": 152000.0,
    "ecart": 22,
    "n_ratio": 35
   },
@@ -201,7 +201,7 @@
    "km_fr": 131000.0,
    "prix_etr": 6000,
    "annee_etr": 2013,
-   "km_etr": 154000,
+   "km_etr": 150000,
    "ecart": 15,
    "n_ratio": 39
   },
@@ -1028,7 +1028,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -1326,7 +1326,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": null,
-   "texte": "BMW 118 118i Aut. Sport Line · Mitte (Ludwigshafen am Rhein)",
+   "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a5ceda82-dd1e-446f-be10-1b21b4521fc2_8adced88-4c21-440f-87e2-abc226ee5e63.jpg/250x188.webp",
@@ -1363,7 +1363,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Mitte (Ludwigshafen am Rhein)",
+   "ville": "Ludwigshafen am Rhein",
    "trajet": {
     "km": 550,
     "heures": 6.6,
@@ -1661,7 +1661,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -2643,7 +2643,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 3450
   },
   {
    "source": "AutoScout24",
@@ -3971,7 +3971,7 @@
    "kw": 55,
    "carburant": "hybride",
    "boite": null,
-   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht",
+   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht - Bruxelles - Brussel",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/41a7ddff-14c3-420c-987d-82543a9b18dc_6ce1793d-948c-4324-b8df-22e59fcfe84a.jpg/250x188.webp",
@@ -4009,7 +4009,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Anderlecht",
+   "ville": "Anderlecht - Bruxelles - Brussel",
    "trajet": {
     "km": 310,
     "heures": 3.4,
@@ -4312,77 +4312,6 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "Renault Clio *90PS*Navigation*5Türig*Klima*TÜV*Euro5*",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-90ps-navigation-5t-rig-dcc40da9-904b-4b23-8a2f-41ef1d80a457",
-   "prix": 3990,
-   "km": 132107,
-   "annee": 2015,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Clio *90PS*Navigation*5Türig*Klima*TÜV*Euro5* · Holzgerlingen",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/dcc40da9-904b-4b23-8a2f-41ef1d80a457_416cf964-c357-4d07-b347-4b9f695667ff.jpg/250x188.webp",
-   "cle": "06db25814d242f6f",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 6140,
-   "methode_prix": "marché (11 annonces FR)",
-   "revente": 5830,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (4 CV)": 234,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 972,
-   "marge": 868,
-   "note": 4.7,
-   "options": [
-    "GPS"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Holzgerlingen",
-   "trajet": {
-    "km": 600,
-    "heures": 7.2,
-    "texte": "≈ 7 h 10 (600 km)"
-   },
-   "lien_direct": true,
-   "id": "dcc40da9-904b-4b23-8a2f-41ef1d80a457",
-   "premiere_vue": "2026-12-22T17:01+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 12 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 10 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : GPS."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 3625
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
    "titre": "Renault Clio TCe 90 Luxe",
    "url": "https://www.autoscout24.fr/offres/renault-clio-tce-90-luxe-b8fbcd97-7a42-43b6-a547-2dfed9c2b78d",
    "prix": 3800,
@@ -4442,11 +4371,11 @@
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 10 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 3450
   },
   {
    "source": "AutoScout24",
@@ -4514,6 +4443,75 @@
    ],
    "verifiee": true,
    "mediane_etranger": 5618
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
+   "titre": "Volkswagen Golf 1.2 TSI Trendline",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-golf-1-2-tsi-trendline-5d4f58c3-8ce1-4c98-9b1d-dcf5952dd884",
+   "prix": 5000,
+   "km": 134000,
+   "annee": 2013,
+   "kw": 77,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Volkswagen Golf 1.2 TSI Trendline · Dilbeek",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/5d4f58c3-8ce1-4c98-9b1d-dcf5952dd884_d32b27f2-6e4a-4990-8c4a-d9ce842580bb.jpg/250x188.webp",
+   "cle": "da71556361394875",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Golf 7",
+   "moteur": "1.2 TSI 85/105/110 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 7220,
+   "methode_prix": "marché (8 annonces FR)",
+   "revente": 6860,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 289,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1027,
+   "marge": 833,
+   "note": 1.3,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Trendline",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Dilbeek",
+   "trajet": {
+    "km": 310,
+    "heures": 3.4,
+    "texte": "≈ 3 h 27 (310 km)"
+   },
+   "lien_direct": true,
+   "id": "5d4f58c3-8ce1-4c98-9b1d-dcf5952dd884",
+   "premiere_vue": "2026-12-26T04:48+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : classée endommagée, défauts électriques et bosses de carrosserie. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage faible : 10 000 km par an en moyenne.",
+    "Moteur 1.2 TSI 85/105/110 ch : réputé fiable.",
+    "Prix 17 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 6000
   },
   {
    "source": "AutoScout24",
@@ -5209,7 +5207,7 @@
     "Équipements repérés : GPS."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -6058,7 +6056,7 @@
    "kw": 100,
    "carburant": "essence",
    "boite": null,
-   "texte": "BMW 118 1er (5-Türer) 118i Advantage · Markt Schwaben, M",
+   "texte": "BMW 118 1er (5-Türer) 118i Advantage · Markt Schwaben",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/aeb563ed-aaf3-4bd5-a7d9-9c7c807c69cc_3f2d7572-2382-4b25-b4f8-db991d052868.jpg/250x188.webp",
@@ -6094,7 +6092,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Markt Schwaben, M",
+   "ville": "Markt Schwaben",
    "trajet": {
     "km": 870,
     "heures": 10.2,
@@ -6272,6 +6270,79 @@
    ],
    "verifiee": false,
    "mediane_etranger": 9499,
+   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "D",
+   "titre": "BMW 116 i Klimaautomatik SHZ PDC",
+   "url": "https://www.autoscout24.fr/offres/bmw-116-i-klimaautomatik-shz-pdc-19b5ec6b-1fef-4f8a-8b2b-bd45ef88a3e6",
+   "prix": 5999,
+   "km": 122421,
+   "annee": 2018,
+   "kw": 80,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "BMW 116 i Klimaautomatik SHZ PDC · Berlin",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/19b5ec6b-1fef-4f8a-8b2b-bd45ef88a3e6_d995c5fd-3d78-4987-b9ba-feb1e0a2d638.jpg/250x188.webp",
+   "cle": "4ac9b7369e4436c9",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "116i B38 109 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 11170,
+   "methode_prix": "marché (12 annonces FR)",
+   "revente": 10610,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (6 CV)": 343,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1081,
+   "marge": 3530,
+   "note": 6.4,
+   "options": [
+    "Clim auto",
+    "Radar recul"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Berlin",
+   "trajet": {
+    "km": 1090,
+    "heures": 12.6,
+    "texte": "≈ 12 h 37 (1090 km)"
+   },
+   "lien_direct": true,
+   "id": "19b5ec6b-1fef-4f8a-8b2b-bd45ef88a3e6",
+   "premiere_vue": "2026-12-26T04:48+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 116i B38 109 ch : réputé fiable.",
+    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : Clim auto, Radar recul."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 7000,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -6643,7 +6714,7 @@
    "kw": 54,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel",
+   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel, documenta-Stadt",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/cee82d89-f4fd-47f9-bc1b-7ed092a024c0_0de90f95-57c8-4299-bfe9-a4d2066ff4fc.jpg/250x188.webp",
@@ -6678,7 +6749,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Kassel",
+   "ville": "Kassel, documenta-Stadt",
    "trajet": {
     "km": 710,
     "heures": 8.4,
