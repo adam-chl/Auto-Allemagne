@@ -82,7 +82,7 @@ CONSIGNE_LISTE = ('Output one line per listing, semicolon-separated, no header, 
                   'pro/particulier;IMG where IMG is only the part of the first image URL between "listing-images/" and ".jpg"')
 CONSIGNE_ANNONCE = ("One line: DAMAGED=yes/no (vehicle marked damaged/endommagé/accidenté/non roulant, or description mentions "
                     "defect, engine/gearbox/timing chain/clutch problem, warning lights, emergency mode, export/trade only); "
-                    "short evidence quote. Then VAT=incl/excl: excl if the displayed price is net of VAT (netto, zzgl. MwSt., "
+                    "short evidence quote. Then SELLER=dealer name. Then VAT=incl/excl: excl if the displayed price is net of VAT (netto, zzgl. MwSt., "
                     "excl. BTW, HTVA, hors TVA), and then the price including VAT.")
 
 

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26T13:41+00:00",
+ "date": "2026-12-26T16:03+00:00",
  "methode": [
   "583 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 26 décembre 2026 à 14 h (compactes et berlines, plus les utilitaires légers), et 805 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
@@ -1598,7 +1598,7 @@
    },
    "frais_total": 1081,
    "marge": 2450,
-   "note": 7.9,
+   "note": 4.9,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -1616,10 +1616,12 @@
    "lien_direct": true,
    "id": "999c2355-de18-4192-97af-a848aeebbfe9",
    "premiere_vue": "2026-12-22T17:01+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "pro"
+   ],
    "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "🏢 Réservée aux pros / export : vendeur Autohändlerwelt : bandeau sur les photos « vente seulement aux marchands, pros et export, pas aux particuliers ». Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.4 TSI 122/125/140/150 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
@@ -7905,7 +7907,7 @@
    },
    "frais_total": 972,
    "marge": 1119,
-   "note": 5.5,
+   "note": 2.5,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -7923,9 +7925,12 @@
    "lien_direct": true,
    "id": "64042b76-a4e5-4e66-8b3b-f9c5361f15de",
    "premiere_vue": "2026-12-26T04:48+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "pro"
+   ],
    "analyse": [
+    "🏢 Réservée aux pros / export : vendeur Autohändlerwelt : vente seulement aux marchands, pros et export (bandeau sur les photos). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage faible : 6 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
@@ -7933,7 +7938,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 3500
   },
   {
@@ -8187,7 +8192,7 @@
    },
    "frais_total": 1027,
    "marge": 1054,
-   "note": 4.9,
+   "note": 1.9,
    "options": [
     "Radar recul"
    ],
@@ -8207,9 +8212,12 @@
    "lien_direct": true,
    "id": "80e35fe3-787f-4870-b1f2-a839fbbfc879",
    "premiere_vue": "2026-12-26T13:37+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "pro"
+   ],
    "analyse": [
+    "🏢 Réservée aux pros / export : vendeur Autohändlerwelt : vente seulement aux marchands, pros et export (bandeau sur les photos). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 1.6 TDI 75/102 ch : réputé fiable.",
     "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si le Caddy en approche.",
@@ -8221,7 +8229,7 @@
     "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
    ],
    "utilitaire": true,
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 5950
   },
   {
@@ -15060,7 +15068,7 @@
    },
    "frais_total": 1081,
    "marge": 3680,
-   "note": 6.4,
+   "note": 3.4,
    "options": [
     "Clim auto",
     "Radar recul"
@@ -15081,10 +15089,12 @@
    "lien_direct": true,
    "id": "19b5ec6b-1fef-4f8a-8b2b-bd45ef88a3e6",
    "premiere_vue": "2026-12-26T04:48+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "pro"
+   ],
    "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "🏢 Réservée aux pros / export : vendeur Autohändlerwelt : bandeau sur les photos « vente seulement aux marchands, pros et export, pas aux particuliers ». Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
@@ -16604,10 +16614,10 @@
    "premiere_vue": "2026-12-24T16:49+00:00",
    "abimee": true,
    "types_probleme": [
-    "endommagee"
+    "pro"
    ],
    "analyse": [
-    "🔧 Endommagée : classée endommagée et non roulante, problème de chaîne de distribution, le moteur cale. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "🏢 Réservée aux pros / export : vendeur Autohändlerwelt : vente seulement aux marchands, pros et export (bandeau sur les photos). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage normal : 16 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",

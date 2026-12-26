@@ -13,6 +13,8 @@ mobile.de et leboncoin ne sont jamais ouverts (interdit aux robots).
    avec la consigne `CONSIGNE_ANNONCE` et ajouter une ligne à `data/etude/verif_annonces.csv`
    (`id;ok|note|ko;raison en français`). ko = endommagée ou réservée aux pros/export ;
    note = point à vérifier (rayures, pièce changée…). Relancer `python -m autoimport.etude`.
+   Vendeurs connus pour ne vendre qu'aux pros (écrit sur les photos, illisible dans le texte) : toute annonce de
+   **Autohändlerwelt GmbH** (Berlin, Sandersdorf-Brehna) est à noter `ko` « vente seulement aux marchands, pros et export ».
    Si l'annonce affiche un prix hors TVA (netto, zzgl. MwSt., excl. BTW, HTVA), ajoute à la fin de la raison
    le jeton `[TTC=prix]` : l'étude refait alors le calcul avec le prix TTC.
 4. Le lundi au relevé de 6 h seulement : refaire aussi le marché français. `python -m autoimport.releve urls_france`,
