@@ -1,7 +1,7 @@
 {
- "date": "2026-12-26T04:48+00:00",
+ "date": "2026-12-26T13:26+00:00",
  "methode": [
-  "345 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 26 décembre 2026 à 5 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
+  "344 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 26 décembre 2026 à 14 h (compactes et berlines seulement), et 292 en France (AutoScout24.fr, La Centrale) le 20 décembre 2026.",
   "Mise à jour automatique toutes les 12 heures : l'étude ajoute les 0 annonces étrangères reçues par tes alertes email ces 14 derniers jours (mobile.de, AutoScout24…) et 0 prix France reçus par email, puis recalcule toutes les marges.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société ou utilitaires sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -14,11 +14,11 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 139,
-  "pas assez de prix France": 49,
-  "moteur à éviter": 33,
+  "marge insuffisante": 136,
+  "pas assez de prix France": 50,
+  "moteur à éviter": 34,
   "moteur non reconnu": 15,
-  "modèle non surveillé": 9,
+  "modèle non surveillé": 10,
   "carrosserie ou usage exclu": 6,
   "année 2023 hors génération": 1
  },
@@ -52,6 +52,20 @@
    "n_ratio": 6
   },
   {
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "118i B38 136 ch",
+   "n_fr": 10,
+   "n_etr": 11,
+   "prix_fr": 12410.0,
+   "annee_fr": 2018.0,
+   "km_fr": 117000.0,
+   "prix_etr": 7100,
+   "annee_etr": 2016,
+   "km_etr": 141000,
+   "ecart": 29,
+   "n_ratio": 10
+  },
+  {
    "modele": "Audi A3 (8V)",
    "moteur": "1.6 TDI 90/105/110/116 ch",
    "n_fr": 3,
@@ -76,36 +90,22 @@
    "prix_etr": 5680,
    "annee_etr": 2013,
    "km_etr": 161000,
-   "ecart": 29,
+   "ecart": 28,
    "n_ratio": 6
   },
   {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.0 MPI 60/75 ch",
    "n_fr": 10,
-   "n_etr": 7,
+   "n_etr": 6,
    "prix_fr": 6370.0,
    "annee_fr": 2016.0,
    "km_fr": 118000.0,
-   "prix_etr": 4200,
-   "annee_etr": 2015,
-   "km_etr": 161000,
-   "ecart": 25,
-   "n_ratio": 7
-  },
-  {
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "n_fr": 10,
-   "n_etr": 13,
-   "prix_fr": 12410.0,
-   "annee_fr": 2018.0,
-   "km_fr": 117000.0,
-   "prix_etr": 7500,
-   "annee_etr": 2016,
-   "km_etr": 141000,
-   "ecart": 25,
-   "n_ratio": 12
+   "prix_etr": 4140.0,
+   "annee_etr": 2015.0,
+   "km_etr": 160000.0,
+   "ecart": 26,
+   "n_ratio": 6
   },
   {
    "modele": "Audi A3 (8V)",
@@ -167,15 +167,15 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 12,
-   "n_etr": 36,
+   "n_etr": 35,
    "prix_fr": 10520.0,
    "annee_fr": 2017.0,
    "km_fr": 119000.0,
-   "prix_etr": 7000.0,
-   "annee_etr": 2015.0,
-   "km_etr": 152000.0,
+   "prix_etr": 6990,
+   "annee_etr": 2015,
+   "km_etr": 155000,
    "ecart": 22,
-   "n_ratio": 35
+   "n_ratio": 34
   },
   {
    "modele": "BMW Série 1 (F20/F21)",
@@ -406,7 +406,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 7300
+   "mediane_etranger": 7100
   },
   {
    "source": "AutoScout24",
@@ -888,7 +888,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -1096,12 +1096,12 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 31 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7250
+   "mediane_etranger": 6975
   },
   {
    "source": "AutoScout24",
@@ -1171,7 +1171,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -1313,7 +1313,7 @@
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -1325,7 +1325,7 @@
    "annee": 2016,
    "kw": 100,
    "carburant": "essence",
-   "boite": null,
+   "boite": "auto",
    "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
    "vendeur": "particulier",
    "recu_le": "",
@@ -1361,7 +1361,8 @@
    "finition": "Sport Line",
    "revente_niveau": "facile",
    "revente_textes": [
-    "Se revend vite en France (forte demande)."
+    "Se revend vite en France (forte demande).",
+    "Boîte automatique : très recherchée en France."
    ],
    "ville": "Ludwigshafen am Rhein",
    "trajet": {
@@ -1381,12 +1382,13 @@
     "Kilométrage normal : 17 000 km par an en moyenne.",
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
+    "Prix 17 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -1737,7 +1739,7 @@
     "Équipements repérés : Clim auto, Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -2091,7 +2093,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -2300,6 +2302,76 @@
   {
    "source": "AutoScout24",
    "pays": "B",
+   "titre": "BMW 116 116i",
+   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-e3ab0866-9b82-4b3e-bf19-b0b292020273",
+   "prix": 7500,
+   "km": 92000,
+   "annee": 2016,
+   "kw": 80,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "BMW 116 116i · Alost",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/e3ab0866-9b82-4b3e-bf19-b0b292020273_fef6ea18-ee42-4578-b471-6ec960b48653.jpg/250x188.webp",
+   "cle": "41135c03108242f9",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "116i B38 109 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 10520,
+   "methode_prix": "marché (12 annonces FR)",
+   "revente": 9990,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (6 CV)": 343,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1081,
+   "marge": 1409,
+   "note": 2.9,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Alost",
+   "trajet": {
+    "km": 310,
+    "heures": 3.4,
+    "texte": "≈ 3 h 27 (310 km)"
+   },
+   "lien_direct": true,
+   "id": "e3ab0866-9b82-4b3e-bf19-b0b292020273",
+   "premiere_vue": "2026-12-26T13:26+00:00",
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
+   "analyse": [
+    "🔧 Endommagée : classée endommagée, problème moteur signalé par le vendeur. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
+    "Kilométrage faible : 9 000 km par an en moyenne.",
+    "Moteur 116i B38 109 ch : réputé fiable.",
+    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 6990
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "B",
    "titre": "SEAT Leon 2.0 CR TDi FR",
    "url": "https://www.autoscout24.fr/offres/seat-leon-2-0-cr-tdi-2b748cee-a879-44fd-bfc6-8f543b9347a7",
    "prix": 6000,
@@ -2430,7 +2502,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -2573,7 +2645,7 @@
     "Équipements repérés : Radar recul."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -2777,11 +2849,11 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 26 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 25 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -3205,7 +3277,7 @@
     "Équipements repérés : GPS."
    ],
    "verifiee": false,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -3273,7 +3345,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -3621,74 +3693,6 @@
   {
    "source": "AutoScout24",
    "pays": "D",
-   "titre": "BMW 118 LCI F21 1er Steuerkette Neu Turbo Neu TÜV",
-   "url": "https://www.autoscout24.fr/offres/bmw-118-lci-f21-1er-steuerkette-5be06c5d-c593-4484-bb21-3feb3d72217c",
-   "prix": 7890,
-   "km": 99950,
-   "annee": 2015,
-   "kw": 100,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 118 LCI F21 1er Steuerkette Neu Turbo Neu TÜV · Biebesheim am Rhein",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/5be06c5d-c593-4484-bb21-3feb3d72217c_adc4e4f3-c129-464a-bf3c-bccb9de6ccff.jpg/250x188.webp",
-   "cle": "0a841e04467fbdb4",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 10540,
-   "methode_prix": "marché (9 annonces FR)",
-   "revente": 10010,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (7 CV)": 398,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1136,
-   "marge": 984,
-   "note": 4.5,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Biebesheim am Rhein",
-   "trajet": {
-    "km": 560,
-    "heures": 6.7,
-    "texte": "≈ 6 h 43 (560 km)"
-   },
-   "lien_direct": true,
-   "id": "5be06c5d-c593-4484-bb21-3feb3d72217c",
-   "premiere_vue": "2026-12-23T16:45+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : les deux pneus avant sont à remplacer bientôt.",
-    "Kilométrage faible : 9 000 km par an en moyenne.",
-    "Moteur 118i B38 136 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7250
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "D",
    "titre": "Mercedes-Benz A 180 CDI (BlueEFFICIENCY) Style",
    "url": "https://www.autoscout24.fr/offres/mercedes-benz-a-180-cdi-blueefficiency-3247adb5-08de-4bd3-8731-f205981d823b",
    "prix": 7100,
@@ -3890,7 +3894,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -3971,7 +3975,7 @@
    "kw": 55,
    "carburant": "hybride",
    "boite": null,
-   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht - Bruxelles - Brussel",
+   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/41a7ddff-14c3-420c-987d-82543a9b18dc_6ce1793d-948c-4324-b8df-22e59fcfe84a.jpg/250x188.webp",
@@ -4009,7 +4013,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Anderlecht - Bruxelles - Brussel",
+   "ville": "Anderlecht",
    "trajet": {
     "km": 310,
     "heures": 3.4,
@@ -4379,73 +4383,6 @@
   },
   {
    "source": "AutoScout24",
-   "pays": "D",
-   "titre": "SEAT Leon 1.4 TSI Ecomotive Style",
-   "url": "https://www.autoscout24.fr/offres/seat-leon-1-4-tsi-ecomotive-51656877-2615-46af-8739-73df62ff6e7d",
-   "prix": 5000,
-   "km": 170000,
-   "annee": 2013,
-   "kw": 90,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "SEAT Leon 1.4 TSI Ecomotive Style · Haren (Ems)",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/51656877-2615-46af-8739-73df62ff6e7d_0e557e6a-c580-4ea7-81fc-8568289be663.jpg/250x188.webp",
-   "cle": "7566e2a91204333e",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Seat Leon 3",
-   "moteur": "1.4 TSI 122/125/140/150 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 7520,
-   "methode_prix": "marché (3 annonces FR)",
-   "revente": 6920,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (6 CV)": 343,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1081,
-   "marge": 839,
-   "note": 3.0,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Style",
-   "revente_niveau": "correcte",
-   "revente_textes": [
-    "Demande correcte en France : compte quelques semaines pour vendre."
-   ],
-   "ville": "Haren (Ems)",
-   "trajet": {
-    "km": 680,
-    "heures": 8.1,
-    "texte": "≈ 8 h 03 (680 km)"
-   },
-   "lien_direct": true,
-   "id": "51656877-2615-46af-8739-73df62ff6e7d",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 13 000 km par an en moyenne.",
-    "Moteur 1.4 TSI 122/125/140/150 ch : réputé fiable.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 5618
-  },
-  {
-   "source": "AutoScout24",
    "pays": "B",
    "titre": "Volkswagen Golf 1.2 TSI Trendline",
    "url": "https://www.autoscout24.fr/offres/volkswagen-golf-1-2-tsi-trendline-5d4f58c3-8ce1-4c98-9b1d-dcf5952dd884",
@@ -4582,7 +4519,7 @@
     "Équipements repérés : Finition haute."
    ],
    "verifiee": true,
-   "mediane_etranger": 7100
+   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -5484,7 +5421,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6970
   },
   {
    "source": "AutoScout24",
@@ -5554,7 +5491,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 7250
+   "mediane_etranger": 6975
   },
   {
    "source": "AutoScout24",
@@ -5625,7 +5562,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -5832,7 +5769,7 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie."
    ],
    "verifiee": true,
-   "mediane_etranger": 6995
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -5916,7 +5853,7 @@
    "texte": "Volkswagen Polo 1.4 TDI BlueMotion · Veenendaal",
    "vendeur": "pro",
    "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/e82fc01c-62d4-4d8d-a610-42d50aad4f3e_1b241890-2187-4dde-9379-4cea306aec3b.jpg/250x188.webp",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/e82fc01c-62d4-4d8d-a610-42d50aad4f3e_7c983372-8047-4053-b1f3-e5bca4d35afb.jpg/250x188.webp",
    "cle": "7deb46daa5cdd93a",
    "retenue": true,
    "raisons_rejet": [],
@@ -6038,11 +5975,11 @@
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 32 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 30 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 7300,
+   "mediane_etranger": 7100,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -6195,19 +6132,19 @@
   {
    "source": "AutoScout24",
    "pays": "B",
-   "titre": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
-   "url": "https://www.autoscout24.fr/offres/toyota-yaris-only-export-africa-non-f71cbf20-e227-4416-9f8c-580f7780d751",
+   "titre": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
+   "url": "https://www.autoscout24.fr/offres/toyota-yaris-hybrid-only-export-africa-f71cbf20-e227-4416-9f8c-580f7780d751",
    "prix": 6250,
    "km": 82920,
    "annee": 2016,
    "kw": 55,
    "carburant": "hybride",
    "boite": "auto",
-   "texte": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
+   "texte": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/f71cbf20-e227-4416-9f8c-580f7780d751_f79859cc-e65c-49f4-8f75-50ab763e74fe.jpg/250x188.webp",
-   "cle": "80a0c4d5a56902cd",
+   "cle": "fe933a0936faa1da",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Toyota Yaris 3 Hybride",
@@ -6492,7 +6429,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni."
    ],
    "verifiee": false,
-   "mediane_etranger": 6995,
+   "mediane_etranger": 6990,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
