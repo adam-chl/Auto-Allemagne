@@ -100,7 +100,7 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     if ev.raisons_rejet:
         return ev
 
-    est = estimer_leboncoin_kangoo(cat, ident, l) or estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee,
+    est = estimer_leboncoin(cat, ident, l) or estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee,
                                                             l.km, variante=cat.variante_utilitaire(l), **opts_prix)
     if est is None:
         ev.raisons_rejet.append("pas assez de prix France comparables")
@@ -109,6 +109,8 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     decote_lenteur = cat.cfg["revente"][ev.revente_niveau]["decote"]
     fragile = 0.10 if est.comparables < 6 else 0   # peu d'annonces françaises : prudence
     ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"] - decote_lenteur - fragile), -1))
+    if re.search(r"sans\s+clim|ohne\s+klima|geen\s+airco", f"{l.titre} {l.texte or ''}", re.I):
+        ev.revente -= 500   # une voiture sans clim se revend nettement moins bien en France
     ev.frais = calculer_frais(cfg, l.pays, mot, l.annee, l.texte)
     # Utilitaires à courroie (tous sauf Vito, à chaîne) : courroie à prévoir sans preuve de remplacement.
     if (ident.modele.get("utilitaire") and ident.modele_id != "vito" and (l.km or 0) >= 90000
@@ -122,22 +124,35 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     return ev
 
 
-_LBC = Path(__file__).resolve().parent.parent / "data" / "etude" / "leboncoin_kangoo.yaml"
-LBC_KANGOO = yaml.safe_load(_LBC.read_text(encoding="utf-8")) if _LBC.exists() else None
+_ETUDE = Path(__file__).resolve().parent.parent / "data" / "etude"
+LBC_KANGOO = yaml.safe_load((_ETUDE / "leboncoin_kangoo.yaml").read_text(encoding="utf-8")) \
+    if (_ETUDE / "leboncoin_kangoo.yaml").exists() else None
+LBC_CLIO_POLO = yaml.safe_load((_ETUDE / "leboncoin_clio4_polo5.yaml").read_text(encoding="utf-8")) \
+    if (_ETUDE / "leboncoin_clio4_polo5.yaml").exists() else None
+_SPORTIVES = re.compile(r"\b(gti|rs|r\.?s\.?\s*line|gt\s*line|wrc|tce\s*120)\b", re.I)
 
 
-def estimer_leboncoin_kangoo(cat: Catalogue, ident, l: Listing) -> Estimation | None:
-    """Kangoo diesel : formule tirée de 574 annonces leboncoin de particuliers (plus fiable que la médiane AutoScout24.fr).
-    Prix de particulier, donc pas de coefficient pro."""
-    if not LBC_KANGOO or ident.modele_id != "kangoo2" or l.carburant != "diesel" or not l.km or not l.annee:
+def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
+    """Formules tirées des annonces leboncoin de particuliers, relevées dans le navigateur d'Adam (plus fiables que la
+    médiane AutoScout24.fr). Prix de particulier : pas de coefficient pro.
+    Kangoo diesel (fourgon / 5 places), Clio 4 et Polo 5 (diesel / essence, hors GTI, RS et 1.2 TCe 120)."""
+    if not l.km or not l.annee or l.carburant not in ("diesel", "essence"):
         return None
-    var = cat.variante_utilitaire(l) or "fourgon"
-    c = LBC_KANGOO[var]
-    maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", f"{l.titre} {l.texte or ''}", re.I) else 0
+    t = f"{l.titre} {l.texte or ''}"
     fort = 1 if (l.kw or 0) >= 62 else 0
-    x = c["b0"] + c["b1"] * (l.annee - 2016) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * maxi + c["b4"] * fort
-    return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {LBC_KANGOO['date']})",
-                      c["n"])
+    if ident.modele_id == "kangoo2" and LBC_KANGOO and l.carburant == "diesel":
+        c, date = LBC_KANGOO[cat.variante_utilitaire(l) or "fourgon"], LBC_KANGOO["date"]
+        maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", t, re.I) else 0
+        x = c["b0"] + c["b1"] * (l.annee - 2016) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * maxi + c["b4"] * fort
+    elif ident.modele_id in ("clio4", "polo5") and LBC_CLIO_POLO:
+        if _SPORTIVES.search(l.titre) or (l.kw or 0) > 81 and ident.modele_id == "clio4" and l.carburant == "essence":
+            return None
+        c, date = LBC_CLIO_POLO[f"{ident.modele_id}_{l.carburant}"], LBC_CLIO_POLO["date"]
+        auto = 1 if l.boite == "auto" else 0
+        x = c["b0"] + c["b1"] * (l.annee - 2014) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * fort + c["b4"] * auto
+    else:
+        return None
+    return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {date})", c["n"])
 
 
 COUT_COURROIE = 650   # kit + pompe à eau, Kangoo/Berlingo/Caddy/Trafic : 560 à 820 € en garage

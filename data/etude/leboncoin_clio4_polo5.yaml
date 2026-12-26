@@ -1,0 +1,10 @@
+# Prix leboncoin des Clio 4 et Polo 5 de particuliers, relevés dans le navigateur d'Adam le 26/12/2026
+# (622 annonces lues, 449 gardées ; breaks, GTI/RS, sociétés 2 places et voitures en panne exclus ; prix affichés)
+# prix = exp(b0 + b1*(annee-2014) + b2*(km/1000-120) + b3*(>= 85 ch) + b4*(boîte auto)) ; quartile_bas s'ajoute dans l'exp
+date: "26 décembre 2026"
+clio4_diesel:  {n: 121, b0: 8.7982, b1: 0.0392, b2: -0.0028, b3: 0.0948, b4: 0.1018, ecart_type: 0.132, quartile_bas: -0.060}
+clio4_essence: {n: 76,  b0: 8.6574, b1: 0.0484, b2: -0.0038, b3: 0.1477, b4: 0.0,    ecart_type: 0.097, quartile_bas: -0.061}
+polo5_diesel:  {n: 125, b0: 8.8665, b1: 0.0536, b2: -0.0030, b3: 0.1232, b4: 0.1468, ecart_type: 0.144, quartile_bas: -0.075}
+polo5_essence: {n: 104, b0: 8.7817, b1: 0.0461, b2: -0.0040, b3: 0.2417, b4: 0.0815, ecart_type: 0.125, quartile_bas: -0.073}
+# n = annonces utilisées par la formule (426 au total). clio4_essence ne vaut que pour 65 à 110 ch (ni 1.2 TCe 120 ni RS).
+# Polo 1.2 TDI = 75 ch, même si l'annonce affiche plus.

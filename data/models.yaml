@@ -46,7 +46,7 @@ modeles:
     nom: "Renault Clio 4"
     marque: renault
     motif: '\bclio\b'
-    exclure_motif: '\bclio\s*(5|v|iii|3|2|ii)\b(?![.,]\d)'
+    exclure_motif: '\bclio\s*(5|v|iii|3|2|ii)\b(?![.,]\d)|\b3\s*-?\s*(portes|p|t[üu]rer|deurs|drs)\b|\b3d\b'   # Clio 4 : 5 portes seulement
     annees: [2012, 2019]
     prix_max_achat: 8000
     prix_fr: {2012: 5500, 2013: 6000, 2014: 6500, 2015: 7200, 2016: 8000, 2017: 8800, 2018: 9500, 2019: 10500}

@@ -20,6 +20,12 @@ PHOTO = "https://prod.pictures.autoscout24.net/listing-images/{}.jpg/250x188.web
 BASE = "https://www.autoscout24.fr/lst/{}?atype=C&cy=D%2CNL%2CB&kmto=170000&sort=price&desc=0"
 BASE_FR = "https://www.autoscout24.fr/lst/{}?atype=C&cy=F&kmto=190000"
 VOITURE = "body=1%2C6&"   # compactes et berlines : pas de break
+BENL = "https://www.autoscout24.fr/lst/{}?atype=C&cy=B%2CNL&kmto=170000&sort=price&desc=0&body=1%2C6&"
+# Clio 4 et Polo 5 en Belgique et aux Pays-Bas : noyées dans la recherche commune aux trois pays
+CLIO_POLO_BENL = [BENL.format("renault/clio") + "fregfrom=2013&fregto=2019&pricefrom=2500&priceto=8000",
+                  BENL.format("renault/clio") + "fregfrom=2013&fregto=2019&pricefrom=2500&priceto=8000&page=2",
+                  BENL.format("volkswagen/polo") + "fregfrom=2010&fregto=2017&pricefrom=2500&priceto=8000",
+                  BENL.format("volkswagen/polo") + "fregfrom=2010&fregto=2017&pricefrom=2500&priceto=8000&page=2"]
 CLIO3_BE = "https://www.autoscout24.fr/lst/renault/clio?atype=C&cy=B&kmto=170000&sort=price&desc=0"
 
 # (chemin, filtres en plus, nombre de pages)
@@ -55,7 +61,7 @@ RECHERCHES = [
     ("renault/trafic", "fregfrom=2010&pricefrom=4500&priceto=7500", 1),
     ("renault/trafic", "fregfrom=2010&pricefrom=7500&priceto=10000", 1),
 ]
-RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=5000"]
+RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=5000"] + CLIO_POLO_BENL
 
 # Marché français : tri par défaut d'AutoScout24 (mélange de prix), pour avoir un vrai prix moyen et pas
 # seulement les moins chères. (chemin, filtres, pages)

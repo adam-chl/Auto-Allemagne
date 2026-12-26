@@ -281,6 +281,7 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
                         boite=boite, vendeur=vendeur, texte=" · ".join(x for x in (titre, d["ville"], d.get("note", "")) if x), url=d.get("url", ""))
             l.ville = d["ville"]
             l.photo = d.get("photo", "")
+            l.note_releve = d.get("note", "")
             if not l.url:
                 l.url = lien_annonce_as24(titre, l.photo)
             if any(mot in titre.lower() and v == d["ville"] and p == l.prix for mot, v, p in BREAKS):
@@ -451,6 +452,8 @@ def main():
         if ev.retenue:
             m = med_etr(ev, l)
             d["analyse"] = analyse_texte(ev, l, m)
+            if getattr(l, "note_releve", ""):
+                d["analyse"].insert(0, "Relevé mobile.de : " + l.note_releve)
             if cat.modeles[ev.modele_id].get("utilitaire"):
                 d["utilitaire"] = True
                 var = cat.variante_utilitaire(l)
