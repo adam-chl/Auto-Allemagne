@@ -2,7 +2,7 @@
 
 acheteur:
   statut: particulier          # particulier | pro (pro : TVA sur marge, plaques W garage… pas encore géré)
-  prix_cheval_fiscal: 54.95    # Île-de-France 2026
+  prix_cheval_fiscal: 68.95    # Île-de-France 2026 : 54,95 € + majoration 14 € depuis le 1er mars 2026
   taxes_fixes_carte_grise: 13.76  # taxe de gestion 11 € + acheminement 2,76 €
 
 criteres:

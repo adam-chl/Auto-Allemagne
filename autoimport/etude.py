@@ -348,6 +348,12 @@ def analyse_texte(ev, l: Listing, med_etr: float | None) -> list[str]:
         out.append("Vendeur pro : demande si une garantie est incluse et si le COC est fourni.")
     if ev.analyse and ev.analyse.options:
         out.append("Équipements repérés : " + ", ".join(ev.analyse.options) + ".")
+    if ev.estimation and ev.estimation.comparables < 6:
+        out.append(f"Prix France fragile : seulement {ev.estimation.comparables} annonces françaises comparables, "
+                   "revente comptée 10 % plus bas par prudence. Vérifie sur leboncoin avant d'acheter.")
+    if ev.frais and "Courroie de distribution à prévoir" in ev.frais.lignes:
+        out.append("Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. "
+                   "Demande la facture : si elle a été faite, la marge remonte d'autant.")
     if l.pays in CONSEILS_PAYS:
         out.append(CONSEILS_PAYS[l.pays])
     return out
@@ -371,7 +377,8 @@ def main():
             continue
         coef_pro = COEF_PRO_UTILITAIRE if ident.modele.get("utilitaire") else COEF_PRO_VERS_PARTICULIER
         prix_part = round(l.prix * (coef_pro if l.vendeur == "pro" else 1))
-        base.ajouter(ident.modele_id, ident.moteur["id"], l.annee, l.km, prix_part, "autoscout24.fr", l.titre)
+        base.ajouter(ident.modele_id, ident.moteur["id"], l.annee, l.km, prix_part, "autoscout24.fr", l.titre,
+                     cat.variante_utilitaire(l))
         fr_ident.append((l, ident, prix_part))
 
     # Prix France reçus par les alertes email (leboncoin, La Centrale…), comme dans les alertes Telegram.
@@ -431,6 +438,10 @@ def main():
             d["analyse"] = analyse_texte(ev, l, m)
             if cat.modeles[ev.modele_id].get("utilitaire"):
                 d["utilitaire"] = True
+                var = cat.variante_utilitaire(l)
+                d["analyse"].insert(0, "Version 5 places (combi / ludospace) : comparée seulement aux versions passagers en France."
+                                    if var == "passagers" else
+                                    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.")
                 d["analyse"].append("Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des "
                                     "garages. La revente est calculée sur cette base (prix pro France moins 15 %).")
                 if l.vendeur == "pro" and "TTC" not in (l.texte or ""):
@@ -471,7 +482,8 @@ def main():
         autres = BasePrixFR(Path("/dev/null"))
         autres.lignes = [x for x in base.lignes if x["url"] != l.titre or x["prix"] != prix_part]
         from .pricing import estimer
-        est = estimer(cat.cfg, autres, ident.modele_id, ident.modele, ident.moteur, l.annee, l.km, **OPTS_PRIX)
+        est = estimer(cat.cfg, autres, ident.modele_id, ident.modele, ident.moteur, l.annee, l.km,
+                      variante=cat.variante_utilitaire(l), **OPTS_PRIX)
         if not est or est.comparables < 3 or ident.moteur["verdict"] == "eviter" or l.km > cfg["criteres"]["km_max"]:
             continue
         if l.prix > SEUIL_BONNE_AFFAIRE_FR * est.prix:

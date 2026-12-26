@@ -12,6 +12,8 @@
 
 km_reference: 130000
 decote_par_10000km: 0.03       # -3 % par tranche de 10 000 km au-dessus de la référence (et +3 % en dessous)
+decote_par_an: 0.07             # écart d'âge entre la voiture et ses comparables français
+decote_utilitaires: {par_an: 0.04, par_10000km: 0.025}   # utilitaires : décote plus lente
 bonus_km_max: 0.12             # plafond du bonus pour faible kilométrage
 
 modeles:

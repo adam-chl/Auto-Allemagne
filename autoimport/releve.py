@@ -74,12 +74,14 @@ RECHERCHES_FR = [
     ("toyota/auris", VOITURE + "fregfrom=2013&fregto=2019&pricefrom=6000&priceto=18000&fuel=2", 1),
     ("audi/a1", VOITURE + "fregfrom=2011&fregto=2018&pricefrom=5000&priceto=18000", 2),
     ("peugeot/208", VOITURE + "fregfrom=2013&fregto=2019&pricefrom=3500&priceto=14000", 2),
-    ("renault/kangoo", "fregfrom=2011&fregto=2020&pricefrom=3500&priceto=16000", 2),
+    ("renault/kangoo", "fregfrom=2011&fregto=2021&pricefrom=3500&priceto=9000", 3),
+    ("renault/kangoo", "fregfrom=2011&fregto=2021&pricefrom=9000&priceto=16000", 2),
     ("citroen/berlingo", "fregfrom=2011&fregto=2018&pricefrom=3500&priceto=16000", 1),
     ("peugeot/partner", "fregfrom=2011&fregto=2018&pricefrom=3500&priceto=16000", 1),
     ("volkswagen/caddy", "fregfrom=2011&fregto=2020&pricefrom=4000&priceto=18000", 1),
     ("mercedes-benz/citan", "fregfrom=2013&fregto=2021&pricefrom=4000&priceto=16000", 1),
-    ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=22000", 2),
+    ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=13000", 1),
+    ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=13000&priceto=22000", 2),
     ("renault/trafic", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=22000", 1),
 ]
 CONSIGNE_FRANCE = ('Output one line per listing, semicolon-separated, no header, no code fence, no other text: '

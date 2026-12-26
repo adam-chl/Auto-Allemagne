@@ -1,6 +1,7 @@
 """Évalue une annonce étrangère : filtres, marge, note sur 10."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .catalog import Catalogue, Analyse
@@ -95,20 +96,31 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     if ev.raisons_rejet:
         return ev
 
-    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km, **opts_prix)
+    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km,
+                  variante=cat.variante_utilitaire(l), **opts_prix)
     if est is None:
         ev.raisons_rejet.append("pas assez de prix France comparables")
         return ev
     ev.estimation = est
     decote_lenteur = cat.cfg["revente"][ev.revente_niveau]["decote"]
-    ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"] - decote_lenteur), -1))
+    fragile = 0.10 if est.comparables < 6 else 0   # peu d'annonces françaises : prudence
+    ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"] - decote_lenteur - fragile), -1))
     ev.frais = calculer_frais(cfg, l.pays, mot, l.annee, l.texte)
+    # Utilitaires à courroie (tous sauf Vito, à chaîne) : courroie à prévoir sans preuve de remplacement.
+    if (ident.modele.get("utilitaire") and ident.modele_id != "vito" and (l.km or 0) >= 90000
+            and not PREUVE_COURROIE.search(f"{l.titre} {l.texte or ''}")):
+        ev.frais.lignes["Courroie de distribution à prévoir"] = COUT_COURROIE
     ev.marge = int(ev.revente - l.prix - ev.frais.total)
     if ev.marge < crit["marge_min"]:
         ev.raisons_rejet.append(f"marge {ev.marge} € < {crit['marge_min']} €")
     ev.note = round(max(0, min(10, noter(ev) + cat.cfg["revente"][ev.revente_niveau]["bonus_note"])), 1)
     ev.retenue = not ev.raisons_rejet
     return ev
+
+
+COUT_COURROIE = 650   # kit + pompe à eau, Kangoo/Berlingo/Caddy/Trafic : 560 à 820 € en garage
+PREUVE_COURROIE = re.compile(r"(zahnriemen|distribution|courroie|distri|distributieriem|riem|timing\s*belt)\w*\s*"
+                             r"(neu|neuve|chang|remplac|faite?|gewechselt|erneuert|vervangen|nieuw|ok)", re.I)
 
 
 def noter(ev: Evaluation) -> float:

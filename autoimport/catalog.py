@@ -130,6 +130,26 @@ class Catalogue:
         r = self.identifier_modele(l)
         return bool(r and r[1].get("utilitaire"))
 
+    # Version passagers (ludospace, combi, Tourer) : se revend bien plus cher qu'un fourgon 2-3 places,
+    # donc on ne compare jamais l'un à l'autre.
+    _PASSAGERS = re.compile(
+        r"\b(combi|kombi|ludospace|tourer|mixto|marco\s*polo|[5-9]\s*-?\s*(places?|pl|sitzer|zitplaatsen|plaatsen)\b|"
+        r"[5-9]\s*-?\s*t[üu]rer|privil[eè]ge|expression|limited|intens|zen|be\s*bop|helly|life|trend|"
+        r"authentique|ambiance|experience|edition\s*one|xtr|outdoor|family|familial|minibus|bus|shuttle|multispace)\b", re.I)
+    _FOURGON = re.compile(
+        r"\b(rapid|express|fourgon|fg|vu|bestel\w*|kastenwagen|kasten|lkw|utilitaire|[23]\s*-?\s*(places?|pl|sitzer|zitplaatsen)|"
+        r"cabine|grand\s*volume|pro\+?|business|ht|tva\s*r[ée]cup\w*|ex\.?\s*btw|excl\.?\s*btw|netto|zzgl|"
+        r"compact|maxi|extra|sortimo|trennwand|gewerbe)\b", re.I)
+
+    def variante_utilitaire(self, l: Listing) -> str:
+        """'passagers' ou 'fourgon' pour un utilitaire, '' sinon. Dans le doute : fourgon (prix le plus bas, donc prudent)."""
+        if not self.est_utilitaire(l):
+            return ""
+        t = f"{l.titre} {l.texte or ''}"
+        if self._PASSAGERS.search(t) and not re.search(r"\b(rapid|express|fourgon|kastenwagen|bestel\w*|lkw)\b", t, re.I):
+            return "passagers"
+        return "fourgon"
+
     def analyser_texte(self, l: Listing) -> Analyse:
         t = f"{l.titre}\n{l.texte}".lower()
         a = Analyse()

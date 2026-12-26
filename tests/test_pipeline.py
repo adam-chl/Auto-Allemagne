@@ -75,13 +75,13 @@ def test_malus():
 def test_frais_drancy():
     mot = {"cv": 5, "co2": 99}
     f = calculer_frais(CFG, "DE", mot, 2016)
-    assert f.lignes["Carte grise (5 CV)"] == round(5 * 54.95 + 13.76)
+    assert f.lignes["Carte grise (5 CV)"] == round(5 * 68.95 + 13.76)
     assert 900 < f.total < 1300
 
 
 def test_email_bout_en_bout(tmp_path):
     msg = email_mobile([
-        carte("VW Golf 1.6 TDI Comfortline", "7.490", "05/2016", "142.000", 81, "Diesel", "Scheckheft, Navi, PDC, unfallfrei"),
+        carte("VW Golf 1.6 TDI Comfortline", "6.990", "05/2016", "142.000", 81, "Diesel", "Scheckheft, Navi, PDC, unfallfrei"),
         carte("VW Golf 1.4 TSI Highline", "5.990", "04/2011", "120.000", 90, "Benzin"),
         carte("BMW 116d", "9.900", "02/2017", "180.000", 85, "Diesel"),
         carte("Renault Clio 1.5 dCi 90", "4.200", "06/2016", "110.000", 66, "Diesel", "Motorschaden"),
@@ -129,9 +129,9 @@ def test_modeles_ajoutes():
 def test_annonce_collee_dans_telegram(tmp_path):
     from autoimport.main import annonce_depuis_texte
     from autoimport.telegram import formater_analyse
-    l = annonce_depuis_texte("Volkswagen Golf 1.6 TDI Comfortline\n7.490 €\nEZ 05/2016, 142.000 km, 81 kW (110 PS), Diesel, Navi\n"
+    l = annonce_depuis_texte("Volkswagen Golf 1.6 TDI Comfortline\n6.990 €\nEZ 05/2016, 142.000 km, 81 kW (110 PS), Diesel, Navi\n"
                              "https://suchen.mobile.de/fahrzeuge/details.html?id=412345678")
-    assert (l.pays, l.prix, l.km, l.annee, l.kw, l.source) == ("DE", 7490, 142000, 2016, 81, "suchen.mobile.de")
+    assert (l.pays, l.prix, l.km, l.annee, l.kw, l.source) == ("DE", 6990, 142000, 2016, 81, "suchen.mobile.de")
     ev = evaluer(l, CAT, CFG, BasePrixFR(tmp_path / "p.csv"))
     assert ev.retenue and "rentable" in formater_analyse(ev.to_dict())
     l2 = annonce_depuis_texte("BMW 118d 2013 150000 km 105 kW Diesel 6900 €")
