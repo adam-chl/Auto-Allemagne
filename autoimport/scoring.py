@@ -133,7 +133,7 @@ def estimer_leboncoin_kangoo(cat: Catalogue, ident, l: Listing) -> Estimation | 
         return None
     var = cat.variante_utilitaire(l) or "fourgon"
     c = LBC_KANGOO[var]
-    maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", l.titre, re.I) else 0
+    maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", f"{l.titre} {l.texte or ''}", re.I) else 0
     fort = 1 if (l.kw or 0) >= 62 else 0
     x = c["b0"] + c["b1"] * (l.annee - 2016) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * maxi + c["b4"] * fort
     return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {LBC_KANGOO['date']})",

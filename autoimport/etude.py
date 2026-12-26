@@ -168,11 +168,16 @@ def _charger_photos() -> dict[tuple[str, int], str]:
 PHOTOS = _charger_photos()
 
 
+VERSIONS: dict[str, list[str]] = {}
+MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi"}
+
+
 def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
     """Annonces relues une par une : id AutoScout24 -> (ok | note | ko, raison), et le prix TTC relu
     quand l'annonce affiche un prix hors TVA (jeton « [TTC=12345] » dans la raison)."""
     chemin = ETUDE / "verif_annonces.csv"
     out, ttc = {}, {}
+    global VERSIONS
     if chemin.exists():
         for ligne in chemin.read_text(encoding="utf-8").splitlines():
             if ligne.strip() and not ligne.startswith("#"):
@@ -180,7 +185,12 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 m = re.search(r"\[TTC=(\d+)\]", raison)
                 if m:
                     ttc[i.strip()] = int(m.group(1))
-                out[i.strip()] = (verdict.strip(), re.sub(r"\s*\[TTC=\d+\]", "", raison).strip())
+                # Version vue sur les photos : [FOURGON], [PASSAGERS], [MAXI]
+                v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI)\]", raison)
+                if v:
+                    VERSIONS[i.strip()] = v
+                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI)\]", "", raison).strip()
+                out[i.strip()] = (verdict.strip(), raison)
     return out, ttc
 
 
@@ -392,6 +402,8 @@ def main():
     # Prix affiché hors TVA (fréquent sur les utilitaires vendus par des pros) : on prend le prix TTC relu sur l'annonce.
     for l in etr:
         m_id = _ID_AS24.search(f"{l.url} {l.photo or ''}")
+        for v in VERSIONS.get(m_id.group(1) if m_id else "", []):
+            l.texte = f"{l.texte} · version vue sur les photos : {MOTS_VERSION[v]}"
         ttc = PRIX_TTC.get(m_id.group(1)) if m_id else None
         if ttc and ttc > (l.prix or 0):
             l.texte = f"{l.texte} Prix affiché {l.prix} € hors TVA, soit {ttc} € TTC.".strip()

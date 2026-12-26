@@ -134,8 +134,8 @@ class Catalogue:
     # donc on ne compare jamais l'un à l'autre.
     _PASSAGERS = re.compile(
         r"\b(combi|kombi|ludospace|tourer|mixto|marco\s*polo|[5-9]\s*-?\s*(places?|pl|sitzer|zitplaatsen|plaatsen)\b|"
-        r"[5-9]\s*-?\s*t[üu]rer|privil[eè]ge|expression|limited|intens|zen|be\s*bop|helly|life|trend|"
-        r"authentique|ambiance|experience|edition\s*one|xtr|outdoor|family|familial|minibus|bus|shuttle|multispace)\b", re.I)
+        r"[5-9]\s*-?\s*t[üu]rer|passagers|privil[eè]ge|expression|intens|zen|be\s*bop|helly|"
+        r"authentique|ambiance|family|familial|minibus|bus|shuttle|multispace)\b", re.I)
     _FOURGON = re.compile(
         r"\b(rapid|express|fourgon|fg|vu|bestel\w*|kastenwagen|kasten|lkw|utilitaire|[23]\s*-?\s*(places?|pl|sitzer|zitplaatsen)|"
         r"cabine|grand\s*volume|pro\+?|business|ht|tva\s*r[ée]cup\w*|ex\.?\s*btw|excl\.?\s*btw|netto|zzgl|"
@@ -146,6 +146,7 @@ class Catalogue:
         if not self.est_utilitaire(l):
             return ""
         t = f"{l.titre} {l.texte or ''}"
+        # « Limited », « Confort », « Trend »… existent aussi en fourgon en Belgique et aux Pays-Bas : pas une preuve.
         if self._PASSAGERS.search(t) and not re.search(r"\b(rapid|express|fourgon|kastenwagen|bestel\w*|lkw)\b", t, re.I):
             return "passagers"
         return "fourgon"
