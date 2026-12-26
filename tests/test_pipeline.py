@@ -206,3 +206,13 @@ def test_clio3_seulement_en_belgique():
     l = Listing(source="x", pays="DE", titre="Renault Clio III 1.2 16V", prix=2500, km=120000, annee=2011, kw=55, carburant="essence")
     ev = evaluer(l, Catalogue(), cfg, None)
     assert any("seulement en BE" in r for r in ev.raisons_rejet)
+
+
+def test_carte_grise_plus_de_10_ans_et_2027():
+    from datetime import date
+    from autoimport.fees import prix_cheval
+    a = {"prix_cheval_fiscal": 68.95, "prix_cheval_fiscal_a_partir_de": {"2027-01-01": 71.95}, "reduction_plus_de_10_ans": 0.5}
+    assert prix_cheval(a, 2018, date(2026, 12, 26)) == 68.95
+    assert prix_cheval(a, 2014, date(2026, 12, 26)) == 68.95 / 2
+    assert prix_cheval(a, 2018, date(2027, 1, 2)) == 71.95
+    assert prix_cheval(a, 2016, date(2027, 1, 2)) == 71.95 / 2

@@ -56,6 +56,19 @@ class Frais:
         return sum(self.lignes.values())
 
 
+def prix_cheval(a: dict, annee: int, jour: date | None = None) -> float:
+    """Prix du CV en Île-de-France à la date d'immatriculation (aujourd'hui), divisé par deux après 10 ans.
+    L'âge n'est connu qu'à l'année près : demi-tarif seulement si les 10 ans sont sûrs (11 ans d'écart d'année)."""
+    jour = jour or date.today()
+    prix = a["prix_cheval_fiscal"]
+    for debut, p in sorted((a.get("prix_cheval_fiscal_a_partir_de") or {}).items()):
+        if jour.isoformat() >= str(debut):
+            prix = p
+    if jour.year - annee >= 11:
+        prix *= a.get("reduction_plus_de_10_ans", 1)
+    return prix
+
+
 def calculer_frais(cfg: dict, pays: str, moteur: dict, annee: int, texte: str = "") -> Frais:
     f = cfg["frais"]
     p = f["par_pays"].get(pays, f["par_pays"]["DE"])
@@ -66,7 +79,7 @@ def calculer_frais(cfg: dict, pays: str, moteur: dict, annee: int, texte: str = 
     fr.lignes["Carburant + péages retour"] = round(p["distance_retour_km"] * f["carburant_peages_par_km"])
     fr.lignes["COC"] = 0 if "coc" in texte.lower() else f["coc"]
     cv = moteur.get("cv", 6)
-    fr.lignes[f"Carte grise ({cv} CV)"] = round(cv * a["prix_cheval_fiscal"] + a["taxes_fixes_carte_grise"])
+    fr.lignes[f"Carte grise ({cv} CV)"] = round(cv * prix_cheval(a, annee) + a["taxes_fixes_carte_grise"])
     if date.today().year - annee >= 4:
         fr.lignes["Contrôle technique"] = f["controle_technique"]
     malus = malus_import(moteur.get("co2"), annee)

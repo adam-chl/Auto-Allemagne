@@ -3,6 +3,10 @@
 acheteur:
   statut: particulier          # particulier | pro (pro : TVA sur marge, plaques W garage… pas encore géré)
   prix_cheval_fiscal: 68.95    # Île-de-France 2026 : 54,95 € + majoration 14 € depuis le 1er mars 2026
+  # Tarifs futurs (date d'effet : prix par CV). 2027 : 59,95 € + majoration 12 € (délibération CR 2026-075 ;
+  # la majoration peut encore monter à 13 € si Île-de-France Mobilités le décide).
+  prix_cheval_fiscal_a_partir_de: {"2027-01-01": 71.95}
+  reduction_plus_de_10_ans: 0.5   # Île-de-France : taxe régionale et majoration à moitié prix après 10 ans
   taxes_fixes_carte_grise: 13.76  # taxe de gestion 11 € + acheminement 2,76 €
 
 criteres:
