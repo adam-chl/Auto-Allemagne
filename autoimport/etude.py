@@ -49,7 +49,7 @@ SLUGS = {
     "citan": "mercedes-benz/citan", "vito": "mercedes-benz/vito", "trafic": "renault/trafic",
 }
 CODES_PAYS = {"DE": "D", "NL": "NL", "BE": "B", "FR": "F"}
-NOMS_PAYS = {"allemagne": "DE", "pays-bas": "NL", "belgique": "BE"}
+NOMS_PAYS = {"allemagne": "DE", "pays-bas": "NL", "belgique": "BE", "d": "DE", "b": "BE", "nl": "NL"}
 
 CONSEILS_PAYS = {
     "DE": "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le "
