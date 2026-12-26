@@ -99,6 +99,9 @@ FORMATS = {
     "france.csv": (["titre", "prix", "date", "km", "kw", "carbu", "boite", "ville", "vendeur"], "FR", "AutoScout24.fr"),
     "france_lacentrale.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "vendeur", "url"], "FR", "La Centrale"),
     "etranger_local.csv": (["titre", "prix", "date", "km", "carbu", "boite", "ville", "pays", "vendeur", "url"], None, None),
+    # Annonces mobile.de ouvertes par Adam dans son navigateur (jamais lues automatiquement)
+    "etranger_mobilede.csv": (["titre", "prix", "date", "km", "kw", "carbu", "places", "ville", "pays", "vendeur", "url", "photo",
+                               "note"], None, "mobile.de"),
 }
 
 KW_PAR_DEFAUT = [  # quand l'annonce ne donne pas la puissance
@@ -258,14 +261,14 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
             if re.match(r"golf|polo", titre, re.I):
                 titre = "Volkswagen " + titre
             kw = int(d["kw"]) if d.get("kw", "").isdigit() else _kw_depuis_titre(titre)
-            b = d["boite"].lower()
+            b = d.get("boite", "").lower()
             boite = "auto" if b.startswith(("auto", "automaat")) else "manuelle" if b.startswith(("manu", "hand")) else None
             vendeur = d["vendeur"].lower()
             vendeur = "pro" if vendeur.startswith("pro") else "particulier" if vendeur.startswith("part") else None
             src = source or ("Marktplaats" if "marktplaats" in d.get("url", "") else "2dehands" if "2dehands" in d.get("url", "") else "local")
             l = Listing(source=src, pays=pays, titre=titre, prix=int(d["prix"]),
                         km=int(d["km"]) if d["km"].isdigit() else None, annee=annee, kw=kw, carburant=c,
-                        boite=boite, vendeur=vendeur, texte=f"{titre} · {d['ville']}", url=d.get("url", ""))
+                        boite=boite, vendeur=vendeur, texte=" · ".join(x for x in (titre, d["ville"], d.get("note", "")) if x), url=d.get("url", ""))
             l.ville = d["ville"]
             l.photo = d.get("photo", "")
             if not l.url:
@@ -362,7 +365,7 @@ def analyse_texte(ev, l: Listing, med_etr: float | None) -> list[str]:
 def main():
     cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
     cat = Catalogue()
-    etr = lire_csv("etranger.csv", True) + lire_csv("etranger_local.csv", True)
+    etr = lire_csv("etranger.csv", True) + lire_csv("etranger_local.csv", True) + lire_csv("etranger_mobilede.csv", True)
     n_releve = len(etr)
     etr += annonces_des_alertes()
     fra = lire_csv("france.csv", False) + lire_csv("france_lacentrale.csv", False)
@@ -442,8 +445,13 @@ def main():
                 d["analyse"].insert(0, "Version 5 places (combi / ludospace) : comparée seulement aux versions passagers en France."
                                     if var == "passagers" else
                                     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.")
-                d["analyse"].append("Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des "
-                                    "garages. La revente est calculée sur cette base (prix pro France moins 15 %).")
+                if ev.estimation and ev.estimation.methode.startswith("formule leboncoin"):
+                    d["analyse"].append("Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin "
+                                        "(année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les "
+                                        "fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020).")
+                else:
+                    d["analyse"].append("Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des "
+                                        "garages. La revente est calculée sur cette base (prix pro France moins 15 %).")
                 if l.vendeur == "pro" and "TTC" not in (l.texte or ""):
                     d["analyse"].append("Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros "
                                         "allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %).")

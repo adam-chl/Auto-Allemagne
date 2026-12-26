@@ -1,0 +1,6 @@
+# Prix leboncoin des Kangoo diesel de particuliers, relevés dans le navigateur d'Adam le 26/12/2026
+# (574 annonces, prix affichés). prix = exp(b0 + b1*(annee-2016) + b2*(km/1000-120) + b3*maxi + b4*(>= 85 ch))
+date: "26 décembre 2026"
+fourgon:   {n: 268, b0: 8.8415, b1: 0.0455, b2: -0.0034, b3: 0.0982, b4: 0.0703, quartile_bas: -0.110}
+passagers: {n: 158, b0: 8.9471, b1: 0.0356, b2: -0.0053, b3: 0.0, b4: 0.2772, quartile_bas: -0.141}
+# b3 « maxi » des 5 places jugé peu fiable (-0.108) : mis à 0.

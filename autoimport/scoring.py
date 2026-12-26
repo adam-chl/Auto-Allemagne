@@ -1,8 +1,12 @@
 """Évalue une annonce étrangère : filtres, marge, note sur 10."""
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
 
 from .catalog import Catalogue, Analyse
 from .fees import calculer_frais, Frais
@@ -96,8 +100,8 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     if ev.raisons_rejet:
         return ev
 
-    est = estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee, l.km,
-                  variante=cat.variante_utilitaire(l), **opts_prix)
+    est = estimer_leboncoin_kangoo(cat, ident, l) or estimer(cat.cfg, base, ident.modele_id, ident.modele, mot, l.annee,
+                                                            l.km, variante=cat.variante_utilitaire(l), **opts_prix)
     if est is None:
         ev.raisons_rejet.append("pas assez de prix France comparables")
         return ev
@@ -116,6 +120,24 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     ev.note = round(max(0, min(10, noter(ev) + cat.cfg["revente"][ev.revente_niveau]["bonus_note"])), 1)
     ev.retenue = not ev.raisons_rejet
     return ev
+
+
+_LBC = Path(__file__).resolve().parent.parent / "data" / "etude" / "leboncoin_kangoo.yaml"
+LBC_KANGOO = yaml.safe_load(_LBC.read_text(encoding="utf-8")) if _LBC.exists() else None
+
+
+def estimer_leboncoin_kangoo(cat: Catalogue, ident, l: Listing) -> Estimation | None:
+    """Kangoo diesel : formule tirée de 574 annonces leboncoin de particuliers (plus fiable que la médiane AutoScout24.fr).
+    Prix de particulier, donc pas de coefficient pro."""
+    if not LBC_KANGOO or ident.modele_id != "kangoo2" or l.carburant != "diesel" or not l.km or not l.annee:
+        return None
+    var = cat.variante_utilitaire(l) or "fourgon"
+    c = LBC_KANGOO[var]
+    maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", l.titre, re.I) else 0
+    fort = 1 if (l.kw or 0) >= 62 else 0
+    x = c["b0"] + c["b1"] * (l.annee - 2016) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * maxi + c["b4"] * fort
+    return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {LBC_KANGOO['date']})",
+                      c["n"])
 
 
 COUT_COURROIE = 650   # kit + pompe à eau, Kangoo/Berlingo/Caddy/Trafic : 560 à 820 € en garage
