@@ -219,10 +219,11 @@ VILLES = json.loads((ETUDE / "villes.json").read_text(encoding="utf-8")) if (ETU
 DEPART = (48.926, 2.445)  # Drancy
 
 
-def trajet_depuis_drancy(ville: str) -> dict | None:
-    """Estimation rapide : distance à vol d'oiseau x 1,25 pour la route, 90 km/h de moyenne, pauses comprises."""
+def trajet_depuis_drancy(ville: str, pays: str = "") -> dict | None:
+    """Estimation rapide : distance à vol d'oiseau x 1,25 pour la route, 90 km/h de moyenne, pauses comprises.
+    Une ville homonyme dans un autre pays (Essen en Belgique) est rangée sous « Essen|BE »."""
     from math import asin, cos, radians, sin, sqrt
-    c = VILLES.get(ville)
+    c = VILLES.get(f"{ville}|{pays}") or VILLES.get(ville)
     if not c:
         return None
     la1, lo1, la2, lo2 = map(radians, (*DEPART, *c))
@@ -404,7 +405,7 @@ def main():
         l = ev.listing
         d = ev.to_dict()
         d["ville"] = getattr(l, "ville", "")
-        d["trajet"] = trajet_depuis_drancy(d["ville"])
+        d["trajet"] = trajet_depuis_drancy(d["ville"], l.pays)
         d["photo"] = l.photo or PHOTOS.get((d["ville"], l.prix))
         if not l.url and d["photo"]:
             l.url = lien_annonce_as24(l.titre, d["photo"])

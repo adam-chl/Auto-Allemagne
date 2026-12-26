@@ -39,13 +39,21 @@ RECHERCHES = [
     # ajoutés le 26/12 : Audi A1 et 208 partout, Clio 3 en Belgique seulement (voir CLIO3_BE), utilitaires
     ("audi/a1", VOITURE + "fregfrom=2011&pricefrom=4000&priceto=10000", 2),
     ("peugeot/208", VOITURE + "fregfrom=2013&pricefrom=3000&priceto=8000", 2),
-    ("renault/kangoo", "fregfrom=2011&pricefrom=3500&priceto=10000", 2),
-    ("citroen/berlingo", "fregfrom=2011&pricefrom=3500&priceto=10000", 1),
-    ("peugeot/partner", "fregfrom=2011&pricefrom=3500&priceto=10000", 1),
-    ("volkswagen/caddy", "fregfrom=2011&pricefrom=4000&priceto=10000", 2),
-    ("mercedes-benz/citan", "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
-    ("mercedes-benz/vito", "fregfrom=2010&pricefrom=4500&priceto=10000", 2),
-    ("renault/trafic", "fregfrom=2010&pricefrom=4500&priceto=10000", 1),
+    # utilitaires : tranches de prix pour ne pas s'arrêter aux moins chers (Kangoo : plus de 380 annonces)
+    ("renault/kangoo", "fregfrom=2011&pricefrom=3000&priceto=5000", 3),
+    ("renault/kangoo", "fregfrom=2011&pricefrom=5000&priceto=7000", 3),
+    ("renault/kangoo", "fregfrom=2011&pricefrom=7000&priceto=10000", 2),
+    ("citroen/berlingo", "fregfrom=2011&pricefrom=3500&priceto=6000", 1),
+    ("citroen/berlingo", "fregfrom=2011&pricefrom=6000&priceto=10000", 1),
+    ("peugeot/partner", "fregfrom=2011&pricefrom=3500&priceto=6000", 1),
+    ("peugeot/partner", "fregfrom=2011&pricefrom=6000&priceto=10000", 1),
+    ("volkswagen/caddy", "fregfrom=2011&pricefrom=4000&priceto=6500", 2),
+    ("volkswagen/caddy", "fregfrom=2011&pricefrom=6500&priceto=10000", 2),
+    ("mercedes-benz/citan", "fregfrom=2013&pricefrom=4000&priceto=10000", 2),
+    ("mercedes-benz/vito", "fregfrom=2010&pricefrom=4500&priceto=7500", 2),
+    ("mercedes-benz/vito", "fregfrom=2010&pricefrom=7500&priceto=10000", 2),
+    ("renault/trafic", "fregfrom=2010&pricefrom=4500&priceto=7500", 1),
+    ("renault/trafic", "fregfrom=2010&pricefrom=7500&priceto=10000", 1),
 ]
 RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=5000"]
 
@@ -156,10 +164,26 @@ def a_verifier() -> list[str]:
     return [d["url"] for d in e["importables"] if d.get("lien_direct") and not d.get("abimee") and d.get("id") not in verifs]
 
 
+CADRES = {"D": (47.2, 55.1, 5.8, 15.1), "NL": (50.7, 53.6, 3.3, 7.3), "B": (49.4, 51.6, 2.5, 6.5)}
+PAYS_LONG = {"D": "DE", "NL": "NL", "B": "BE"}
+
+
 def villes_manquantes() -> list[str]:
+    """Villes sans coordonnées, ou dont les coordonnées tombent hors du pays de l'annonce (homonyme dans un
+    autre pays) : il faut alors ajouter « Ville|BE » (ou |DE, |NL) dans villes.json."""
     connues = json.loads((ETUDE / "villes.json").read_text(encoding="utf-8"))
+    out = set()
     with open(ETUDE / "etranger.csv", encoding="utf-8") as f:
-        return sorted({r[7] for r in csv.reader(f, delimiter=";") if len(r) > 7 and r[7] not in connues})
+        for r in csv.reader(f, delimiter=";"):
+            if len(r) <= 8:
+                continue
+            c = connues.get(f"{r[7]}|{PAYS_LONG.get(r[8], r[8])}") or connues.get(r[7])
+            a, b, g, d = CADRES.get(r[8], (-90, 90, -180, 180))
+            if not c:
+                out.add(r[7])
+            elif not (a <= c[0] <= b and g <= c[1] <= d):
+                out.add(f"{r[7]}|{PAYS_LONG.get(r[8], r[8])} (coordonnées hors du pays)")
+    return sorted(out)
 
 
 if __name__ == "__main__":
