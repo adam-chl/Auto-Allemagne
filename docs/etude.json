@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T19:30+00:00",
+ "date": "2026-12-27T19:44+00:00",
  "methode": [
   "957 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
@@ -14007,7 +14007,7 @@
    },
    "frais_total": 922,
    "marge": 3698,
-   "note": 6.2,
+   "note": 3.2,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -14025,10 +14025,12 @@
    "lien_direct": true,
    "id": "ce040355-6c98-4f1c-a030-354c6c308970",
    "premiere_vue": "2026-12-26T16:27+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
    "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "🔧 Endommagée : déjà vendu (signalé par Adam le 27/12). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
