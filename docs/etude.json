@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T19:44+00:00",
+ "date": "2026-12-27T19:45+00:00",
  "methode": [
   "957 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
@@ -13968,81 +13968,6 @@
    ],
    "verifiee": false,
    "mediane_etranger": 9544,
-   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Renault Kangoo 1.5 Blue dCi Confort (EU6d-TEMP)",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-1-5-blue-dci-ce040355-6c98-4f1c-a030-354c6c308970",
-   "prix": 5950,
-   "km": 83000,
-   "annee": 2020,
-   "kw": 70,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Renault Kangoo 1.5 Blue dCi Confort (EU6d-TEMP) · Kapelle-op-den-Bos · version vue sur les photos : fourgon · version vue sur les photos : maxi",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/ce040355-6c98-4f1c-a030-354c6c308970_d7bc9ec8-33d9-453a-b10c-8183d67058ef.jpg/250x188.webp",
-   "cle": "47d5f421405264cc",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "faire contrôler injecteurs ; courroie tous les 120 000 km",
-   "prix_fr_estime": 11130,
-   "methode_prix": "formule leboncoin (268 annonces de particuliers, 26 décembre 2026)",
-   "revente": 10570,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 359,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 922,
-   "marge": 3698,
-   "note": 3.2,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Kapelle-op-den-Bos",
-   "trajet": {
-    "km": 340,
-    "heures": 3.8,
-    "texte": "≈ 3 h 47 (340 km)"
-   },
-   "lien_direct": true,
-   "id": "ce040355-6c98-4f1c-a030-354c6c308970",
-   "premiere_vue": "2026-12-26T16:27+00:00",
-   "abimee": true,
-   "types_probleme": [
-    "endommagee"
-   ],
-   "analyse": [
-    "🔧 Endommagée : déjà vendu (signalé par Adam le 27/12). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
-    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
-    "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV.",
-    "Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin (année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
-   ],
-   "utilitaire": true,
-   "verifiee": true,
-   "mediane_etranger": 6999,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
