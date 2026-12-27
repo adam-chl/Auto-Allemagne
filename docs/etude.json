@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T16:57+00:00",
+ "date": "2026-12-27T19:30+00:00",
  "methode": [
   "957 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
@@ -572,7 +572,7 @@
    },
    "frais_total": 922,
    "marge": 3569,
-   "note": 8.2,
+   "note": 5.2,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -590,10 +590,12 @@
    "lien_direct": true,
    "id": "9ec4571a-36ee-4f2f-93c7-2b1fdb3f7ef1",
    "premiere_vue": "2026-12-26T16:27+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
    "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "🔧 Endommagée : à éviter (Adam, 27/12) : le vendeur refuse le contrôle technique, pas de Car-Pass, arrière droit enfoncé ; vendeur lié au garage KostyaCars (Ledegem). Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
