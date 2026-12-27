@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T20:33+00:00",
+ "date": "2026-12-27T20:34+00:00",
  "methode": [
   "972 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
@@ -17,8 +17,8 @@
  ],
  "rejets": {
   "marge insuffisante": 338,
-  "moteur à éviter": 158,
-  "plus de 7 h de route": 96,
+  "moteur à éviter": 162,
+  "plus de 7 h de route": 95,
   "abîmée, vendue ou réservée aux pros": 83,
   "pas assez de prix France": 58,
   "moteur non reconnu": 36,
@@ -48,20 +48,6 @@
    "n_ratio": 3
   },
   {
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "n_fr": 15,
-   "n_etr": 12,
-   "prix_fr": 12870,
-   "annee_fr": 2018,
-   "km_fr": 108000,
-   "prix_etr": 7300.0,
-   "annee_etr": 2015.5,
-   "km_etr": 140000.0,
-   "ecart": 40,
-   "n_ratio": 7
-  },
-  {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.6 TDI 75/90/105 ch",
    "n_fr": 5,
@@ -88,6 +74,20 @@
    "km_etr": 149000.0,
    "ecart": 39,
    "n_ratio": 6
+  },
+  {
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "118i B38 136 ch",
+   "n_fr": 15,
+   "n_etr": 8,
+   "prix_fr": 12870,
+   "annee_fr": 2018,
+   "km_fr": 108000,
+   "prix_etr": 7500.0,
+   "annee_etr": 2016.0,
+   "km_etr": 138000.0,
+   "ecart": 39,
+   "n_ratio": 4
   },
   {
    "modele": "Volkswagen Golf 7",
@@ -556,78 +556,6 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "BMW 116 116i Sport Line",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-sport-line-e8e52cb3-07e3-40b8-8e23-5343c23a2b3d",
-   "prix": 7800,
-   "km": 112000,
-   "annee": 2015,
-   "kw": 100,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 116 116i Sport Line · Cochem",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/e8e52cb3-07e3-40b8-8e23-5343c23a2b3d_a109a71c-2678-4c89-b774-d065419614c1.jpg/250x188.webp",
-   "cle": "58ea7300d0542c06",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 13340,
-   "methode_prix": "formule leboncoin (47 annonces de particuliers, 27 décembre 2026)",
-   "revente": 12670,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 0,
-    "Carte grise (7 CV)": 255,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 893,
-   "marge": 3977,
-   "note": 8.2,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Sport Line",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Cochem",
-   "trajet": {
-    "km": 460,
-    "heures": 5.6,
-    "texte": "≈ 5 h 37 (460 km)"
-   },
-   "lien_direct": true,
-   "id": "e8e52cb3-07e3-40b8-8e23-5343c23a2b3d",
-   "premiere_vue": "2026-12-27T16:56+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage faible : 10 000 km par an en moyenne.",
-    "Moteur 118i B38 136 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 11 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Équipements repérés : Finition haute.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7000
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
    "titre": "BMW 116 116i M Sport",
    "url": "https://www.autoscout24.fr/offres/bmw-116-116i-m-sport-f47439a0-ca27-4644-855f-7909edadfe62",
    "prix": 6150,
@@ -906,7 +834,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 7050
+   "mediane_etranger": 7300
   },
   {
    "source": "AutoScout24",
@@ -1117,74 +1045,6 @@
    ],
    "verifiee": false,
    "mediane_etranger": 6500
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "BMW 116 BMW 116i   136 PS   Baujahr 2015   166.000 km   TÜ",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-bmw-116i-136-ps-1338d7c1-c7db-4eff-a25b-aa78cb7c6eb5",
-   "prix": 7000,
-   "km": 166000,
-   "annee": 2015,
-   "kw": 100,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 116 BMW 116i   136 PS   Baujahr 2015   166.000 km   TÜ · Köln",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/1338d7c1-c7db-4eff-a25b-aa78cb7c6eb5_c17a3dd2-c725-423a-bb99-3c82c11fc046.jpg/250x188.webp",
-   "cle": "7a72ca00b96343af",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 11220,
-   "methode_prix": "formule leboncoin (47 annonces de particuliers, 27 décembre 2026)",
-   "revente": 10660,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (7 CV)": 255,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 993,
-   "marge": 2667,
-   "note": 7.3,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Köln",
-   "trajet": {
-    "km": 490,
-    "heures": 5.9,
-    "texte": "≈ 5 h 57 (490 km)"
-   },
-   "lien_direct": true,
-   "id": "1338d7c1-c7db-4eff-a25b-aa78cb7c6eb5",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 118i B38 136 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "verifiee": false,
-   "mediane_etranger": 7000
   },
   {
    "source": "AutoScout24",
@@ -8627,81 +8487,6 @@
    "utilitaire": true,
    "verifiee": false,
    "mediane_etranger": 7500,
-   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "BMW 116 116i Sport Line Tüw Neu 2028 1 Hand",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116i-sport-line-t-539b74fe-b708-4ec8-8739-ba4279bdf648",
-   "prix": 5000,
-   "km": 170000,
-   "annee": 2015,
-   "kw": 100,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "BMW 116 116i Sport Line Tüw Neu 2028 1 Hand · Mannheim",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/539b74fe-b708-4ec8-8739-ba4279bdf648_9744da10-4800-440c-b5f3-d840ad314588.jpg/250x188.webp",
-   "cle": "c1bc446f521b4439",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 11080,
-   "methode_prix": "formule leboncoin (47 annonces de particuliers, 27 décembre 2026)",
-   "revente": 10530,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (7 CV)": 255,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 993,
-   "marge": 4537,
-   "note": 5.5,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [
-    "Première main"
-   ],
-   "drapeaux": [],
-   "finition": "Sport Line",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Mannheim",
-   "trajet": {
-    "km": 550,
-    "heures": 6.6,
-    "texte": "≈ 6 h 37 (550 km)"
-   },
-   "lien_direct": true,
-   "id": "539b74fe-b708-4ec8-8739-ba4279bdf648",
-   "premiere_vue": "2026-12-23T16:45+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : léger dégât à l'arrière droit (à voir sur place, à négocier).",
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 118i B38 136 ch : réputé fiable.",
-    "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Équipements repérés : Finition haute.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7000,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {

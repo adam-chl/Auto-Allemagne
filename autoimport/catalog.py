@@ -111,6 +111,10 @@ class Catalogue:
             a0, a1 = mot["annees"]
             if l.annee and not (a0 <= l.annee <= a1):
                 continue
+            if mot.get("titre_requis") and not re.search(mot["titre_requis"], l.titre, re.I):
+                continue
+            if mot.get("exclure_titre") and re.search(mot["exclure_titre"], l.titre, re.I):
+                continue
             trouves.append(mot)
         if not trouves:
             return None
