@@ -1,7 +1,7 @@
 {
- "date": "2026-12-26T18:42+00:00",
+ "date": "2026-12-27T04:59+00:00",
  "methode": [
-  "896 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 26 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
+  "957 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 5 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
   "Modèles suivis : Polo 5, Clio 4 (et Clio 3 en Belgique seulement), Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Leon 3, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Caddy, Citan, Vito et Trafic/Vivaro.",
   "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
@@ -16,10 +16,10 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 367,
-  "moteur à éviter": 138,
-  "pas assez de prix France": 84,
-  "moteur non reconnu": 33,
+  "marge insuffisante": 403,
+  "moteur à éviter": 156,
+  "pas assez de prix France": 85,
+  "moteur non reconnu": 34,
   "modèle non surveillé": 19,
   "carrosserie ou usage exclu": 17,
   "année 2021 hors génération": 13,
@@ -33,15 +33,15 @@
    "modele": "Volkswagen Polo 5",
    "moteur": "1.6 TDI 75/90/105 ch",
    "n_fr": 5,
-   "n_etr": 8,
+   "n_etr": 9,
    "prix_fr": 5510,
    "annee_fr": 2011,
    "km_fr": 129000,
-   "prix_etr": 3990.0,
-   "annee_etr": 2011.5,
-   "km_etr": 143000.0,
-   "ecart": 41,
-   "n_ratio": 5
+   "prix_etr": 4000,
+   "annee_etr": 2012,
+   "km_etr": 140000,
+   "ecart": 39,
+   "n_ratio": 6
   },
   {
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -72,34 +72,6 @@
    "n_ratio": 4
   },
   {
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.4 TDI 75/90/105 ch",
-   "n_fr": 14,
-   "n_etr": 14,
-   "prix_fr": 7860.0,
-   "annee_fr": 2015.0,
-   "km_fr": 112000.0,
-   "prix_etr": 5000.0,
-   "annee_etr": 2015.5,
-   "km_etr": 152000.0,
-   "ecart": 35,
-   "n_ratio": 12
-  },
-  {
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "n_fr": 25,
-   "n_etr": 9,
-   "prix_fr": 6430,
-   "annee_fr": 2017,
-   "km_fr": 113000,
-   "prix_etr": 3800,
-   "annee_etr": 2017,
-   "km_etr": 126000,
-   "ecart": 34,
-   "n_ratio": 5
-  },
-  {
    "modele": "Volkswagen Golf 7",
    "moteur": "1.4 TSI 122/125/140/150 ch",
    "n_fr": 13,
@@ -114,32 +86,32 @@
    "n_ratio": 6
   },
   {
-   "modele": "Mercedes Vito (W639 / W447)",
-   "moteur": "110/113/116 CDI 2.1 (W639)",
-   "n_fr": 4,
-   "n_etr": 20,
-   "prix_fr": 11050.0,
-   "annee_fr": 2011.5,
-   "km_fr": 178000.0,
-   "prix_etr": 7950.0,
-   "annee_etr": 2012.5,
-   "km_etr": 148000.0,
-   "ecart": 32,
-   "n_ratio": 11
-  },
-  {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.0 MPI 60/75 ch",
    "n_fr": 14,
-   "n_etr": 7,
+   "n_etr": 6,
    "prix_fr": 6420.0,
    "annee_fr": 2016.0,
    "km_fr": 112000.0,
-   "prix_etr": 4200,
-   "annee_etr": 2015,
-   "km_etr": 161000,
+   "prix_etr": 4140.0,
+   "annee_etr": 2015.0,
+   "km_etr": 160000.0,
    "ecart": 31,
-   "n_ratio": 7
+   "n_ratio": 6
+  },
+  {
+   "modele": "Mercedes Vito (W639 / W447)",
+   "moteur": "110/113/116 CDI 2.1 (W639)",
+   "n_fr": 4,
+   "n_etr": 21,
+   "prix_fr": 11050.0,
+   "annee_fr": 2011.5,
+   "km_fr": 178000.0,
+   "prix_etr": 8000,
+   "annee_etr": 2012,
+   "km_etr": 151000,
+   "ecart": 31,
+   "n_ratio": 12
   },
   {
    "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
@@ -153,20 +125,6 @@
    "annee_etr": 2013,
    "km_etr": 140000,
    "ecart": 30,
-   "n_ratio": 8
-  },
-  {
-   "modele": "Renault Clio 4",
-   "moteur": "1.2 16V 75 ch",
-   "n_fr": 4,
-   "n_etr": 11,
-   "prix_fr": 6640.0,
-   "annee_fr": 2015.0,
-   "km_fr": 126000.0,
-   "prix_etr": 3600,
-   "annee_etr": 2013,
-   "km_etr": 127000,
-   "ecart": 29,
    "n_ratio": 8
   },
   {
@@ -196,6 +154,20 @@
    "km_etr": 161000,
    "ecart": 27,
    "n_ratio": 6
+  },
+  {
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 TDI 75/90/105 ch",
+   "n_fr": 14,
+   "n_etr": 20,
+   "prix_fr": 7860.0,
+   "annee_fr": 2015.0,
+   "km_fr": 112000.0,
+   "prix_etr": 5400.0,
+   "annee_etr": 2015.5,
+   "km_etr": 159000.0,
+   "ecart": 26,
+   "n_ratio": 18
   },
   {
    "modele": "Renault Trafic / Opel Vivaro",
@@ -229,15 +201,15 @@
    "modele": "Volkswagen Polo 5",
    "moteur": "1.2 TDI 75 ch",
    "n_fr": 5,
-   "n_etr": 5,
+   "n_etr": 12,
    "prix_fr": 5510,
    "annee_fr": 2011,
    "km_fr": 151000,
-   "prix_etr": 4500,
-   "annee_etr": 2012,
-   "km_etr": 160000,
+   "prix_etr": 4000.0,
+   "annee_etr": 2011.5,
+   "km_etr": 157000.0,
    "ecart": 24,
-   "n_ratio": 5
+   "n_ratio": 12
   },
   {
    "modele": "Audi A3 (8V)",
@@ -257,15 +229,15 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 19,
-   "n_etr": 35,
+   "n_etr": 36,
    "prix_fr": 10480,
    "annee_fr": 2017,
    "km_fr": 120000,
-   "prix_etr": 6990,
-   "annee_etr": 2015,
-   "km_etr": 155000,
+   "prix_etr": 7000.0,
+   "annee_etr": 2015.5,
+   "km_etr": 152000.0,
    "ecart": 23,
-   "n_ratio": 34
+   "n_ratio": 35
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -289,7 +261,7 @@
    "prix_fr": 6960.0,
    "annee_fr": 2018.0,
    "km_fr": 119000.0,
-   "prix_etr": 5800,
+   "prix_etr": 5850,
    "annee_etr": 2016,
    "km_etr": 122000,
    "ecart": 22,
@@ -299,15 +271,29 @@
    "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
    "moteur": "1.6 BlueHDi 75/100/120 ch",
    "n_fr": 8,
-   "n_etr": 12,
+   "n_etr": 13,
    "prix_fr": 8280.0,
    "annee_fr": 2016.0,
    "km_fr": 88000.0,
-   "prix_etr": 6020.0,
-   "annee_etr": 2017.0,
-   "km_etr": 135000.0,
+   "prix_etr": 6000,
+   "annee_etr": 2017,
+   "km_etr": 138000,
    "ecart": 22,
-   "n_ratio": 12
+   "n_ratio": 13
+  },
+  {
+   "modele": "Renault Clio 4",
+   "moteur": "1.2 16V 75 ch",
+   "n_fr": 4,
+   "n_etr": 22,
+   "prix_fr": 6640.0,
+   "annee_fr": 2015.0,
+   "km_fr": 126000.0,
+   "prix_etr": 4370.0,
+   "annee_etr": 2013.0,
+   "km_etr": 138000.0,
+   "ecart": 21,
+   "n_ratio": 19
   },
   {
    "modele": "Volkswagen Caddy 3/4",
@@ -320,8 +306,22 @@
    "prix_etr": 6000,
    "annee_etr": 2013,
    "km_etr": 148000,
-   "ecart": 22,
+   "ecart": 21,
    "n_ratio": 33
+  },
+  {
+   "modele": "Renault Clio 4",
+   "moteur": "0.9 TCe 75/90 ch",
+   "n_fr": 25,
+   "n_etr": 25,
+   "prix_fr": 6430,
+   "annee_fr": 2017,
+   "km_fr": 113000,
+   "prix_etr": 4950,
+   "annee_etr": 2014,
+   "km_etr": 150000,
+   "ecart": 20,
+   "n_ratio": 21
   },
   {
    "modele": "Renault Clio 3",
@@ -355,15 +355,15 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116d B37 116 ch",
    "n_fr": 17,
-   "n_etr": 9,
+   "n_etr": 8,
    "prix_fr": 10570,
    "annee_fr": 2017,
    "km_fr": 142000,
-   "prix_etr": 7450,
-   "annee_etr": 2016,
-   "km_etr": 160000,
-   "ecart": 19,
-   "n_ratio": 9
+   "prix_etr": 7350.0,
+   "annee_etr": 2016.0,
+   "km_etr": 161000.0,
+   "ecart": 18,
+   "n_ratio": 8
   },
   {
    "modele": "Audi A1 (8X)",
@@ -383,15 +383,15 @@
    "modele": "Volkswagen Golf 7",
    "moteur": "1.2 TSI 85/105/110 ch",
    "n_fr": 18,
-   "n_etr": 41,
+   "n_etr": 40,
    "prix_fr": 8260.0,
    "annee_fr": 2014.0,
    "km_fr": 145000.0,
-   "prix_etr": 6000,
-   "annee_etr": 2013,
-   "km_etr": 150000,
-   "ecart": 15,
-   "n_ratio": 39
+   "prix_etr": 6000.0,
+   "annee_etr": 2013.0,
+   "km_etr": 152000.0,
+   "ecart": 16,
+   "n_ratio": 38
   },
   {
    "modele": "Mercedes Citan (W415)",
@@ -403,9 +403,9 @@
    "km_fr": 125000,
    "prix_etr": 5990.0,
    "annee_etr": 2015.0,
-   "km_etr": 142000.0,
-   "ecart": 14,
-   "n_ratio": 31
+   "km_etr": 146000.0,
+   "ecart": 15,
+   "n_ratio": 30
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -437,20 +437,6 @@
   },
   {
    "modele": "Peugeot 208 (1re génération)",
-   "moteur": "1.2 VTi / PureTech 82 ch (atmosphérique)",
-   "n_fr": 8,
-   "n_etr": 17,
-   "prix_fr": 4780.0,
-   "annee_fr": 2017.0,
-   "km_fr": 96000.0,
-   "prix_etr": 3250,
-   "annee_etr": 2014,
-   "km_etr": 141000,
-   "ecart": 12,
-   "n_ratio": 10
-  },
-  {
-   "modele": "Peugeot 208 (1re génération)",
    "moteur": "1.0 VTi 68 ch",
    "n_fr": 3,
    "n_etr": 18,
@@ -462,6 +448,20 @@
    "km_etr": 121000.0,
    "ecart": 10,
    "n_ratio": 18
+  },
+  {
+   "modele": "Peugeot 208 (1re génération)",
+   "moteur": "1.2 VTi / PureTech 82 ch (atmosphérique)",
+   "n_fr": 8,
+   "n_etr": 18,
+   "prix_fr": 4780.0,
+   "annee_fr": 2017.0,
+   "km_fr": 96000.0,
+   "prix_etr": 3280.0,
+   "annee_etr": 2014.0,
+   "km_etr": 137000.0,
+   "ecart": 10,
+   "n_ratio": 11
   },
   {
    "modele": "Renault Clio 4",
@@ -686,76 +686,6 @@
   {
    "source": "AutoScout24",
    "pays": "NL",
-   "titre": "Volkswagen Polo 1.2 TSI Highline",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-2-tsi-highline-ec71a3f7-0556-488f-b4cb-eaf45cf442ba",
-   "prix": 5250,
-   "km": 98000,
-   "annee": 2015,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": "manuelle",
-   "texte": "Volkswagen Polo 1.2 TSI Highline · Bergen op Zoom",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/ec71a3f7-0556-488f-b4cb-eaf45cf442ba_6672b91e-0781-4d19-bc83-a2ef925cc1ee.jpg/250x188.webp",
-   "cle": "23037cd2eb523f1b",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.2 TSI 90/110 ch (EA211 courroie)",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 9490,
-   "methode_prix": "formule leboncoin (104 annonces de particuliers, 26 décembre 2026)",
-   "revente": 9020,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (5 CV)": 186,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 796,
-   "marge": 2974,
-   "note": 7.8,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Highline (≈ Carat FR)",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Bergen op Zoom",
-   "trajet": {
-    "km": 390,
-    "heures": 4.3,
-    "texte": "≈ 4 h 20 (390 km)"
-   },
-   "lien_direct": true,
-   "id": "ec71a3f7-0556-488f-b4cb-eaf45cf442ba",
-   "premiere_vue": "2026-12-26T17:34+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : contrôle NL valable jusqu'au 31/03/2027, mais voiture importée en 2021 et kilométrage non certifié (RDW « Geen oordeel »), nouveau propriétaire depuis le 08/10/2026 et seulement 2 photos : exiger les factures.",
-    "Kilométrage faible : 9 000 km par an en moyenne.",
-    "Moteur 1.2 TSI 90/110 ch (EA211 courroie) : réputé fiable.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Équipements repérés : Finition haute.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
-   ],
-   "verifiee": true,
-   "mediane_etranger": null
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "NL",
    "titre": "Volkswagen Caddy 1.6 TDI L1H1 Trendline",
    "url": "https://www.autoscout24.fr/offres/volkswagen-caddy-1-6-tdi-l1h1-34c5af97-83e9-44e6-9f88-1e42bb08b050",
    "prix": 6740,
@@ -764,7 +694,7 @@
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Volkswagen Caddy 1.6 TDI L1H1 Trendline · Nieuwegein",
+   "texte": "Volkswagen Caddy 1.6 TDI L1H1 Trendline · NIEUWEGEIN",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/34c5af97-83e9-44e6-9f88-1e42bb08b050_e501ac83-5330-4605-bc2c-accfa035915d.jpg/250x188.webp",
@@ -800,7 +730,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Nieuwegein",
+   "ville": "NIEUWEGEIN",
    "trajet": {
     "km": 490,
     "heures": 5.9,
@@ -1251,7 +1181,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6250
+   "mediane_etranger": 6300
   },
   {
    "source": "AutoScout24",
@@ -1326,7 +1256,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6250
+   "mediane_etranger": 6300
   },
   {
    "source": "AutoScout24",
@@ -1471,7 +1401,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 5000
+   "mediane_etranger": 5395
   },
   {
    "source": "AutoScout24",
@@ -1542,7 +1472,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5290
   },
   {
    "source": "AutoScout24",
@@ -1751,14 +1681,14 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 25 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 24 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
     "Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin (année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325
+   "mediane_etranger": 6350
   },
   {
    "source": "AutoScout24",
@@ -1979,7 +1909,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "mobile.de",
@@ -2050,13 +1980,13 @@
     "Kilométrage faible : 6 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 32 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 20 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : GPS.",
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": false,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -2127,7 +2057,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 5000
+   "mediane_etranger": 5395
   },
   {
    "source": "AutoScout24",
@@ -2408,7 +2338,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -2691,7 +2621,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -2844,8 +2774,8 @@
    "annee": 2016,
    "kw": 100,
    "carburant": "essence",
-   "boite": "auto",
-   "texte": "BMW 118 118i Aut. Sport Line · Ludwigshafen am Rhein",
+   "boite": null,
+   "texte": "BMW 118 118i Aut. Sport Line · Mitte (Ludwigshafen am Rhein)",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/a5ceda82-dd1e-446f-be10-1b21b4521fc2_8adced88-4c21-440f-87e2-abc226ee5e63.jpg/250x188.webp",
@@ -2880,10 +2810,9 @@
    "finition": "Sport Line",
    "revente_niveau": "facile",
    "revente_textes": [
-    "Se revend vite en France (forte demande).",
-    "Boîte automatique : très recherchée en France."
+    "Se revend vite en France (forte demande)."
    ],
-   "ville": "Ludwigshafen am Rhein",
+   "ville": "Mitte (Ludwigshafen am Rhein)",
    "trajet": {
     "km": 550,
     "heures": 6.6,
@@ -2901,7 +2830,6 @@
     "Kilométrage normal : 17 000 km par an en moyenne.",
     "Moteur 118i B38 136 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
     "Prix 17 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : Finition haute.",
@@ -2913,19 +2841,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Trafic Kasten L1H1 2,7t MOTORPROBLEM",
-   "url": "https://www.autoscout24.fr/offres/renault-trafic-kasten-l1h1-2-7t-12ce9d28-427d-4ec2-a2a8-fd6c5d34789a",
+   "titre": "Renault Trafic 2,7t MOTORPROBLEM",
+   "url": "https://www.autoscout24.fr/offres/renault-trafic-2-7t-motorproblem-12ce9d28-427d-4ec2-a2a8-fd6c5d34789a",
    "prix": 5500,
    "km": 121050,
    "annee": 2019,
    "kw": 88,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Trafic Kasten L1H1 2,7t MOTORPROBLEM · Koblenz",
+   "texte": "Renault Trafic 2,7t MOTORPROBLEM · Koblenz",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/12ce9d28-427d-4ec2-a2a8-fd6c5d34789a_bbec307f-db31-4b6f-aaad-d8fb187d52c6.jpg/250x188.webp",
-   "cle": "03cb45be878a9602",
+   "cle": "e9b47831625c5fee",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Trafic / Opel Vivaro",
@@ -3171,7 +3099,7 @@
    },
    "frais_total": 890,
    "marge": 1630,
-   "note": 5.9,
+   "note": 2.9,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -3189,9 +3117,12 @@
    "lien_direct": true,
    "id": "f8cc263f-7e4b-4527-af72-68ccf64cc022",
    "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "pro"
+   ],
    "analyse": [
+    "🏢 Réservée aux pros / export : vente seulement aux marchands et professionnels, travaux esthétiques à prévoir. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage faible : 10 000 km par an en moyenne.",
     "Moteur 1.6 TDI 75/90/105 ch : réputé fiable.",
     "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
@@ -3199,7 +3130,7 @@
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 3700
   },
   {
@@ -3357,7 +3288,7 @@
    "kw": 100,
    "carburant": "diesel",
    "boite": "auto",
-   "texte": "Mercedes-Benz Vito 113 CDI 320 / AUTOMAAT / AIRCO · ALBERGEN",
+   "texte": "Mercedes-Benz Vito 113 CDI 320 / AUTOMAAT / AIRCO · Albergen",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/c250173d-ba46-400d-86ba-4d6e80956e33_0a35fc6b-34cb-46a4-a611-902d44ed9679.jpg/250x188.webp",
@@ -3395,7 +3326,7 @@
     "Se revend vite en France (forte demande).",
     "Boîte automatique : très recherchée en France."
    ],
-   "ville": "ALBERGEN",
+   "ville": "Albergen",
    "trajet": {
     "km": 610,
     "heures": 7.3,
@@ -3563,7 +3494,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -3634,7 +3565,7 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -3836,12 +3767,12 @@
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 14 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5290
   },
   {
    "source": "mobile.de",
@@ -3989,7 +3920,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -4001,7 +3932,7 @@
    "annee": 2015,
    "kw": 66,
    "carburant": "diesel",
-   "boite": "manuelle",
+   "boite": null,
    "texte": "Volkswagen Polo 1.4 TDI 90 BMT Trendline · Lierre",
    "vendeur": "particulier",
    "recu_le": "",
@@ -4053,12 +3984,12 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 16 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5500
   },
   {
    "source": "AutoScout24",
@@ -4074,7 +4005,7 @@
    "texte": "Volkswagen Caddy Bestel 1.6 TDI Cruise/Airco/NAP · Vlaardingen",
    "vendeur": "pro",
    "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/ee689e29-2a7c-4383-b449-31d77b230591_7c7b7571-2564-4fb5-8ca2-a633a7f5b64a.jpg/250x188.webp",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/ee689e29-2a7c-4383-b449-31d77b230591_9ffd18be-8179-422e-a871-1d28827888eb.jpg/250x188.webp",
    "cle": "565b9c959cdd98d8",
    "retenue": true,
    "raisons_rejet": [],
@@ -4350,7 +4281,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 5000
+   "mediane_etranger": 5395
   },
   {
    "source": "mobile.de",
@@ -4417,13 +4348,13 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 39 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 29 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : GPS, Clim auto.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 4594
+   "mediane_etranger": 4950
   },
   {
    "source": "AutoScout24",
@@ -4487,12 +4418,12 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 25 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 26 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -4561,7 +4492,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -4636,75 +4567,6 @@
   },
   {
    "source": "AutoScout24",
-   "pays": "NL",
-   "titre": "Volkswagen Polo 1.4 TDI BlueMotion",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-4-tdi-bluemotion-4e2b6092-d829-4acf-84ae-398c502e7d61",
-   "prix": 4000,
-   "km": 166666,
-   "annee": 2015,
-   "kw": 55,
-   "carburant": "diesel",
-   "boite": "manuelle",
-   "texte": "Volkswagen Polo 1.4 TDI BlueMotion · Zeist",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/4e2b6092-d829-4acf-84ae-398c502e7d61_3f0827e5-d755-4e09-ae44-f0554642e1e3.jpg/250x188.webp",
-   "cle": "ff7ebd1e805f2555",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.4 TDI 75/90/105 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 6500,
-   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
-   "revente": 6180,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (4 CV)": 152,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 762,
-   "marge": 1418,
-   "note": 4.7,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Zeist",
-   "trajet": {
-    "km": 500,
-    "heures": 6.1,
-    "texte": "≈ 6 h 03 (500 km)"
-   },
-   "lien_direct": true,
-   "id": "4e2b6092-d829-4acf-84ae-398c502e7d61",
-   "premiere_vue": "2026-12-26T17:34+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : propre sur les photos, compteur à 165 704 km le 01/11/2026, 1 propriétaire et carnet indiqués, aucune description : demander la plaque pour vérifier au RDW.",
-    "Kilométrage normal : 15 000 km par an en moyenne.",
-    "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
-    "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 20 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 4999
-  },
-  {
-   "source": "AutoScout24",
    "pays": "DE",
    "titre": "Renault Kangoo BE BOP Kangoo 1.5 dCi FAP",
    "url": "https://www.autoscout24.fr/offres/renault-kangoo-be-bop-kangoo-1-776965f7-e626-4493-a603-a28b22e62faf",
@@ -4775,7 +4637,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5100
+   "mediane_etranger": 4999
   },
   {
    "source": "AutoScout24",
@@ -4917,11 +4779,12 @@
     "Kilométrage faible : 9 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": null
+   "mediane_etranger": 4850
   },
   {
    "source": "AutoScout24",
@@ -5055,12 +4918,12 @@
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 21 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 4825
   },
   {
    "source": "AutoScout24",
@@ -5205,19 +5068,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Volkswagen Caddy Kasten EcoProfi 1.6 TDI*HU 11/2027*103.000 km*",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-caddy-kasten-ecoprofi-1-6-04a2a19e-4494-4250-9583-ee8533f3adae",
+   "titre": "Volkswagen Caddy Kasten EcoProfi*HU 11/2027*103.000 km*",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-caddy-kasten-ecoprofi-hu-11-04a2a19e-4494-4250-9583-ee8533f3adae",
    "prix": 4950,
    "km": 103000,
    "annee": 2012,
    "kw": 75,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Volkswagen Caddy Kasten EcoProfi 1.6 TDI*HU 11/2027*103.000 km* · Schopfheim",
+   "texte": "Volkswagen Caddy Kasten EcoProfi*HU 11/2027*103.000 km* · Schopfheim",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/04a2a19e-4494-4250-9583-ee8533f3adae_194db5b1-a3a4-44ad-83f9-d67990a6e27a.jpg/250x188.webp",
-   "cle": "00369777c0b9fdca",
+   "cle": "10fed1c5315beb18",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Volkswagen Caddy 3/4",
@@ -5280,19 +5143,19 @@
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT",
-   "url": "https://www.autoscout24.fr/offres/toyota-yaris-yaris-hybrid-1-5i-41a7ddff-14c3-420c-987d-82543a9b18dc",
+   "titre": "Toyota Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT",
+   "url": "https://www.autoscout24.fr/offres/toyota-yaris-hybrid-1-5i-vvt-41a7ddff-14c3-420c-987d-82543a9b18dc",
    "prix": 6700,
    "km": 150000,
    "annee": 2015,
    "kw": 55,
    "carburant": "hybride",
    "boite": null,
-   "texte": "Toyota Yaris Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht",
+   "texte": "Toyota Yaris Hybrid 1.5i VVT-i Lounge ONLY EXPORT · Anderlecht",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/41a7ddff-14c3-420c-987d-82543a9b18dc_6ce1793d-948c-4324-b8df-22e59fcfe84a.jpg/250x188.webp",
-   "cle": "929ecbcf242863bc",
+   "cle": "8ca9e9fec07b165b",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Toyota Yaris 3 Hybride",
@@ -5425,19 +5288,19 @@
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Renault Clio 4 TCe 90 clim GPS",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-4-tce-90-clim-50daf5fb-c6e0-463c-8948-e24bdab284e7",
+   "titre": "Renault Clio IV 900cm3 ess 1er prop clim gps 114000km",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-iv-900cm3-ess-1er-50daf5fb-c6e0-463c-8948-e24bdab284e7",
    "prix": 4490,
    "km": 114000,
    "annee": 2014,
    "kw": 66,
    "carburant": "essence",
-   "boite": "manuelle",
-   "texte": "Renault Clio 4 TCe 90 clim GPS · Mons",
+   "boite": null,
+   "texte": "Renault Clio IV 900cm3 ess 1er prop clim gps 114000km · Mons",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/50daf5fb-c6e0-463c-8948-e24bdab284e7_feacc5e7-2969-4a24-9bd5-aa88742f8e93.jpg/250x188.webp",
-   "cle": "811530cecd3a5ecf",
+   "cle": "b0bd2c700d6c163f",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Clio 4",
@@ -5486,30 +5349,30 @@
     "Kilométrage faible : 10 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 24 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Équipements repérés : GPS.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 4850
   },
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Kangoo Rapid Basis 1.5 dCi",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-basis-1-5-34ed78b4-dce7-4207-9c6a-1fcc556776c3",
+   "titre": "Renault Kangoo Rapid Basis",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-basis-34ed78b4-dce7-4207-9c6a-1fcc556776c3",
    "prix": 4990,
    "km": 122500,
    "annee": 2019,
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Rapid Basis 1.5 dCi · Mörfelden-Walldorf",
+   "texte": "Renault Kangoo Rapid Basis · Mörfelden-Walldorf",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/34ed78b4-dce7-4207-9c6a-1fcc556776c3_3af8b5b9-5868-4c3c-9077-c26d9ab720d0.jpg/250x188.webp",
-   "cle": "c523f130e89a2b01",
+   "cle": "01930beed1b47cd1",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -5567,24 +5430,24 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325
+   "mediane_etranger": 6350
   },
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Volkswagen Polo 1.6 TDI 105 Highline",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-6-tdi-105-c5fc2eaf-6d44-473a-bef6-75c36436ffa9",
+   "titre": "Volkswagen Polo Polo 1.6 CR TDi Highline DPF",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-polo-1-6-cr-c5fc2eaf-6d44-473a-bef6-75c36436ffa9",
    "prix": 4000,
    "km": 129300,
    "annee": 2010,
    "kw": 77,
    "carburant": "diesel",
-   "boite": "manuelle",
-   "texte": "Volkswagen Polo 1.6 TDI 105 Highline · Poperinge",
+   "boite": null,
+   "texte": "Volkswagen Polo Polo 1.6 CR TDi Highline DPF · Poperinge",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/c5fc2eaf-6d44-473a-bef6-75c36436ffa9_bc35adea-7ad4-49b2-9387-a757de315ec3.jpg/250x188.webp",
-   "cle": "d5a424613dce332f",
+   "cle": "c73c38bc4ac1f3fb",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Volkswagen Polo 5",
@@ -5713,7 +5576,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -5861,75 +5724,6 @@
    "utilitaire": true,
    "verifiee": true,
    "mediane_etranger": null
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "BMW 116 116d",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116d-b120c8e3-f18d-4ef8-a021-d02353433b41",
-   "prix": 7450,
-   "km": 144000,
-   "annee": 2017,
-   "kw": 85,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "BMW 116 116d · Herstal",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/b120c8e3-f18d-4ef8-a021-d02353433b41_e28b26a9-8198-41f0-97e0-2abd17eab0b2.jpg/250x188.webp",
-   "cle": "daf698dd0c261331",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "116d B37 116 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 10060,
-   "methode_prix": "marché (17 annonces FR)",
-   "revente": 9560,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 359,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 922,
-   "marge": 1188,
-   "note": 4.9,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Herstal",
-   "trajet": {
-    "km": 370,
-    "heures": 4.1,
-    "texte": "≈ 4 h 07 (370 km)"
-   },
-   "lien_direct": true,
-   "id": "b120c8e3-f18d-4ef8-a021-d02353433b41",
-   "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 16 000 km par an en moyenne.",
-    "Moteur 116d B37 116 ch : réputé fiable.",
-    "Diesel B37 : vérifier le rappel injecteurs et l'entretien du FAP.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7450
   },
   {
    "source": "AutoScout24",
@@ -6222,7 +6016,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -6657,7 +6451,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -6725,7 +6519,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 4200
+   "mediane_etranger": 4145
   },
   {
    "source": "AutoScout24",
@@ -6789,12 +6583,12 @@
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625
+   "mediane_etranger": 4850
   },
   {
    "source": "AutoScout24",
@@ -6936,13 +6730,13 @@
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 25 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : Régulateur.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 3500
+   "mediane_etranger": 3999
   },
   {
    "source": "AutoScout24",
@@ -7015,6 +6809,82 @@
    "utilitaire": true,
    "verifiee": true,
    "mediane_etranger": 5990
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "NL",
+   "titre": "Mercedes-Benz Vito 116 CDI AUT 320 Lang HD",
+   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-116-cdi-aut-930faf7b-94e4-464d-9f88-30ff18009d70",
+   "prix": 8995,
+   "km": 168678,
+   "annee": 2014,
+   "kw": 120,
+   "carburant": "diesel",
+   "boite": "auto",
+   "texte": "Mercedes-Benz Vito 116 CDI AUT 320 Lang HD · OSS",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/930faf7b-94e4-464d-9f88-30ff18009d70_64bb9a42-498c-4b84-9bd2-4dd1c3d2e3b7.jpg/250x188.webp",
+   "cle": "740f5bfc8847a1d8",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Mercedes Vito (W639 / W447)",
+   "moteur": "110/113/116 CDI 2.1 (W639)",
+   "verdict_moteur": "prudence",
+   "note_moteur": "injecteurs (rappel Delphi) et chaîne de distribution à vérifier",
+   "prix_fr_estime": 12870,
+   "methode_prix": "marché (3 annonces FR)",
+   "revente": 10940,
+   "frais": {
+    "Trajet aller": 80,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 50,
+    "COC": 100,
+    "Carte grise (8 CV)": 290,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 900,
+   "marge": 1045,
+   "note": 3.7,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande).",
+    "Boîte automatique : très recherchée en France."
+   ],
+   "ville": "OSS",
+   "trajet": {
+    "km": 480,
+    "heures": 5.8,
+    "texte": "≈ 5 h 50 (480 km)"
+   },
+   "lien_direct": true,
+   "id": "930faf7b-94e4-464d-9f88-30ff18009d70",
+   "premiere_vue": "2026-12-26T13:37+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
+    "Kilométrage normal : 14 000 km par an en moyenne.",
+    "Moteur 110/113/116 CDI 2.1 (W639) : à surveiller (injecteurs (rappel Delphi) et chaîne de distribution à vérifier).",
+    "2.1 CDI : vérifier que le rappel injecteurs Delphi a été fait et écouter la chaîne à froid.",
+    "Boîte automatique : bonus à la revente en France, mais demande la preuve des vidanges de boîte.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Prix France fragile : seulement 3 annonces françaises comparables, revente comptée 10 % plus bas par prudence. Vérifie sur leboncoin avant d'acheter.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
+    "Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des garages. La revente est calculée sur cette base (prix pro France moins 15 %).",
+    "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
+   ],
+   "utilitaire": true,
+   "verifiee": true,
+   "mediane_etranger": 8400
   },
   {
    "source": "AutoScout24",
@@ -7299,7 +7169,7 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 33 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 32 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV.",
@@ -7307,7 +7177,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5100
+   "mediane_etranger": 4999
   },
   {
    "source": "AutoScout24",
@@ -7528,7 +7398,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7900
+   "mediane_etranger": 7950
   },
   {
    "source": "AutoScout24",
@@ -7597,76 +7467,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Renault Clio 0.9 TCe Energy Bose Edition",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-0-9-tce-energy-68f490b0-5ed6-4eb9-bcc4-972947174b04",
-   "prix": 5490,
-   "km": 121000,
-   "annee": 2017,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": "manuelle",
-   "texte": "Renault Clio 0.9 TCe Energy Bose Edition · Grimbergen",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/68f490b0-5ed6-4eb9-bcc4-972947174b04_87a647fd-9992-4140-bb53-8e360be610e1.jpg/250x188.webp",
-   "cle": "a75450e0f0c427e6",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 7680,
-   "methode_prix": "formule leboncoin (76 annonces de particuliers, 26 décembre 2026)",
-   "revente": 7300,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (4 CV)": 290,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 853,
-   "marge": 957,
-   "note": 4.7,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Bose",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Grimbergen",
-   "trajet": {
-    "km": 330,
-    "heures": 3.7,
-    "texte": "≈ 3 h 40 (330 km)"
-   },
-   "lien_direct": true,
-   "id": "68f490b0-5ed6-4eb9-bcc4-972947174b04",
-   "premiere_vue": "2026-12-26T17:34+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
-    "Kilométrage normal : 13 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 19 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 4594
+   "mediane_etranger": 6995
   },
   {
    "source": "mobile.de",
@@ -8096,12 +7897,13 @@
     "🏢 Réservée aux pros / export : vente seulement aux pros ou à l'export. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.2 TDI 75 ch : à surveiller (3 cylindres plus rugueux, vérifier les injecteurs).",
+    "Prix 17 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : GPS.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": null
+   "mediane_etranger": 4790
   },
   {
    "source": "AutoScout24",
@@ -8114,7 +7916,7 @@
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Rapid (ENERGY) dCi 75 Basis · Zellik",
+   "texte": "Renault Kangoo Rapid (ENERGY) dCi 75 Basis · zellik",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/2bca053a-466c-4dfd-85bc-1b282e692f10_f76e6d74-9511-43f0-ac06-21199eaef0aa.jpg/250x188.webp",
@@ -8150,7 +7952,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Zellik",
+   "ville": "zellik",
    "trajet": {
     "km": 320,
     "heures": 3.6,
@@ -8248,19 +8050,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Mercedes-Benz Vito Kasten 109 CDI FWD kompakt 1.HAND HU05.2026",
-   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-kasten-109-cdi-d8ff9c60-29d8-45fd-b858-bc2888c7e0c2",
+   "titre": "Mercedes-Benz Vito Kasten 110 CDI FWD kompakt 1.HAND HU05.2026",
+   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-kasten-110-cdi-d8ff9c60-29d8-45fd-b858-bc2888c7e0c2",
    "prix": 5990,
    "km": 96750,
    "annee": 2015,
    "kw": 65,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Mercedes-Benz Vito Kasten 109 CDI FWD kompakt 1.HAND HU05.2026 · Delitzsch",
+   "texte": "Mercedes-Benz Vito Kasten 110 CDI FWD kompakt 1.HAND HU05.2026 · Delitzsch",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/d8ff9c60-29d8-45fd-b858-bc2888c7e0c2_40b556ba-d03e-43fa-8d91-d576b17bf86c.jpg/250x188.webp",
-   "cle": "3be64c72dba421ce",
+   "cle": "d5804823895bc673",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Mercedes Vito (W639 / W447)",
@@ -8394,7 +8196,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7950
+   "mediane_etranger": 7999
   },
   {
    "source": "AutoScout24",
@@ -8602,15 +8404,16 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage faible : 7 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
-    "Prix 13 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
-   "mediane_etranger": 3500
+   "verifiee": true,
+   "mediane_etranger": 3999
   },
   {
    "source": "AutoScout24",
@@ -8766,7 +8569,7 @@
    "kw": 80,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Rapid Extra · Leidersbach",
+   "texte": "Renault Kangoo Rapid Extra · Leidersbach-Volkersbrunn",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/6dd9a097-210c-4210-826c-5b5fe2e151b0_4755151d-346f-47a4-ac0c-8710b576ca42.jpg/250x188.webp",
@@ -8801,7 +8604,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Leidersbach",
+   "ville": "Leidersbach-Volkersbrunn",
    "trajet": {
     "km": 630,
     "heures": 7.5,
@@ -8893,7 +8696,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 4500
+   "mediane_etranger": 4000
   },
   {
    "source": "AutoScout24",
@@ -9199,7 +9002,7 @@
    "annee": 2018,
    "kw": 54,
    "carburant": "essence",
-   "boite": "manuelle",
+   "boite": null,
    "texte": "Renault Clio 1.2i Limited · Farciennes",
    "vendeur": "particulier",
    "recu_le": "",
@@ -9325,6 +9128,75 @@
    ],
    "verifiee": true,
    "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "BE",
+   "titre": "Renault Clio Clio 1.2i Collection",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-clio-1-2i-collection-31544a9a-01a8-4020-8f70-f5846f9a4079",
+   "prix": 4995,
+   "km": 60000,
+   "annee": 2013,
+   "kw": 55,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Renault Clio Clio 1.2i Collection · Braine-l'Alleud",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/31544a9a-01a8-4020-8f70-f5846f9a4079_953c2b68-8a12-4e14-87f3-0c02abcaeb2f.jpg/250x188.webp",
+   "cle": "46abdb940373a1cf",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Clio 4",
+   "moteur": "1.2 16V 75 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 6880,
+   "methode_prix": "formule leboncoin (76 annonces de particuliers, 26 décembre 2026)",
+   "revente": 6540,
+   "frais": {
+    "Trajet aller": 50,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 33,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 715,
+   "marge": 830,
+   "note": 5.1,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Collection",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Braine-l'Alleud",
+   "trajet": {
+    "km": 300,
+    "heures": 3.3,
+    "texte": "≈ 3 h 20 (300 km)"
+   },
+   "lien_direct": true,
+   "id": "31544a9a-01a8-4020-8f70-f5846f9a4079",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage faible : 5 000 km par an en moyenne.",
+    "Moteur 1.2 16V 75 ch : réputé fiable.",
+    "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
+    "Prix 25 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 3999
   },
   {
    "source": "AutoScout24",
@@ -9897,7 +9769,7 @@
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Renault Kangoo 1.5 diesel dCi courroie changé à 106000 km",
+   "titre": "Renault Kangoo 1.5 diesel dCi nouveau courroie changé à 106000 km",
    "url": "https://www.autoscout24.fr/offres/renault-kangoo-1-5-diesel-dci-273260a8-60ae-4ad8-828d-b693084a8181",
    "prix": 4850,
    "km": 115000,
@@ -9905,11 +9777,11 @@
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo 1.5 diesel dCi courroie changé à 106000 km · Braine l'Alleud",
+   "texte": "Renault Kangoo 1.5 diesel dCi nouveau courroie changé à 106000 km · Braine l'Alleud",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/273260a8-60ae-4ad8-828d-b693084a8181_4ad7aa89-446e-42f7-8272-be86c65751ee.jpg/250x188.webp",
-   "cle": "b9e7959c6fc278fd",
+   "cle": "94dc5aaa4e637b97",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -9966,6 +9838,78 @@
    "utilitaire": true,
    "verifiee": true,
    "mediane_etranger": 5425
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "DE",
+   "titre": "Volkswagen Polo V Allstar BMT/Start-Stop",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-v-allstar-bmt-start-6fc1da08-45f7-4e68-bf2c-89e9752e4635",
+   "prix": 5950,
+   "km": 149901,
+   "annee": 2016,
+   "kw": 66,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Polo V Allstar BMT/Start-Stop · Quedlinburg",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/6fc1da08-45f7-4e68-bf2c-89e9752e4635_dcc799e3-2ec6-4d71-b20b-aaf5e6de708c.jpg/250x188.webp",
+   "cle": "ca49a900066a126f",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 TDI 75/90/105 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 8160,
+   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
+   "revente": 7750,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (4 CV)": 290,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1028,
+   "marge": 772,
+   "note": 4.3,
+   "options": [
+    "Finition haute"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Allstar",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Quedlinburg",
+   "trajet": {
+    "km": 870,
+    "heures": 10.2,
+    "texte": "≈ 10 h 10 (870 km)"
+   },
+   "lien_direct": true,
+   "id": "6fc1da08-45f7-4e68-bf2c-89e9752e4635",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
+    "3 cylindres TDI à courroie : vérifie la facture de distribution.",
+    "Prix 12 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : Finition haute.",
+    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 5290
   },
   {
    "source": "AutoScout24",
@@ -10041,19 +9985,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Citroën Berlingo Business L1 1.6 BlueHDi",
-   "url": "https://www.autoscout24.fr/offres/citro-n-berlingo-business-l1-1-e67a9d32-97df-4a07-b644-73fc0ab55138",
+   "titre": "Citroën Berlingo Business L1",
+   "url": "https://www.autoscout24.fr/offres/citro-n-berlingo-business-l1-e67a9d32-97df-4a07-b644-73fc0ab55138",
    "prix": 4200,
    "km": 151150,
    "annee": 2017,
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Citroën Berlingo Business L1 1.6 BlueHDi · Neckarsulm",
+   "texte": "Citroën Berlingo Business L1 · Neckarsulm",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/e67a9d32-97df-4a07-b644-73fc0ab55138_b4766e1a-09bd-4582-ac63-432dd9b9271e.jpg/250x188.webp",
-   "cle": "052eb2cdef4f8b36",
+   "cle": "4103de1610216e4b",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
@@ -10181,6 +10125,77 @@
    ],
    "verifiee": true,
    "mediane_etranger": 6995
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "NL",
+   "titre": "Volkswagen Polo 1.4-16V Highline",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-4-16v-highline-9e678ae9-8c84-49da-901f-277aa946a1f2",
+   "prix": 3950,
+   "km": 166000,
+   "annee": 2010,
+   "kw": 63,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Volkswagen Polo 1.4-16V Highline · Zoetermeer",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/9e678ae9-8c84-49da-901f-277aa946a1f2_90127260-1419-4266-8112-1bec39ab0f86.jpg/250x188.webp",
+   "cle": "a946b1b1b606ad6b",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 85 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 5740,
+   "methode_prix": "formule leboncoin (104 annonces de particuliers, 26 décembre 2026)",
+   "revente": 5450,
+   "frais": {
+    "Trajet aller": 80,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 50,
+    "COC": 100,
+    "Carte grise (5 CV)": 186,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 796,
+   "marge": 704,
+   "note": 3.5,
+   "options": [
+    "Finition haute"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Highline (≈ Carat FR)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Zoetermeer",
+   "trajet": {
+    "km": 470,
+    "heures": 5.7,
+    "texte": "≈ 5 h 43 (470 km)"
+   },
+   "lien_direct": true,
+   "id": "9e678ae9-8c84-49da-901f-277aa946a1f2",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : quelques rayures signalées, intérieur presque neuf.",
+    "Kilométrage faible : 10 000 km par an en moyenne.",
+    "Moteur 1.4 85 ch : réputé fiable.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Équipements repérés : Finition haute.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 3774
   },
   {
    "source": "AutoScout24",
@@ -10387,6 +10402,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage faible : 10 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
@@ -10396,7 +10412,7 @@
     "Équipements repérés : Boîte auto.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6745
   },
   {
@@ -10470,6 +10486,77 @@
    ],
    "verifiee": false,
    "mediane_etranger": 6000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "DE",
+   "titre": "Volkswagen Polo V Highline BMT/Start-Stop",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-v-highline-bmt-start-8fe598a1-3388-4ec4-b5c6-63fcd8b703f1",
+   "prix": 5900,
+   "km": 126926,
+   "annee": 2014,
+   "kw": 77,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Polo V Highline BMT/Start-Stop · Dreisen",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/8fe598a1-3388-4ec4-b5c6-63fcd8b703f1_457f2c86-ae19-4c4e-8bd5-61736729b9f4.jpg/250x188.webp",
+   "cle": "e7417b6428054454",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.6 TDI 75/90/105 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 7860,
+   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
+   "revente": 7470,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 890,
+   "marge": 680,
+   "note": 4.4,
+   "options": [
+    "Finition haute"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Highline (≈ Carat FR)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Dreisen",
+   "trajet": {
+    "km": 510,
+    "heures": 6.2,
+    "texte": "≈ 6 h 10 (510 km)"
+   },
+   "lien_direct": true,
+   "id": "8fe598a1-3388-4ec4-b5c6-63fcd8b703f1",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage faible : 11 000 km par an en moyenne.",
+    "Moteur 1.6 TDI 75/90/105 ch : réputé fiable.",
+    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Équipements repérés : Finition haute.",
+    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
+   ],
+   "verifiee": true,
+   "mediane_etranger": null
   },
   {
    "source": "AutoScout24",
@@ -10577,7 +10664,7 @@
    },
    "frais_total": 959,
    "marge": 671,
-   "note": 3.8,
+   "note": 0.8,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -10595,16 +10682,19 @@
    "lien_direct": true,
    "id": "ca4487bb-3015-4572-89cb-9914f3bbca52",
    "premiere_vue": "2026-12-19T00:00+00:00",
-   "abimee": false,
-   "types_probleme": [],
+   "abimee": true,
+   "types_probleme": [
+    "endommagee"
+   ],
    "analyse": [
+    "🔧 Endommagée : annoncée endommagée, le moteur tourne mal. Marge calculée comme si elle était saine : compte les réparations en plus, ou vérifie qu'un particulier peut l'acheter.",
     "Kilométrage faible : 12 000 km par an en moyenne.",
     "Moteur 1.4 TSI 122/125/140/150 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6000
   },
   {
@@ -10665,13 +10755,14 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.6 TDI 75/90/105 ch : réputé fiable.",
     "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": null
   },
   {
@@ -10739,7 +10830,75 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": false,
-   "mediane_etranger": 4200
+   "mediane_etranger": 4145
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "NL",
+   "titre": "Renault Clio 0.9 TCe Night&Day",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-0-9-tce-night-8310f7d6-a3ef-46a8-98ea-010f4fc263c4",
+   "prix": 4950,
+   "km": 117976,
+   "annee": 2014,
+   "kw": 66,
+   "carburant": "essence",
+   "boite": null,
+   "texte": "Renault Clio 0.9 TCe Night&Day · 's-Gravenhage",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/8310f7d6-a3ef-46a8-98ea-010f4fc263c4_80adcb3b-d37e-4e5c-9ea2-e1edbe7ad4b5.jpg/250x188.webp",
+   "cle": "47f7a6c724f9487c",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Clio 4",
+   "moteur": "0.9 TCe 75/90 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 6720,
+   "methode_prix": "formule leboncoin (76 annonces de particuliers, 26 décembre 2026)",
+   "revente": 6380,
+   "frais": {
+    "Trajet aller": 80,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 50,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 762,
+   "marge": 668,
+   "note": 4.2,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Night&Day",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "'s-Gravenhage",
+   "trajet": {
+    "km": 470,
+    "heures": 5.7,
+    "texte": "≈ 5 h 43 (470 km)"
+   },
+   "lien_direct": true,
+   "id": "8310f7d6-a3ef-46a8-98ea-010f4fc263c4",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "Kilométrage faible : 10 000 km par an en moyenne.",
+    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
+    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
+   ],
+   "verifiee": false,
+   "mediane_etranger": 4850
   },
   {
    "source": "AutoScout24",
@@ -10818,7 +10977,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": false,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -10959,7 +11118,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6970
+   "mediane_etranger": 6990
   },
   {
    "source": "AutoScout24",
@@ -11019,87 +11178,15 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.0 MPI 60/75 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
-   "mediane_etranger": 4350
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "NL",
-   "titre": "Mercedes-Benz Vito 116 CDI AUT 320 Lang HD",
-   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-116-cdi-aut-930faf7b-94e4-464d-9f88-30ff18009d70",
-   "prix": 8995,
-   "km": 168678,
-   "annee": 2014,
-   "kw": 120,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Mercedes-Benz Vito 116 CDI AUT 320 Lang HD · Oss",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/930faf7b-94e4-464d-9f88-30ff18009d70_64bb9a42-498c-4b84-9bd2-4dd1c3d2e3b7.jpg/250x188.webp",
-   "cle": "740f5bfc8847a1d8",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Mercedes Vito (W639 / W447)",
-   "moteur": "110/113/116 CDI 2.1 (W639)",
-   "verdict_moteur": "prudence",
-   "note_moteur": "injecteurs (rappel Delphi) et chaîne de distribution à vérifier",
-   "prix_fr_estime": 12870,
-   "methode_prix": "marché (3 annonces FR)",
-   "revente": 10550,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (8 CV)": 290,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 900,
-   "marge": 655,
-   "note": 1.9,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "correcte",
-   "revente_textes": [
-    "Demande correcte en France : compte quelques semaines pour vendre."
-   ],
-   "ville": "Oss",
-   "trajet": {
-    "km": 480,
-    "heures": 5.8,
-    "texte": "≈ 5 h 50 (480 km)"
-   },
-   "lien_direct": true,
-   "id": "930faf7b-94e4-464d-9f88-30ff18009d70",
-   "premiere_vue": "2026-12-26T13:37+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 110/113/116 CDI 2.1 (W639) : à surveiller (injecteurs (rappel Delphi) et chaîne de distribution à vérifier).",
-    "2.1 CDI : vérifier que le rappel injecteurs Delphi a été fait et écouter la chaîne à froid.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Prix France fragile : seulement 3 annonces françaises comparables, revente comptée 10 % plus bas par prudence. Vérifie sur leboncoin avant d'acheter.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
-    "Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des garages. La revente est calculée sur cette base (prix pro France moins 15 %).",
-    "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
-   ],
-   "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 8400
+   "verifiee": true,
+   "mediane_etranger": 4200
   },
   {
    "source": "AutoScout24",
@@ -11161,6 +11248,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.6 TDI 90/105/110/115 ch : réputé fiable.",
     "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si la voiture en approche.",
@@ -11169,7 +11257,7 @@
     "Équipements repérés : Finition haute.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 5950
   },
   {
@@ -11183,7 +11271,7 @@
    "kw": 62,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo 1.5 dCi Confort Hayon/ARklep · Lebbeke",
+   "texte": "Renault Kangoo 1.5 dCi Confort Hayon/ARklep · lebbeke",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/06161acd-f660-4f2c-9205-d085f27a8cf0_90fc9cb5-9e15-4aa2-98ae-fbf4996380e5.jpg/250x188.webp",
@@ -11219,7 +11307,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Lebbeke",
+   "ville": "lebbeke",
    "trajet": {
     "km": 330,
     "heures": 3.7,
@@ -11244,24 +11332,24 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325
+   "mediane_etranger": 6350
   },
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Kangoo Rapid Diesel Extra 1.5 dCi",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-diesel-extra-1-1b88e5f8-dbb2-444b-88ef-09555b1cc2b0",
+   "titre": "Renault Kangoo Rapid Diesel Extra",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-diesel-extra-1b88e5f8-dbb2-444b-88ef-09555b1cc2b0",
    "prix": 3999,
    "km": 130000,
    "annee": 2014,
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Rapid Diesel Extra 1.5 dCi · Wangen",
+   "texte": "Renault Kangoo Rapid Diesel Extra · Wangen",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/1b88e5f8-dbb2-444b-88ef-09555b1cc2b0_efffe687-ef61-4022-b700-3c584c54b2db.jpg/250x188.webp",
-   "cle": "a6f58702acb6877d",
+   "cle": "a5e4422b116bab21",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -11305,11 +11393,12 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 22 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 20 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
@@ -11317,25 +11406,25 @@
     "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
    ],
    "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 5100
+   "verifiee": true,
+   "mediane_etranger": 4999
   },
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Trafic 2.0 dCi KLIMA + AHK 2 t + 1.HAND + LED + 3 SITZE",
-   "url": "https://www.autoscout24.fr/offres/renault-trafic-2-0-dci-klima-c4ae1e5f-e217-43ba-b77a-e713ccd2900e",
+   "titre": "Renault Trafic KLIMA + AHK 2 t + 1.HAND + LED + 3 SITZE",
+   "url": "https://www.autoscout24.fr/offres/renault-trafic-klima-ahk-2-t-c4ae1e5f-e217-43ba-b77a-e713ccd2900e",
    "prix": 7500,
    "km": 140000,
    "annee": 2020,
    "kw": 70,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Trafic 2.0 dCi KLIMA + AHK 2 t + 1.HAND + LED + 3 SITZE · Berlin",
+   "texte": "Renault Trafic KLIMA + AHK 2 t + 1.HAND + LED + 3 SITZE · Berlin",
    "vendeur": "pro",
    "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/c4ae1e5f-e217-43ba-b77a-e713ccd2900e_62c67111-71a4-448d-b817-f75cf8caca46.jpg/250x188.webp",
-   "cle": "0a81919e7d33f581",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/c4ae1e5f-e217-43ba-b77a-e713ccd2900e_32fc2531-cfc1-44b4-abd8-591a3c94cdc0.jpg/250x188.webp",
+   "cle": "f864867ba8d033e1",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Trafic / Opel Vivaro",
@@ -11402,80 +11491,76 @@
   {
    "source": "AutoScout24",
    "pays": "NL",
-   "titre": "Volkswagen Caddy Caddy 1.6 TDI Maxi",
-   "url": "https://www.autoscout24.fr/offres/volkswagen-caddy-caddy-1-6-tdi-4ccfedf0-c590-429c-91b9-5ca3ec3e5b27",
-   "prix": 4950,
-   "km": 149000,
-   "annee": 2012,
-   "kw": 75,
-   "carburant": "diesel",
+   "titre": "Renault Clio 0.9 TCe Expression",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-0-9-tce-expression-8069fff9-e5e0-4cbc-ad64-7f6138dbd1fd",
+   "prix": 3995,
+   "km": 150445,
+   "annee": 2013,
+   "kw": 66,
+   "carburant": "essence",
    "boite": null,
-   "texte": "Volkswagen Caddy Caddy 1.6 TDI Maxi · 's-Gravenhage",
-   "vendeur": "particulier",
+   "texte": "Renault Clio 0.9 TCe Expression · Nuenen",
+   "vendeur": "pro",
    "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/4ccfedf0-c590-429c-91b9-5ca3ec3e5b27_f3e923a3-69e5-43e1-a0f4-a125bab6c3c4.jpg/250x188.webp",
-   "cle": "b809fd119a3a71af",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/8069fff9-e5e0-4cbc-ad64-7f6138dbd1fd_124544c4-b8a3-49ed-8673-0675b44bdb32.jpg/250x188.webp",
+   "cle": "ca9d59fbb7cbe82a",
    "retenue": true,
    "raisons_rejet": [],
-   "modele": "Volkswagen Caddy 3/4",
-   "moteur": "1.6 TDI 75/102 ch",
+   "modele": "Renault Clio 4",
+   "moteur": "0.9 TCe 75/90 ch",
    "verdict_moteur": "ok",
    "note_moteur": "",
-   "prix_fr_estime": 7390,
-   "methode_prix": "marché (7 annonces FR)",
-   "revente": 7020,
+   "prix_fr_estime": 5660,
+   "methode_prix": "formule leboncoin (76 annonces de particuliers, 26 décembre 2026)",
+   "revente": 5380,
    "frais": {
     "Trajet aller": 80,
     "Plaques transit + assurance": 150,
     "Carburant + péages retour": 50,
     "COC": 100,
-    "Carte grise (5 CV)": 186,
+    "Carte grise (4 CV)": 152,
     "Contrôle technique": 80,
     "Préparation": 50,
-    "Imprévus": 100,
-    "Courroie de distribution à prévoir": 650
+    "Imprévus": 100
    },
-   "frais_total": 1446,
-   "marge": 624,
-   "note": 3.8,
+   "frais_total": 762,
+   "marge": 623,
+   "note": 3.7,
    "options": [],
    "positifs": [],
    "drapeaux": [],
-   "finition": null,
+   "finition": "Expression (≈ Zen)",
    "revente_niveau": "facile",
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "'s-Gravenhage",
+   "ville": "Nuenen",
    "trajet": {
-    "km": 470,
-    "heures": 5.7,
-    "texte": "≈ 5 h 43 (470 km)"
+    "km": 450,
+    "heures": 5.5,
+    "texte": "≈ 5 h 30 (450 km)"
    },
    "lien_direct": true,
-   "id": "4ccfedf0-c590-429c-91b9-5ca3ec3e5b27",
-   "premiere_vue": "2026-12-26T13:37+00:00",
+   "id": "8069fff9-e5e0-4cbc-ad64-7f6138dbd1fd",
+   "premiere_vue": "2026-12-19T00:00+00:00",
    "abimee": false,
    "types_probleme": [],
    "analyse": [
-    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
-    "Kilométrage faible : 11 000 km par an en moyenne.",
-    "Moteur 1.6 TDI 75/102 ch : réputé fiable.",
-    "Courroie de distribution à refaire vers 210 000 km ou 10 ans : demande la facture si le Caddy en approche.",
-    "Prix 17 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
-    "Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des garages. La revente est calculée sur cette base (prix pro France moins 15 %)."
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage faible : 12 000 km par an en moyenne.",
+    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
+    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
+    "Prix 19 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
-   "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 5990
+   "verifiee": true,
+   "mediane_etranger": 4950
   },
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Volkswagen Caddy 1.6 CR TDi / 1er PROPRIÉTAIRE",
+   "titre": "Volkswagen Caddy 1.6 CR TDi / 1er PROPRIÉTAIRE / 0492643202",
    "url": "https://www.autoscout24.fr/offres/volkswagen-caddy-1-6-cr-tdi-c953aeb3-4c3a-49a5-8682-3c29cfea2b80",
    "prix": 4750,
    "km": 162000,
@@ -11483,11 +11568,11 @@
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Volkswagen Caddy 1.6 CR TDi / 1er PROPRIÉTAIRE · Colfontaine",
+   "texte": "Volkswagen Caddy 1.6 CR TDi / 1er PROPRIÉTAIRE / 0492643202 · Colfontaine",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/c953aeb3-4c3a-49a5-8682-3c29cfea2b80_2c6a042f-05b3-441f-b730-c0759453b2c1.jpg/250x188.webp",
-   "cle": "5c2f9842387e43c9",
+   "cle": "01f18a69ac0f7d16",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Volkswagen Caddy 3/4",
@@ -11531,6 +11616,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
     "Kilométrage faible : 12 000 km par an en moyenne.",
     "Moteur 1.6 TDI 75/102 ch : réputé fiable.",
@@ -11542,7 +11628,7 @@
     "Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des garages. La revente est calculée sur cette base (prix pro France moins 15 %)."
    ],
    "utilitaire": true,
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 5990
   },
   {
@@ -11698,19 +11784,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Mercedes-Benz Vito 116 (BlueTEC) d lang",
-   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-116-bluetec-d-dd512ba0-2ba4-4b07-8038-b20a3d9a2225",
+   "titre": "Mercedes-Benz Vito (BlueTEC) d lang",
+   "url": "https://www.autoscout24.fr/offres/mercedes-benz-vito-bluetec-d-lang-dd512ba0-2ba4-4b07-8038-b20a3d9a2225",
    "prix": 8999,
    "km": 146928,
    "annee": 2017,
    "kw": 120,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Mercedes-Benz Vito 116 (BlueTEC) d lang · Ludwigsburg",
+   "texte": "Mercedes-Benz Vito (BlueTEC) d lang · Ludwigsburg",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/dd512ba0-2ba4-4b07-8038-b20a3d9a2225_a09de9f2-e717-44b7-8ab8-ceb0c37e477b.jpg/250x188.webp",
-   "cle": "b7b86c2bc0fcacaf",
+   "cle": "229008d139ecf10d",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Mercedes Vito (W639 / W447)",
@@ -11837,7 +11923,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 7450
+   "mediane_etranger": 7350
   },
   {
    "source": "AutoScout24",
@@ -11906,7 +11992,75 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 4999
+   "mediane_etranger": 5500
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "NL",
+   "titre": "Volkswagen Polo Polo 1.2 TDI Trendline",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-polo-1-2-tdi-6c037d0e-b36b-4ca4-9c2e-1e16977ca713",
+   "prix": 3700,
+   "km": 160000,
+   "annee": 2011,
+   "kw": 55,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Polo Polo 1.2 TDI Trendline · Heerlen",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/6c037d0e-b36b-4ca4-9c2e-1e16977ca713_3a24295f-8462-43db-8273-170ee0c7febe.jpg/250x188.webp",
+   "cle": "45a2ffd5f2996355",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.2 TDI 75 ch",
+   "verdict_moteur": "prudence",
+   "note_moteur": "3 cylindres plus rugueux, vérifier les injecteurs",
+   "prix_fr_estime": 5350,
+   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
+   "revente": 5080,
+   "frais": {
+    "Trajet aller": 80,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 50,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 762,
+   "marge": 618,
+   "note": 2.9,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Trendline",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Heerlen",
+   "trajet": {
+    "km": 420,
+    "heures": 5.2,
+    "texte": "≈ 5 h 10 (420 km)"
+   },
+   "lien_direct": true,
+   "id": "6c037d0e-b36b-4ca4-9c2e-1e16977ca713",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage faible : 11 000 km par an en moyenne.",
+    "Moteur 1.2 TDI 75 ch : à surveiller (3 cylindres plus rugueux, vérifier les injecteurs).",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 4000
   },
   {
    "source": "AutoScout24",
@@ -11967,6 +12121,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Version 5 places (combi / ludospace) : comparée seulement aux versions passagers en France.",
     "Kilométrage faible : 12 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
@@ -11979,8 +12134,8 @@
     "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
    ],
    "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 4840
+   "verifiee": true,
+   "mediane_etranger": 4780
   },
   {
    "source": "AutoScout24",
@@ -11993,7 +12148,7 @@
    "kw": 84,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Mercedes-Benz Vito VITO 111CDI**LANG**VERGLAST=3xSITZ=6xGANG=1HD=E6 · Vierkirchen",
+   "texte": "Mercedes-Benz Vito VITO 111CDI**LANG**VERGLAST=3xSITZ=6xGANG=1HD=E6 · Vierkirchen bei München",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/da337cf4-72bb-4836-bffb-76b22428ce99_05b79caa-07fd-4f86-8da8-02b1345954ff.jpg/250x188.webp",
@@ -12028,7 +12183,7 @@
    "revente_textes": [
     "Demande correcte en France : compte quelques semaines pour vendre."
    ],
-   "ville": "Vierkirchen",
+   "ville": "Vierkirchen bei München",
    "trajet": {
     "km": 830,
     "heures": 9.7,
@@ -12129,7 +12284,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6250
+   "mediane_etranger": 6300
   },
   {
    "source": "AutoScout24",
@@ -12168,7 +12323,7 @@
    },
    "frais_total": 890,
    "marge": 610,
-   "note": 3.7,
+   "note": 3.2,
    "options": [],
    "positifs": [],
    "drapeaux": [],
@@ -12189,14 +12344,16 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "⚠️ Lu dans l'annonce : petite éraflure à l'arrière droit et 3 petites bosses sur le toit.",
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
+    "Prix 23 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
-   "mediane_etranger": null
+   "verifiee": true,
+   "mediane_etranger": 4650
   },
   {
    "source": "AutoScout24",
@@ -12257,6 +12414,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Version 5 places (combi / ludospace) : comparée seulement aux versions passagers en France.",
     "Kilométrage faible : 9 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
@@ -12268,8 +12426,8 @@
     "Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin (année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
    ],
    "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 4840
+   "verifiee": true,
+   "mediane_etranger": 4780
   },
   {
    "source": "AutoScout24",
@@ -12340,7 +12498,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 5000
+   "mediane_etranger": 5395
   },
   {
    "source": "AutoScout24",
@@ -12402,6 +12560,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur A 180 122 ch : réputé fiable.",
     "Essence M270 : vérifier thermostat et circuit de refroidissement.",
@@ -12410,8 +12569,81 @@
     "Équipements repérés : GPS.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 7999
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "DE",
+   "titre": "Renault Kangoo Rapid Extra/KLIMA/EURO 6",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-extra-klima-euro-d251add3-f233-459a-8026-8b6e300dec5d",
+   "prix": 6499,
+   "km": 82154,
+   "annee": 2018,
+   "kw": 55,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Renault Kangoo Rapid Extra/KLIMA/EURO 6 · Breitenbach",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/d251add3-f233-459a-8026-8b6e300dec5d_39b85270-2702-41b5-9941-64463ef8750c.jpg/250x188.webp",
+   "cle": "c84e4499f76cd934",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
+   "moteur": "1.5 dCi 75/90/110 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "faire contrôler injecteurs ; courroie tous les 120 000 km",
+   "prix_fr_estime": 8610,
+   "methode_prix": "formule leboncoin (268 annonces de particuliers, 26 décembre 2026)",
+   "revente": 8180,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (5 CV)": 359,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 1097,
+   "marge": 584,
+   "note": 4.3,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Breitenbach",
+   "trajet": {
+    "km": 710,
+    "heures": 8.4,
+    "texte": "≈ 8 h 23 (710 km)"
+   },
+   "lien_direct": true,
+   "id": "d251add3-f233-459a-8026-8b6e300dec5d",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
+    "Kilométrage faible : 10 000 km par an en moyenne.",
+    "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
+    "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
+    "Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin (année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020).",
+    "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
+   ],
+   "utilitaire": true,
+   "verifiee": true,
+   "mediane_etranger": 6300
   },
   {
    "source": "AutoScout24",
@@ -12477,7 +12709,7 @@
     "Kilométrage normal : 14 000 km par an en moyenne.",
     "Moteur 1.6 BlueHDi 75/100/120 ch : réputé fiable.",
     "1.6 BlueHDi : sain. Vérifier l'AdBlue (à partir de 2016) et le FAP.",
-    "Prix 21 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 20 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV.",
@@ -12485,7 +12717,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6044
+   "mediane_etranger": 6022
   },
   {
    "source": "AutoScout24",
@@ -12545,6 +12777,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 19 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "Faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
@@ -12552,25 +12785,25 @@
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6725
   },
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Kangoo Rapid Maxi Extra 1.5 dCi",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-maxi-extra-1-33e55279-f18e-4549-898a-1a52c0ef9074",
+   "titre": "Renault Kangoo Rapid Maxi Extra",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-rapid-maxi-extra-33e55279-f18e-4549-898a-1a52c0ef9074",
    "prix": 4690,
    "km": 131000,
    "annee": 2014,
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Rapid Maxi Extra 1.5 dCi · Buxtehude",
+   "texte": "Renault Kangoo Rapid Maxi Extra · Buxtehude",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/33e55279-f18e-4549-898a-1a52c0ef9074_f4292cc8-1ba7-496a-8937-686f119141b5.jpg/250x188.webp",
-   "cle": "6bc353ac69b25da5",
+   "cle": "9ee97c0ab6e6337b",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -12614,6 +12847,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
@@ -12626,8 +12860,8 @@
     "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
    ],
    "utilitaire": true,
-   "verifiee": false,
-   "mediane_etranger": 5100
+   "verifiee": true,
+   "mediane_etranger": 4999
   },
   {
    "source": "AutoScout24",
@@ -12772,7 +13006,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -12832,31 +13066,172 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 7140
   },
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Renault Clio III 1.2i Expression",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-iii-1-2i-expression-2384ab4d-9ad1-480f-a57d-f931acce909e",
+   "titre": "Volkswagen Polo 1.2 TDI 75 CR FAP Confortline Business",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-2-tdi-75-c99e745a-a08b-43a9-b2ef-ddb9cc605f87",
+   "prix": 3900,
+   "km": 155000,
+   "annee": 2011,
+   "kw": 55,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Polo 1.2 TDI 75 CR FAP Confortline Business · Verviers",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/c99e745a-a08b-43a9-b2ef-ddb9cc605f87_7ac4ea5b-1574-4973-bda5-6aa87329285b.jpg/250x188.webp",
+   "cle": "1746d8f8c9014665",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.2 TDI 75 ch",
+   "verdict_moteur": "prudence",
+   "note_moteur": "3 cylindres plus rugueux, vérifier les injecteurs",
+   "prix_fr_estime": 5440,
+   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
+   "revente": 5170,
+   "frais": {
+    "Trajet aller": 50,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 33,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 715,
+   "marge": 555,
+   "note": 2.9,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Confortline",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Verviers",
+   "trajet": {
+    "km": 380,
+    "heures": 4.2,
+    "texte": "≈ 4 h 13 (380 km)"
+   },
+   "lien_direct": true,
+   "id": "c99e745a-a08b-43a9-b2ef-ddb9cc605f87",
+   "premiere_vue": "2026-12-27T04:58+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
+    "Kilométrage faible : 10 000 km par an en moyenne.",
+    "Moteur 1.2 TDI 75 ch : à surveiller (3 cylindres plus rugueux, vérifier les injecteurs).",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 4000
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "DE",
+   "titre": "Volkswagen Polo 1.4 TDI (Blue Motion Technology) Highline",
+   "url": "https://www.autoscout24.fr/offres/volkswagen-polo-1-4-tdi-blue-e2afd6bc-dcc4-414e-bdf2-afc86509a66e",
+   "prix": 5700,
+   "km": 160000,
+   "annee": 2015,
+   "kw": 77,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Volkswagen Polo 1.4 TDI (Blue Motion Technology) Highline · Daleiden",
+   "vendeur": "particulier",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/e2afd6bc-dcc4-414e-bdf2-afc86509a66e_1c60c769-7745-4fcf-b8a5-f7944db17108.jpg/250x188.webp",
+   "cle": "f8e468e42146b67a",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 TDI 75/90/105 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "",
+   "prix_fr_estime": 7500,
+   "methode_prix": "formule leboncoin (125 annonces de particuliers, 26 décembre 2026)",
+   "revente": 7120,
+   "frais": {
+    "Trajet aller": 120,
+    "Plaques transit + assurance": 200,
+    "Carburant + péages retour": 88,
+    "COC": 100,
+    "Carte grise (4 CV)": 152,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100
+   },
+   "frais_total": 890,
+   "marge": 530,
+   "note": 3.3,
+   "options": [
+    "Finition haute"
+   ],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": "Highline (≈ Carat FR)",
+   "revente_niveau": "facile",
+   "revente_textes": [
+    "Se revend vite en France (forte demande)."
+   ],
+   "ville": "Daleiden",
+   "trajet": {
+    "km": 370,
+    "heures": 4.1,
+    "texte": "≈ 4 h 07 (370 km)"
+   },
+   "lien_direct": true,
+   "id": "e2afd6bc-dcc4-414e-bdf2-afc86509a66e",
+   "premiere_vue": "2026-12-19T00:00+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : légères rayures à l'avant gauche, rapport de dommage de 2017 : demander ce qui a été réparé.",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
+    "3 cylindres TDI à courroie : vérifie la facture de distribution.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Équipements repérés : Finition haute.",
+    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
+   ],
+   "verifiee": true,
+   "mediane_etranger": 5500
+  },
+  {
+   "source": "AutoScout24",
+   "pays": "BE",
+   "titre": "Renault Clio 1.2i Expression",
+   "url": "https://www.autoscout24.fr/offres/renault-clio-1-2i-expression-2384ab4d-9ad1-480f-a57d-f931acce909e",
    "prix": 2200,
    "km": 145000,
    "annee": 2010,
    "kw": 55,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio III 1.2i Expression · Molenbeek-Saint-Jean",
+   "texte": "Renault Clio 1.2i Expression · Molenbeek-Saint-Jean",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/2384ab4d-9ad1-480f-a57d-f931acce909e_5251a6c8-9d94-45bf-9d79-522cf02c56d2.jpg/250x188.webp",
-   "cle": "e989fadb2ccfd97c",
+   "cle": "74a6634f85a78daf",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Clio 3",
@@ -12899,13 +13274,14 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage faible : 9 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Prix 23 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 2875
   },
   {
@@ -12977,7 +13353,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -13037,13 +13413,14 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 1.4 TFSI 122/125/140/150 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 7140
   },
   {
@@ -13113,7 +13490,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6990
+   "mediane_etranger": 6995
   },
   {
    "source": "AutoScout24",
@@ -13187,7 +13564,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6022
+   "mediane_etranger": 6000
   },
   {
    "source": "AutoScout24",
@@ -13780,30 +14157,30 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 45 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 35 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV."
    ],
    "verifiee": true,
-   "mediane_etranger": 5450,
+   "mediane_etranger": 4574,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
-   "url": "https://www.autoscout24.fr/offres/toyota-yaris-hybrid-only-export-africa-f71cbf20-e227-4416-9f8c-580f7780d751",
+   "titre": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat",
+   "url": "https://www.autoscout24.fr/offres/toyota-yaris-only-export-africa-non-f71cbf20-e227-4416-9f8c-580f7780d751",
    "prix": 6250,
    "km": 82920,
    "annee": 2016,
    "kw": 55,
    "carburant": "hybride",
    "boite": "auto",
-   "texte": "Toyota Yaris Hybrid (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
+   "texte": "Toyota Yaris (Only Export Africa Non Europe!) Hybrid 1.5i Essence Automaat · Dendermonde",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/f71cbf20-e227-4416-9f8c-580f7780d751_f79859cc-e65c-49f4-8f75-50ab763e74fe.jpg/250x188.webp",
-   "cle": "fe933a0936faa1da",
+   "cle": "80a0c4d5a56902cd",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Toyota Yaris 3 Hybride",
@@ -14081,7 +14458,7 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 110/113/116 CDI 2.1 (W639) : à surveiller (injecteurs (rappel Delphi) et chaîne de distribution à vérifier).",
     "2.1 CDI : vérifier que le rappel injecteurs Delphi a été fait et écouter la chaîne à froid.",
-    "Prix 30 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 31 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Prix France fragile : seulement 3 annonces françaises comparables, revente comptée 10 % plus bas par prudence. Vérifie sur leboncoin avant d'acheter.",
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
@@ -14089,7 +14466,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7900,
+   "mediane_etranger": 7950,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -14472,7 +14849,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6990,
+   "mediane_etranger": 6995,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -14546,7 +14923,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7950,
+   "mediane_etranger": 7999,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -14612,7 +14989,7 @@
     "Kilométrage faible : 9 000 km par an en moyenne.",
     "Moteur 110/113/116 CDI 2.1 (W639) : à surveiller (injecteurs (rappel Delphi) et chaîne de distribution à vérifier).",
     "2.1 CDI : vérifier que le rappel injecteurs Delphi a été fait et écouter la chaîne à froid.",
-    "Prix 30 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 31 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Prix France fragile : seulement 3 annonces françaises comparables, revente comptée 10 % plus bas par prudence. Vérifie sur leboncoin avant d'acheter.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
@@ -14620,7 +14997,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7900,
+   "mediane_etranger": 7950,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -14836,12 +15213,12 @@
     "Kilométrage normal : 16 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix 32 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 19 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 5450,
+   "mediane_etranger": 4574,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15133,13 +15510,13 @@
     "Kilométrage normal : 15 000 km par an en moyenne.",
     "Moteur 1.4 TDI 75/90/105 ch : réputé fiable.",
     "3 cylindres TDI à courroie : vérifie la facture de distribution.",
-    "Prix 21 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 28 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Équipements repérés : Clim auto.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 4999,
+   "mediane_etranger": 5500,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15213,7 +15590,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 3450,
+   "mediane_etranger": 3524,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15280,12 +15657,12 @@
     "Kilométrage faible : 6 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 3500,
+   "mediane_etranger": 3999,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15428,12 +15805,12 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
     "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 34 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 3625,
+   "mediane_etranger": 4850,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15498,12 +15875,12 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
-    "Prix 20 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 30 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 3500,
+   "mediane_etranger": 3999,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15589,7 +15966,7 @@
    "kw": 54,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel, documenta-Stadt",
+   "texte": "Renault Clio 1.2 16V 75 Dynamique · Kassel",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/cee82d89-f4fd-47f9-bc1b-7ed092a024c0_0de90f95-57c8-4299-bfe9-a4d2066ff4fc.jpg/250x188.webp",
@@ -15624,7 +16001,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Kassel, documenta-Stadt",
+   "ville": "Kassel",
    "trajet": {
     "km": 710,
     "heures": 8.4,
@@ -15642,11 +16019,12 @@
     "Kilométrage faible : 12 000 km par an en moyenne.",
     "Moteur 1.2 16V 75 ch : réputé fiable.",
     "Moteur simple et robuste, distribution par courroie tous les 120 000 km.",
+    "Prix 35 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": null,
+   "mediane_etranger": 4650,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15713,7 +16091,7 @@
     "Kilométrage faible : 9 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 24 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 23 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
@@ -15721,7 +16099,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 4840,
+   "mediane_etranger": 4780,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15785,12 +16163,12 @@
     "Relevé mobile.de : SANS CLIM (enlever environ 500 € à la revente), 3 portes, TÜV 08/2027, 2e main depuis 12 ans, sans accident. Texte lu, photos pas regardées",
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.4 85 ch : réputé fiable.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Prix 16 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 3450,
+   "mediane_etranger": 3524,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
   },
   {
@@ -15868,7 +16246,7 @@
   {
    "source": "AutoScout24",
    "pays": "NL",
-   "titre": "Renault Kangoo Express 1.5 dCi 75 Express Comfort Elek-Pakket",
+   "titre": "Renault Kangoo Express 1.5 dCi 75 Express Comfort Elek-Pakket Sch",
    "url": "https://www.autoscout24.fr/offres/renault-kangoo-express-1-5-dci-25251c25-55ba-4c03-9b2d-b01977fab11b",
    "prix": 3399,
    "km": 126367,
@@ -15876,11 +16254,11 @@
    "kw": 55,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo Express 1.5 dCi 75 Express Comfort Elek-Pakket · Den Bosch",
+   "texte": "Renault Kangoo Express 1.5 dCi 75 Express Comfort Elek-Pakket Sch · AL DEN BOSCH",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/25251c25-55ba-4c03-9b2d-b01977fab11b_9268d42d-5a0e-452a-8712-935df46c6b58.jpg/250x188.webp",
-   "cle": "4a8948a28843f752",
+   "cle": "524ff45e9a6f5590",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -15912,7 +16290,7 @@
    "revente_textes": [
     "Se revend vite en France (forte demande)."
    ],
-   "ville": "Den Bosch",
+   "ville": "AL DEN BOSCH",
    "trajet": {
     "km": 460,
     "heures": 5.6,
@@ -16019,19 +16397,19 @@
   {
    "source": "AutoScout24",
    "pays": "BE",
-   "titre": "Renault Kangoo 1.5 dCi",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-1-5-dci-616c85df-4770-4830-abd6-dd94b2c9d1d0",
+   "titre": "Renault Kangoo",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-616c85df-4770-4830-abd6-dd94b2c9d1d0",
    "prix": 3300,
    "km": 162000,
    "annee": 2016,
    "kw": 66,
    "carburant": "diesel",
    "boite": null,
-   "texte": "Renault Kangoo 1.5 dCi · Charleroi",
+   "texte": "Renault Kangoo · Charleroi",
    "vendeur": "particulier",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/616c85df-4770-4830-abd6-dd94b2c9d1d0_8119a6bc-2087-46d3-aa35-e36c6d9a18b0.jpg/250x188.webp",
-   "cle": "a43b00052b3cef92",
+   "cle": "589c21aeaf9d7682",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
@@ -16176,19 +16554,19 @@
   {
    "source": "AutoScout24",
    "pays": "DE",
-   "titre": "Renault Kangoo Authentique 1.6. Tüv 11/2027 *. 5. Sitze",
-   "url": "https://www.autoscout24.fr/offres/renault-kangoo-authentique-1-6-t-382fd21a-b367-4f2d-977c-4826a41b4861",
+   "titre": "Renault Kangoo Authentique. Tüv 11/2027 . 5. Sitze",
+   "url": "https://www.autoscout24.fr/offres/renault-kangoo-authentique-t-v-11-382fd21a-b367-4f2d-977c-4826a41b4861",
    "prix": 3999,
    "km": 170000,
    "annee": 2012,
    "kw": 78,
    "carburant": "essence",
    "boite": null,
-   "texte": "Renault Kangoo Authentique 1.6. Tüv 11/2027 *. 5. Sitze · Köln",
+   "texte": "Renault Kangoo Authentique. Tüv 11/2027 . 5. Sitze · Köln",
    "vendeur": "pro",
    "recu_le": "",
    "photo": "https://prod.pictures.autoscout24.net/listing-images/382fd21a-b367-4f2d-977c-4826a41b4861_50e9e314-712f-4ffc-af84-8808d0b6c4bb.jpg/250x188.webp",
-   "cle": "ac2d13ba20e6f84c",
+   "cle": "7248cffb96a46bdb",
    "retenue": true,
    "raisons_rejet": [],
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
