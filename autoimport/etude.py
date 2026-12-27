@@ -169,6 +169,7 @@ PHOTOS = _charger_photos()
 
 
 VERSIONS: dict[str, list[str]] = {}
+DOUTES: set[str] = set()   # [A_CONFIRMER] : annonce douteuse, rangée en fin de liste avec une alerte
 MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi", "COURROIE": "courroie changée"}
 
 
@@ -186,10 +187,12 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 if m:
                     ttc[i.strip()] = int(m.group(1))
                 # Version vue sur les photos : [FOURGON], [PASSAGERS], [MAXI]
+                if "[A_CONFIRMER]" in raison:
+                    DOUTES.add(i.strip())
                 v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI|COURROIE)\]", raison)
                 if v:
                     VERSIONS[i.strip()] = v
-                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE)\]", "", raison).strip()
+                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE|A_CONFIRMER)\]", "", raison).strip()
                 out[i.strip()] = (verdict.strip(), raison)
     return out, ttc
 
@@ -500,6 +503,8 @@ def main():
             elif h and h > tri.get("trajet_max_heures", 99) and d["marge"] < tri.get("marge_exception_trajet", 0):
                 rejets[f"plus de {tri['trajet_max_heures']} h de route"] = rejets.get(f"plus de {tri['trajet_max_heures']} h de route", 0) + 1
             else:
+                if d["id"] in DOUTES:
+                    d["alerte"] = "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement."
                 importables.append(d)
         else:
             r = ev.raisons_rejet[0].split(" :")[0].split(" <")[0] if ev.raisons_rejet else "?"

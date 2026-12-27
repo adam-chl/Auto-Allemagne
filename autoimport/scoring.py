@@ -144,6 +144,8 @@ def _groupe_autres(ident, l: Listing, var: str) -> str | None:
         return "berlingo_partner_utilitaire" if var == "fourgon" else None
     if m in ("golf7", "audi_a3", "serie1", "audi_a1"):
         return {"golf7": "golf7", "audi_a3": "a3", "serie1": "serie1", "audi_a1": "a1"}[m] + "_" + c
+    if m == "classe_a":
+        return "classe_a_" + c
     if m == "p208":
         return "208_diesel" if c == "diesel" else "208_essence_moins_de_100ch" if (l.kw or 0) < 74 else None
     return None
@@ -155,7 +157,8 @@ def _formule_autres(ident, l: Listing, var: str) -> tuple[float, dict] | None:
     if not c:
         return None
     ch = (l.kw or 0) * 1.36
-    x = c["b0"] + c["b1"] * (l.annee - c["an0"]) + c["b2"] * (l.km / 1000 - c["km0"])
+    # Classe A : leboncoin surévalue (packs AMG), La Centrale ~11 % plus bas : on prend le quartile bas.
+    x = (c.get("quartile_bas", 0) if g.startswith("classe_a") else 0) + c["b0"] + c["b1"] * (l.annee - c["an0"]) + c["b2"] * (l.km / 1000 - c["km0"])
     for nom, b in (c.get("bonus") or {}).items():
         if nom == "auto" and l.boite == "auto":
             x += b
