@@ -33,3 +33,10 @@ frais:
 alertes:
   telegram: true
   max_par_passage: 20          # évite d'inonder Telegram
+
+# Tri du site (27/12/2026, demande d'Adam). Réversible : changer ces valeurs et relancer l'étude.
+tri:
+  modeles_retires: [caddy, leon3]   # plus affichés ni cherchés
+  trajet_max_heures: 7              # au-delà : retirée...
+  marge_exception_trajet: 3500      # ...sauf vraie opportunité (marge au moins égale)
+  garder_pro_endommagees: false     # abîmées, vendues, réservées aux pros : retirées du site

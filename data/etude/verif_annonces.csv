@@ -123,7 +123,6 @@ bd886439-eb29-4b62-b4e5-33d018fc58d1;ko;voyant airbag allumé
 bd1ee1cc-6b4e-41c1-87ab-0763b1ed0cad;ok;contrôle technique récent (06/2026)
 aff93122-eb1a-454b-8b69-b65a0252d465;ok;rien à signaler
 eb13e403-a77a-46b0-9442-925c8e90708d;ok;rien à signaler
-34ed78b4-dce7-4207-9c6a-1fcc556776c3;ok;courroie de distribution changée en 02/2025
 25251c25-55ba-4c03-9b2d-b01977fab11b;ok;roule et passe les vitesses sans défaut selon le vendeur
 bcc6f561-9180-45f8-9c61-551134750588;ko;marqué endommagé
 19b5ec6b-1fef-4f8a-8b2b-bd45ef88a3e6;ko;vendeur Autohändlerwelt : bandeau sur les photos « vente seulement aux marchands, pros et export, pas aux particuliers »
@@ -203,7 +202,6 @@ a6474951-5553-438e-8ebf-19c5a0bec4c4;note;bas de porte arrière droite enfoncé 
 4e2b6092-d829-4acf-84ae-398c502e7d61;note;propre sur les photos, compteur à 165 704 km le 01/11/2026, 1 propriétaire et carnet indiqués, aucune description : demander la plaque pour vérifier au RDW
 e465d3a6-f3ed-48fa-a190-788e1979adc6;note;propre sur les photos, mais kilométrage pas montré et photos peut-être prises en Allemagne : demander le Car-Pass
 50daf5fb-c6e0-463c-8948-e24bdab284e7;ok;propre sur les photos, compteur à 114 970 km, contrôle technique valable jusqu'au 22/10/2027 en photo, Car-Pass et 1er propriétaire annoncés
-c5fc2eaf-6d44-473a-bef6-75c36436ffa9;note;propre sur les photos, freins et pneus neufs annoncés, mais plaque masquée et kilométrage pas montré : demander le Car-Pass
 68f490b0-5ed6-4eb9-bcc4-972947174b04;ok;très propre sur les photos, 1 propriétaire, carnet complet, vendue prête à immatriculer
 c76a7f3e-bb23-426b-bbac-a45ee26f2560;note;carrosserie propre sur les photos, clim pas mentionnée : à confirmer
 f8cc263f-7e4b-4527-af72-68ccf64cc022;ko;vente seulement aux marchands et professionnels, travaux esthétiques à prévoir
@@ -239,3 +237,5 @@ bf6baea6-ad92-4fb0-8068-98b8593e5021;ok;roulante et en bon état technique d'apr
 e8e52cb3-07e3-40b8-8e23-5343c23a2b3d;ok;pas d'accident ni de défaut connu du vendeur (le texte parle de 7 990 € négociables, l'annonce affiche 7 800 €)
 8310f7d6-a3ef-46a8-98ea-010f4fc263c4;ok;bien entretenue, chaîne de distribution en bon état d'après l'annonce
 3474d32f-affd-4e5c-bf52-c71289f39f51;ko;vendue moins cher à cause de plusieurs messages d'erreur au tableau de bord
+34ed78b4-dce7-4207-9c6a-1fcc556776c3;ok;courroie de distribution faite en 02/2025 selon l'annonce [COURROIE]
+c5fc2eaf-6d44-473a-bef6-75c36436ffa9;ko;suspecte : l'autoradio affiche une station croate et la clim ne correspond pas à l'annonce

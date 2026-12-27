@@ -169,7 +169,7 @@ PHOTOS = _charger_photos()
 
 
 VERSIONS: dict[str, list[str]] = {}
-MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi"}
+MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi", "COURROIE": "courroie changée"}
 
 
 def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
@@ -186,10 +186,10 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 if m:
                     ttc[i.strip()] = int(m.group(1))
                 # Version vue sur les photos : [FOURGON], [PASSAGERS], [MAXI]
-                v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI)\]", raison)
+                v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI|COURROIE)\]", raison)
                 if v:
                     VERSIONS[i.strip()] = v
-                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI)\]", "", raison).strip()
+                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE)\]", "", raison).strip()
                 out[i.strip()] = (verdict.strip(), raison)
     return out, ttc
 
@@ -487,7 +487,16 @@ def main():
             if ev.estimation and l.prix < SEUIL_PRIX_SUSPECT * ev.estimation.prix:
                 d["alerte"] = "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export."
                 d["note"] = round(d["note"] - 2, 1)
-            importables.append(d)
+            tri = cfg.get("tri", {})
+            h = (d.get("trajet") or {}).get("heures")
+            if ev.modele_id in tri.get("modeles_retires", []):
+                rejets["modèle retiré du suivi"] = rejets.get("modèle retiré du suivi", 0) + 1
+            elif probleme and not tri.get("garder_pro_endommagees", True):
+                rejets["abîmée, vendue ou réservée aux pros"] = rejets.get("abîmée, vendue ou réservée aux pros", 0) + 1
+            elif h and h > tri.get("trajet_max_heures", 99) and d["marge"] < tri.get("marge_exception_trajet", 0):
+                rejets[f"plus de {tri['trajet_max_heures']} h de route"] = rejets.get(f"plus de {tri['trajet_max_heures']} h de route", 0) + 1
+            else:
+                importables.append(d)
         else:
             r = ev.raisons_rejet[0].split(" :")[0].split(" <")[0] if ev.raisons_rejet else "?"
             r = "abîmée ou réservée aux pros (relue sur l'annonce)" if r.startswith("vérifiée") else r
