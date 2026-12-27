@@ -129,7 +129,41 @@ LBC_KANGOO = yaml.safe_load((_ETUDE / "leboncoin_kangoo.yaml").read_text(encodin
     if (_ETUDE / "leboncoin_kangoo.yaml").exists() else None
 LBC_CLIO_POLO = yaml.safe_load((_ETUDE / "leboncoin_clio4_polo5.yaml").read_text(encoding="utf-8")) \
     if (_ETUDE / "leboncoin_clio4_polo5.yaml").exists() else None
-_SPORTIVES = re.compile(r"\b(gti|rs|r\.?s\.?\s*line|gt\s*line|wrc|tce\s*120)\b", re.I)
+LBC_AUTRES = yaml.safe_load((_ETUDE / "leboncoin_autres_modeles.yaml").read_text(encoding="utf-8")) \
+    if (_ETUDE / "leboncoin_autres_modeles.yaml").exists() else None
+_SPORTIVES = re.compile(r"\b(gti|gtd|rs|r\.?s\.?\s*line|gt\s*line|wrc|tce\s*120|s1|s3|m1\d\di|m1\d\dd|golf\s*r)\b", re.I)
+
+
+def _groupe_autres(ident, l: Listing, var: str) -> str | None:
+    m, c = ident.modele_id, l.carburant
+    if m == "trafic":
+        return "trafic_vivaro_2014_et_avant" if l.annee <= 2014 else "trafic_vivaro_2015_et_apres"
+    if m == "vito":
+        return "vito_2014_et_avant" if l.annee <= 2014 else "vito_2015_et_apres"
+    if m in ("berlingo2", "partner2"):
+        return "berlingo_partner_utilitaire" if var == "fourgon" else None
+    if m in ("golf7", "audi_a3", "serie1", "audi_a1"):
+        return {"golf7": "golf7", "audi_a3": "a3", "serie1": "serie1", "audi_a1": "a1"}[m] + "_" + c
+    if m == "p208":
+        return "208_diesel" if c == "diesel" else "208_essence_moins_de_100ch" if (l.kw or 0) < 74 else None
+    return None
+
+
+def _formule_autres(ident, l: Listing, var: str) -> tuple[float, dict] | None:
+    g = _groupe_autres(ident, l, var)
+    c = LBC_AUTRES.get(g) if LBC_AUTRES and g else None
+    if not c:
+        return None
+    ch = (l.kw or 0) * 1.36
+    x = c["b0"] + c["b1"] * (l.annee - c["an0"]) + c["b2"] * (l.km / 1000 - c["km0"])
+    for nom, b in (c.get("bonus") or {}).items():
+        if nom == "auto" and l.boite == "auto":
+            x += b
+        elif nom == "places_5_et_plus" and var == "passagers":
+            x += b
+        elif (mm := re.match(r"ch_(\d+)_et_plus", nom)) and ch >= int(mm.group(1)) - 1:
+            x += b
+    return x, c
 
 
 def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
@@ -150,6 +184,8 @@ def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
         c, date = LBC_CLIO_POLO[f"{ident.modele_id}_{l.carburant}"], LBC_CLIO_POLO["date"]
         auto = 1 if l.boite == "auto" else 0
         x = c["b0"] + c["b1"] * (l.annee - 2014) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * fort + c["b4"] * auto
+    elif LBC_AUTRES and not _SPORTIVES.search(l.titre) and (r := _formule_autres(ident, l, cat.variante_utilitaire(l))):
+        (x, c), date = r, LBC_AUTRES["date"]
     else:
         return None
     return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {date})", c["n"])

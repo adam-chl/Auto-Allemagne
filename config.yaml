@@ -39,4 +39,5 @@ tri:
   modeles_retires: [caddy, leon3]   # plus affichés ni cherchés
   trajet_max_heures: 7              # au-delà : retirée...
   marge_exception_trajet: 3500      # ...sauf vraie opportunité (marge au moins égale)
-  garder_pro_endommagees: false     # abîmées, vendues, réservées aux pros : retirées du site
+  garder_pro_endommagees: false
+  marge_min_3_portes: 3500          # 3 portes : seulement les vraies opportunités (Adam, 27/12)     # abîmées, vendues, réservées aux pros : retirées du site

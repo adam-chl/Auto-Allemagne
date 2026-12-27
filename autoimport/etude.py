@@ -461,9 +461,10 @@ def main():
                                     if var == "passagers" else
                                     "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.")
                 if ev.estimation and ev.estimation.methode.startswith("formule leboncoin"):
-                    d["analyse"].append("Prix de revente : formule tirée des annonces Kangoo diesel de particuliers sur leboncoin "
-                                        "(année, kilométrage, version Maxi, puissance), moins 5 % de négociation. Attention : les "
-                                        "fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020).")
+                    d["analyse"].append("Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, "
+                                        "kilométrage, version, puissance), moins 5 % de négociation."
+                                        + (" Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à "
+                                           "6 500 € en 2018-2020)." if ev.modele_id == "kangoo2" else ""))
                 else:
                     d["analyse"].append("Utilitaire : tes acheteurs seront souvent des artisans, qui comparent avec le prix HT des "
                                         "garages. La revente est calculée sur cette base (prix pro France moins 15 %).")
@@ -493,6 +494,9 @@ def main():
                 rejets["modèle retiré du suivi"] = rejets.get("modèle retiré du suivi", 0) + 1
             elif probleme and not tri.get("garder_pro_endommagees", True):
                 rejets["abîmée, vendue ou réservée aux pros"] = rejets.get("abîmée, vendue ou réservée aux pros", 0) + 1
+            elif (re.search(r"\b(3|drei)\s*-?\s*(portes|p|t[üu]r\w*|trg|deurs|drs|d)\b", f"{l.titre} {l.texte or ''}", re.I)
+                  and d["marge"] < tri.get("marge_min_3_portes", 0)):
+                rejets["3 portes"] = rejets.get("3 portes", 0) + 1
             elif h and h > tri.get("trajet_max_heures", 99) and d["marge"] < tri.get("marge_exception_trajet", 0):
                 rejets[f"plus de {tri['trajet_max_heures']} h de route"] = rejets.get(f"plus de {tri['trajet_max_heures']} h de route", 0) + 1
             else:
