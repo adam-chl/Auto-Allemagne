@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28T14:09+00:00",
+ "date": "2026-12-28T16:53+00:00",
  "methode": [
-  "1025 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 28 décembre 2026 à 11 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
+  "1065 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 28 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
   "Relevé refait par Claude tous les jours vers 12 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
   "Modèles suivis : Polo 5, Clio 4 et 5 (et Clio 3 en Belgique seulement), Mégane 4, Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Citan, Vito, Renault Trafic et Opel Vivaro (onglet Utilitaires).",
   "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
@@ -16,16 +16,16 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 377,
-  "moteur à éviter": 145,
-  "plus de 7 h de route": 117,
-  "abîmée, vendue ou réservée aux pros": 107,
-  "en ligne depuis plus d'un mois (sans doute vendue)": 86,
-  "moteur non reconnu": 32,
-  "pas assez de prix France": 28,
+  "marge insuffisante": 390,
+  "moteur à éviter": 161,
+  "plus de 7 h de route": 119,
+  "abîmée, vendue ou réservée aux pros": 111,
+  "en ligne depuis plus d'un mois (sans doute vendue)": 87,
+  "pas assez de prix France": 33,
+  "moteur non reconnu": 31,
   "carrosserie ou usage exclu": 19,
+  "année 2021 hors génération": 17,
   "modèle non surveillé": 13,
-  "année 2021 hors génération": 13,
   "3 portes": 3,
   "année 2022 hors génération": 2,
   "année 2023 hors génération": 1,
@@ -90,34 +90,6 @@
    "n_ratio": 6
   },
   {
-   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
-   "moteur": "1.6 16V 105 ch",
-   "n_fr": 4,
-   "n_etr": 9,
-   "prix_fr": 8920.0,
-   "annee_fr": 2012.0,
-   "km_fr": 115000.0,
-   "prix_etr": 4800,
-   "annee_etr": 2012,
-   "km_etr": 138000,
-   "ecart": 37,
-   "n_ratio": 4
-  },
-  {
-   "modele": "Renault Trafic",
-   "moteur": "1.6 dCi 95/115/120 ch",
-   "n_fr": 12,
-   "n_etr": 16,
-   "prix_fr": 9880.0,
-   "annee_fr": 2016.5,
-   "km_fr": 138000.0,
-   "prix_etr": 7500.0,
-   "annee_etr": 2017.5,
-   "km_etr": 136000.0,
-   "ecart": 35,
-   "n_ratio": 15
-  },
-  {
    "modele": "Mercedes Vito (W639 / W447)",
    "moteur": "110/113/116 CDI 2.1 (W639)",
    "n_fr": 4,
@@ -130,6 +102,20 @@
    "km_etr": 146000,
    "ecart": 34,
    "n_ratio": 19
+  },
+  {
+   "modele": "Renault Trafic",
+   "moteur": "1.6 dCi 95/115/120 ch",
+   "n_fr": 12,
+   "n_etr": 17,
+   "prix_fr": 9880.0,
+   "annee_fr": 2016.5,
+   "km_fr": 138000.0,
+   "prix_etr": 7500,
+   "annee_etr": 2017,
+   "km_etr": 140000,
+   "ecart": 34,
+   "n_ratio": 16
   },
   {
    "modele": "Opel Vivaro",
@@ -160,20 +146,6 @@
    "n_ratio": 3
   },
   {
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "116i B38 109 ch",
-   "n_fr": 19,
-   "n_etr": 36,
-   "prix_fr": 10480,
-   "annee_fr": 2017,
-   "km_fr": 120000,
-   "prix_etr": 6970.0,
-   "annee_etr": 2015.0,
-   "km_etr": 152000.0,
-   "ecart": 32,
-   "n_ratio": 31
-  },
-  {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.0 MPI 60/75 ch",
    "n_fr": 16,
@@ -202,6 +174,20 @@
    "n_ratio": 38
   },
   {
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "116i B38 109 ch",
+   "n_fr": 19,
+   "n_etr": 37,
+   "prix_fr": 10480,
+   "annee_fr": 2017,
+   "km_fr": 120000,
+   "prix_etr": 6950,
+   "annee_etr": 2015,
+   "km_etr": 150000,
+   "ecart": 31,
+   "n_ratio": 32
+  },
+  {
    "modele": "Audi A3 (8V)",
    "moteur": "1.4 TFSI 122/125/140/150 ch",
    "n_fr": 11,
@@ -214,6 +200,20 @@
    "km_etr": 162000,
    "ecart": 31,
    "n_ratio": 10
+  },
+  {
+   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
+   "moteur": "1.6 16V 105 ch",
+   "n_fr": 4,
+   "n_etr": 10,
+   "prix_fr": 8920.0,
+   "annee_fr": 2012.0,
+   "km_fr": 115000.0,
+   "prix_etr": 4900.0,
+   "annee_etr": 2012.0,
+   "km_etr": 144000.0,
+   "ecart": 31,
+   "n_ratio": 5
   },
   {
    "modele": "Mercedes Vito (W639 / W447)",
@@ -233,13 +233,13 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116d B37 116 ch",
    "n_fr": 17,
-   "n_etr": 8,
+   "n_etr": 7,
    "prix_fr": 10570,
    "annee_fr": 2017,
    "km_fr": 142000,
-   "prix_etr": 7200.0,
-   "annee_etr": 2016.0,
-   "km_etr": 159000.0,
+   "prix_etr": 7200,
+   "annee_etr": 2016,
+   "km_etr": 160000,
    "ecart": 30,
    "n_ratio": 7
   },
@@ -317,15 +317,15 @@
    "modele": "Volkswagen Polo 5",
    "moteur": "1.2 TDI 75 ch",
    "n_fr": 5,
-   "n_etr": 12,
+   "n_etr": 11,
    "prix_fr": 5510,
    "annee_fr": 2011,
    "km_fr": 151000,
-   "prix_etr": 4000.0,
-   "annee_etr": 2011.5,
-   "km_etr": 157000.0,
+   "prix_etr": 4000,
+   "annee_etr": 2012,
+   "km_etr": 158000,
    "ecart": 24,
-   "n_ratio": 12
+   "n_ratio": 11
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -340,20 +340,6 @@
    "km_etr": 146000,
    "ecart": 24,
    "n_ratio": 5
-  },
-  {
-   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
-   "moteur": "1.5 dCi 75/90/110 ch",
-   "n_fr": 57,
-   "n_etr": 123,
-   "prix_fr": 7220,
-   "annee_fr": 2018,
-   "km_fr": 119000,
-   "prix_etr": 5990,
-   "annee_etr": 2016,
-   "km_etr": 120000,
-   "ecart": 24,
-   "n_ratio": 110
   },
   {
    "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
@@ -373,15 +359,15 @@
    "modele": "Renault Clio 3",
    "moteur": "1.2 16V 75 ch",
    "n_fr": 7,
-   "n_etr": 13,
+   "n_etr": 14,
    "prix_fr": 4130,
    "annee_fr": 2011,
    "km_fr": 139000,
-   "prix_etr": 2950,
-   "annee_etr": 2010,
-   "km_etr": 142000,
-   "ecart": 23,
-   "n_ratio": 13
+   "prix_etr": 2970.0,
+   "annee_etr": 2010.0,
+   "km_etr": 144000.0,
+   "ecart": 22,
+   "n_ratio": 14
   },
   {
    "modele": "Peugeot 208 (1re génération)",
@@ -398,18 +384,32 @@
    "n_ratio": 19
   },
   {
-   "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
-   "moteur": "1.6 HDi 75/90/110 ch",
-   "n_fr": 8,
-   "n_etr": 15,
-   "prix_fr": 7810.0,
-   "annee_fr": 2013.0,
-   "km_fr": 122000.0,
-   "prix_etr": 4550,
-   "annee_etr": 2013,
-   "km_etr": 140000,
-   "ecart": 22,
-   "n_ratio": 13
+   "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
+   "moteur": "1.5 dCi 75/90/110 ch",
+   "n_fr": 57,
+   "n_etr": 139,
+   "prix_fr": 7220,
+   "annee_fr": 2018,
+   "km_fr": 119000,
+   "prix_etr": 6000,
+   "annee_etr": 2016,
+   "km_etr": 120000,
+   "ecart": 21,
+   "n_ratio": 125
+  },
+  {
+   "modele": "Renault Clio 4",
+   "moteur": "0.9 TCe 75/90 ch",
+   "n_fr": 28,
+   "n_etr": 48,
+   "prix_fr": 6570.0,
+   "annee_fr": 2017.0,
+   "km_fr": 120000.0,
+   "prix_etr": 5320.0,
+   "annee_etr": 2018.0,
+   "km_etr": 140000.0,
+   "ecart": 19,
+   "n_ratio": 43
   },
   {
    "modele": "Mercedes Classe A (W176)",
@@ -422,64 +422,64 @@
    "prix_etr": 8000,
    "annee_etr": 2013,
    "km_etr": 151000,
-   "ecart": 20,
-   "n_ratio": 19
-  },
-  {
-   "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
-   "moteur": "1.6 HDi 75/90/110 ch",
-   "n_fr": 9,
-   "n_etr": 12,
-   "prix_fr": 5940,
-   "annee_fr": 2012,
-   "km_fr": 130000,
-   "prix_etr": 4720.0,
-   "annee_etr": 2013.0,
-   "km_etr": 149000.0,
-   "ecart": 20,
-   "n_ratio": 12
-  },
-  {
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "n_fr": 28,
-   "n_etr": 47,
-   "prix_fr": 6570.0,
-   "annee_fr": 2017.0,
-   "km_fr": 120000.0,
-   "prix_etr": 5000,
-   "annee_etr": 2018,
-   "km_etr": 140000,
    "ecart": 19,
-   "n_ratio": 42
+   "n_ratio": 19
   },
   {
    "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
    "moteur": "1.6 BlueHDi 75/100/120 ch",
    "n_fr": 10,
-   "n_etr": 10,
+   "n_etr": 9,
    "prix_fr": 8500.0,
    "annee_fr": 2017.0,
    "km_fr": 98000.0,
-   "prix_etr": 6120.0,
-   "annee_etr": 2016.0,
-   "km_etr": 154000.0,
+   "prix_etr": 6250,
+   "annee_etr": 2016,
+   "km_etr": 151000,
    "ecart": 19,
-   "n_ratio": 9
+   "n_ratio": 8
+  },
+  {
+   "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
+   "moteur": "1.6 HDi 75/90/110 ch",
+   "n_fr": 9,
+   "n_etr": 11,
+   "prix_fr": 5940,
+   "annee_fr": 2012,
+   "km_fr": 130000,
+   "prix_etr": 4700,
+   "annee_etr": 2013,
+   "km_etr": 150000,
+   "ecart": 19,
+   "n_ratio": 11
   },
   {
    "modele": "Renault Mégane 4",
    "moteur": "1.2 TCe 100/130 ch (H5Ft)",
    "n_fr": 8,
-   "n_etr": 37,
+   "n_etr": 35,
    "prix_fr": 8840.0,
    "annee_fr": 2017.0,
    "km_fr": 125000.0,
-   "prix_etr": 6900,
+   "prix_etr": 6940,
    "annee_etr": 2016,
-   "km_etr": 141000,
-   "ecart": 17,
-   "n_ratio": 36
+   "km_etr": 140000,
+   "ecart": 16,
+   "n_ratio": 35
+  },
+  {
+   "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
+   "moteur": "1.6 HDi 75/90/110 ch",
+   "n_fr": 8,
+   "n_etr": 14,
+   "prix_fr": 7810.0,
+   "annee_fr": 2013.0,
+   "km_fr": 122000.0,
+   "prix_etr": 4720.0,
+   "annee_etr": 2013.5,
+   "km_etr": 139000.0,
+   "ecart": 16,
+   "n_ratio": 12
   },
   {
    "modele": "Mercedes Citan (W415)",
@@ -541,15 +541,15 @@
    "modele": "Toyota Yaris 3 Hybride",
    "moteur": "1.5 Hybride 100 ch",
    "n_fr": 35,
-   "n_etr": 17,
+   "n_etr": 18,
    "prix_fr": 11490,
    "annee_fr": 2017,
    "km_fr": 102000,
-   "prix_etr": 9500,
-   "annee_etr": 2014,
-   "km_etr": 132000,
+   "prix_etr": 9490.0,
+   "annee_etr": 2014.0,
+   "km_etr": 139000.0,
    "ecart": 2,
-   "n_ratio": 17
+   "n_ratio": 18
   },
   {
    "modele": "Toyota Auris Hybride",
@@ -637,7 +637,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6970,
+   "mediane_etranger": 6950,
    "en_ligne_depuis": "2026-12-04"
   },
   {
@@ -704,12 +704,12 @@
     "Kilométrage normal : 12 000 km par an en moyenne.",
     "Moteur 116i B38 109 ch : réputé fiable.",
     "3 cylindres B38 : sain. Vérifier la fuite d'huile au carter et le support moteur.",
-    "Prix 15 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6950,
+   "mediane_etranger": 6925,
    "en_ligne_depuis": "2026-12-27"
   },
   {
@@ -1284,7 +1284,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7500,
+   "mediane_etranger": 7680,
    "en_ligne_depuis": "2026-12-08"
   },
   {
@@ -1351,14 +1351,14 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 22 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 13 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
     "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6500,
+   "mediane_etranger": 6998,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -1572,7 +1572,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6950,
+   "mediane_etranger": 6925,
    "en_ligne_depuis": "2026-12-23"
   },
   {
@@ -1657,7 +1657,7 @@
    "carburant": "essence",
    "boite": null,
    "texte": "Volkswagen Golf Golf 1.2 TSI Trendline · Wilsele-Leuven",
-   "vendeur": "particulier",
+   "vendeur": "pro",
    "recu_le": "",
    "photo": null,
    "cle": "58a72f13ca5b327a",
@@ -1706,7 +1706,7 @@
     "Kilométrage normal : 13 000 km par an en moyenne.",
     "Moteur 1.2 TSI 85/105/110 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
    "verifiee": false,
@@ -1919,7 +1919,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
    "verifiee": true,
-   "mediane_etranger": 6950,
+   "mediane_etranger": 6925,
    "en_ligne_depuis": "2026-12-19"
   },
   {
@@ -2216,7 +2216,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5990,
+   "mediane_etranger": 6000,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -2918,7 +2918,7 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 22 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 14 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis).",
     "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020).",
@@ -2926,7 +2926,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6500,
+   "mediane_etranger": 6998,
    "en_ligne_depuis": "2026-12-22"
   },
   {
@@ -3221,7 +3221,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6950,
+   "mediane_etranger": 6925,
    "en_ligne_depuis": "2026-12-18"
   },
   {
@@ -3287,14 +3287,14 @@
     "Kilométrage faible : 6 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 16 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 18 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis).",
     "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 4780,
+   "mediane_etranger": 4900,
    "en_ligne_depuis": "2026-12-23"
   },
   {
@@ -3370,7 +3370,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7299,
+   "mediane_etranger": 7300,
    "en_ligne_depuis": "2026-12-27"
   },
   {
@@ -3431,13 +3431,14 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage élevé : 22 000 km par an en moyenne.",
     "Moteur 1.0 TCe 90/100 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6650,
    "en_ligne_depuis": "2026-12-08"
   },
@@ -3556,7 +3557,7 @@
    },
    "frais_total": 969,
    "marge": 1061,
-   "note": 4.9,
+   "note": 4.4,
    "options": [
     "Finition haute"
    ],
@@ -3579,6 +3580,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "⚠️ Lu dans l'annonce : particulier, aucun défaut selon lui. Version essence et GPL (TCe Bi-F) d'après le titre : faire confirmer l'installation gaz et sa mention sur les papiers.",
     "Kilométrage élevé : 25 000 km par an en moyenne.",
     "Moteur 1.0 TCe 90/100 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
@@ -3586,7 +3588,7 @@
     "Équipements repérés : Finition haute.",
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6800,
    "en_ligne_depuis": "2026-12-18"
   },
@@ -3800,7 +3802,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5990,
+   "mediane_etranger": 6000,
    "en_ligne_depuis": "2026-12-15"
   },
   {
@@ -3951,7 +3953,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5990,
+   "mediane_etranger": 6000,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -4090,7 +4092,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
    "verifiee": true,
-   "mediane_etranger": 6720,
+   "mediane_etranger": 6750,
    "en_ligne_depuis": "2026-11-28"
   },
   {
@@ -4166,79 +4168,8 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7532,
+   "mediane_etranger": 7563,
    "en_ligne_depuis": "2026-12-15"
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "Renault Megane IV 1.2 TCe 130 Energy Intens Nav ParkA LM",
-   "url": "https://www.autoscout24.fr/offres/renault-megane-iv-1-2-tce-c034c549-1568-47fe-a0cb-6bb14d637127",
-   "prix": 7585,
-   "km": 89205,
-   "annee": 2017,
-   "kw": 97,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Megane IV 1.2 TCe 130 Energy Intens Nav ParkA LM · Achern",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/c034c549-1568-47fe-a0cb-6bb14d637127_9a9ff5aa-e255-4e14-9570-4cd8a262ba50.jpg/250x188.webp",
-   "cle": "b5262b4e8ea35ee6",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Mégane 4",
-   "moteur": "1.2 TCe 100/130 ch (H5Ft)",
-   "verdict_moteur": "prudence",
-   "note_moteur": "1.2 TCe H5Ft : surveiller la consommation d'huile et la chaîne, exiger l'historique",
-   "prix_fr_estime": 10350,
-   "methode_prix": "formule leboncoin (43 annonces de particuliers, 28 décembre 2026)",
-   "revente": 9520,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (6 CV)": 427,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1165,
-   "marge": 770,
-   "note": 3.2,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Intens",
-   "revente_niveau": "correcte",
-   "revente_textes": [
-    "Demande correcte en France : compte quelques semaines pour vendre."
-   ],
-   "ville": "Achern",
-   "trajet": {
-    "km": 520,
-    "heures": 6.3,
-    "texte": "≈ 6 h 17 (520 km)"
-   },
-   "lien_direct": true,
-   "id": "c034c549-1568-47fe-a0cb-6bb14d637127",
-   "premiere_vue": "2026-12-28T01:27+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "Kilométrage faible : 10 000 km par an en moyenne.",
-    "Moteur 1.2 TCe 100/130 ch (H5Ft) : à surveiller (1.2 TCe H5Ft : surveiller la consommation d'huile et la chaîne, exiger l'historique).",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : Finition haute.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "verifiee": false,
-   "mediane_etranger": 6900,
-   "en_ligne_depuis": "2026-12-13"
   },
   {
    "source": "AutoScout24",
@@ -4384,6 +4315,82 @@
   },
   {
    "source": "AutoScout24",
+   "pays": "NL",
+   "titre": "Renault Trafic 1.6 dCi T29 L2H1 Générique Nieuwe APK + Beurt",
+   "url": "https://www.autoscout24.fr/offres/renault-trafic-1-6-dci-t29-8546a416-4fc8-4432-96c7-ef2d45f18834",
+   "prix": 7859,
+   "km": 151401,
+   "annee": 2016,
+   "kw": 85,
+   "carburant": "diesel",
+   "boite": null,
+   "texte": "Renault Trafic 1.6 dCi T29 L2H1 Générique Nieuwe APK + Beurt · Bussum · version vue sur les photos : fourgon",
+   "vendeur": "pro",
+   "recu_le": "",
+   "photo": "https://prod.pictures.autoscout24.net/listing-images/8546a416-4fc8-4432-96c7-ef2d45f18834_5e865523-cb2f-4fdb-a857-9bcdaca16544.jpg/250x188.webp",
+   "cle": "352d5c3346fef7d7",
+   "retenue": true,
+   "raisons_rejet": [],
+   "modele": "Renault Trafic",
+   "moteur": "1.6 dCi 95/115/120 ch",
+   "verdict_moteur": "ok",
+   "note_moteur": "faire vérifier l'embrayage et le volant moteur",
+   "prix_fr_estime": 11200,
+   "methode_prix": "formule leboncoin (103 annonces de particuliers, 27 décembre 2026)",
+   "revente": 10300,
+   "frais": {
+    "Trajet aller": 80,
+    "Plaques transit + assurance": 150,
+    "Carburant + péages retour": 50,
+    "COC": 100,
+    "Carte grise (7 CV)": 496,
+    "Contrôle technique": 80,
+    "Préparation": 50,
+    "Imprévus": 100,
+    "Courroie de distribution à prévoir": 650
+   },
+   "frais_total": 1756,
+   "marge": 685,
+   "note": 2.4,
+   "options": [],
+   "positifs": [],
+   "drapeaux": [],
+   "finition": null,
+   "revente_niveau": "correcte",
+   "revente_textes": [
+    "Demande correcte en France : compte quelques semaines pour vendre."
+   ],
+   "ville": "Bussum",
+   "trajet": {
+    "km": 520,
+    "heures": 6.3,
+    "texte": "≈ 6 h 17 (520 km)"
+   },
+   "lien_direct": true,
+   "id": "8546a416-4fc8-4432-96c7-ef2d45f18834",
+   "premiere_vue": "2026-12-28T16:49+00:00",
+   "abimee": false,
+   "types_probleme": [],
+   "analyse": [
+    "⚠️ Lu dans l'annonce : déclaré sans dégât, contrôle valable jusqu'en 01/2028, intérieur moyen selon le vendeur, vendu en l'état. Prix sans doute TTC (6 495 € + 21 % de TVA) : à faire confirmer.",
+    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
+    "Kilométrage normal : 15 000 km par an en moyenne.",
+    "Moteur 1.6 dCi 95/115/120 ch : réputé fiable.",
+    "1.6 dCi : courroie de distribution, vérifier embrayage et volant moteur.",
+    "Prix dans la moyenne des annonces étrangères comparables.",
+    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
+    "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
+    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
+    "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation.",
+    "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
+   ],
+   "utilitaire": true,
+   "verifiee": true,
+   "mediane_etranger": 7563,
+   "en_ligne_depuis": "2026-12-21"
+  },
+  {
+   "source": "AutoScout24",
    "pays": "DE",
    "titre": "Volkswagen Polo V Highline BMT/Start-Stop",
    "url": "https://www.autoscout24.fr/offres/volkswagen-polo-v-highline-bmt-start-8fe598a1-3388-4ec4-b5c6-63fcd8b703f1",
@@ -4521,85 +4528,6 @@
    "verifiee": false,
    "mediane_etranger": 4145,
    "en_ligne_depuis": "2026-12-19"
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "Peugeot Partner 1.6 HDI L2 Lang 3 Sitzer Navi AHK",
-   "url": "https://www.autoscout24.fr/offres/peugeot-partner-1-6-hdi-l2-f9bc2b5c-6e36-48ab-a6f9-eb37f572656d",
-   "prix": 4900,
-   "km": 141484,
-   "annee": 2015,
-   "kw": 66,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Peugeot Partner 1.6 HDI L2 Lang 3 Sitzer Navi AHK · Köln",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/f9bc2b5c-6e36-48ab-a6f9-eb37f572656d_9f25cac0-38e1-457e-8e73-cff0291ea37f.jpg/250x188.webp",
-   "cle": "d9a5cdf427866c0a",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
-   "moteur": "1.6 HDi 75/90/110 ch",
-   "verdict_moteur": "prudence",
-   "note_moteur": "turbo, injecteurs et FAP à vérifier",
-   "prix_fr_estime": 7470,
-   "methode_prix": "formule leboncoin (117 annonces de particuliers, 27 décembre 2026)",
-   "revente": 7100,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (5 CV)": 186,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100,
-    "Courroie de distribution à prévoir": 650
-   },
-   "frais_total": 1574,
-   "marge": 626,
-   "note": 2.9,
-   "options": [
-    "GPS"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Köln",
-   "trajet": {
-    "km": 490,
-    "heures": 5.9,
-    "texte": "≈ 5 h 57 (490 km)"
-   },
-   "lien_direct": true,
-   "id": "f9bc2b5c-6e36-48ab-a6f9-eb37f572656d",
-   "premiere_vue": "2026-12-26T13:37+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : 1re main, carnet, prêt à rouler. TVA déductible : demander si 4 900 € est le prix TTC.",
-    "Version fourgon (2-3 places) : comparée seulement aux fourgons en France.",
-    "Kilométrage normal : 13 000 km par an en moyenne.",
-    "Moteur 1.6 HDi 75/90/110 ch : à surveiller (turbo, injecteurs et FAP à vérifier).",
-    "1.6 HDi : faire contrôler turbo, injecteurs (joints) et FAP (additif Eolys).",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : GPS.",
-    "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
-    "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation.",
-    "Vendu par un pro : vérifie que le prix affiché est bien TTC. Beaucoup de pros allemands et néerlandais affichent les utilitaires hors TVA (+19 % ou +21 %)."
-   ],
-   "utilitaire": true,
-   "verifiee": true,
-   "mediane_etranger": 4839,
-   "en_ligne_depuis": "2026-12-02"
   },
   {
    "source": "AutoScout24",
@@ -4875,7 +4803,7 @@
     "Kilométrage faible : 8 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 27 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis).",
@@ -4883,7 +4811,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 4780,
+   "mediane_etranger": 4900,
    "en_ligne_depuis": "2026-12-14"
   },
   {
@@ -4956,7 +4884,7 @@
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
    "verifiee": true,
-   "mediane_etranger": 6720,
+   "mediane_etranger": 6750,
    "en_ligne_depuis": "2026-12-27"
   },
   {
@@ -5020,6 +4948,7 @@
    "abimee": false,
    "types_probleme": [],
    "analyse": [
+    "✅ Annonce relue : aucun défaut ni dégât signalé par le vendeur.",
     "Kilométrage élevé : 25 000 km par an en moyenne.",
     "Moteur 1.0 TCe 90/100 ch : réputé fiable.",
     "Prix dans la moyenne des annonces étrangères comparables.",
@@ -5027,7 +4956,7 @@
     "Équipements repérés : Régulateur, CarPlay.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
    ],
-   "verifiee": false,
+   "verifiee": true,
    "mediane_etranger": 6800,
    "en_ligne_depuis": "2026-12-24"
   },
@@ -5100,77 +5029,6 @@
    "verifiee": true,
    "mediane_etranger": 4822,
    "en_ligne_depuis": "2026-12-26"
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "BMW 116 116 d EfficientDynamics Edition",
-   "url": "https://www.autoscout24.fr/offres/bmw-116-116-d-efficientdynamics-edition-4ab2a539-f231-4829-a9d0-9b6eac4367cd",
-   "prix": 5100,
-   "km": 126000,
-   "annee": 2017,
-   "kw": 85,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "BMW 116 116 d EfficientDynamics Edition · Ninove",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/4ab2a539-f231-4829-a9d0-9b6eac4367cd_e5d8158b-def6-419f-b0c6-c201aacc99fe.jpg/250x188.webp",
-   "cle": "1816c0e658d6bb97",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "116d B37 116 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 11590,
-   "methode_prix": "formule leboncoin (49 annonces de particuliers, 27 décembre 2026)",
-   "revente": 11010,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 250,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (5 CV)": 359,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1022,
-   "marge": 4888,
-   "note": 5.2,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Edition",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Ninove",
-   "trajet": {
-    "km": 300,
-    "heures": 3.3,
-    "texte": "≈ 3 h 20 (300 km)"
-   },
-   "lien_direct": true,
-   "id": "4ab2a539-f231-4829-a9d0-9b6eac4367cd",
-   "premiere_vue": "2026-12-28T10:52+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : prix trop beau, véhicule importé, contrôle à faire, plaques cachées, photos qui ne semblent pas prises en Belgique, aucune photo du compteur.",
-    "Kilométrage normal : 14 000 km par an en moyenne.",
-    "Moteur 116d B37 116 ch : réputé fiable.",
-    "Diesel B37 : vérifier le rappel injecteurs et l'entretien du FAP.",
-    "Prix 29 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 7200,
-   "alerte": "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement.",
-   "en_ligne_depuis": "2026-12-27"
   },
   {
    "source": "mobile.de",
@@ -5387,7 +5245,7 @@
    ],
    "utilitaire": true,
    "verifiee": false,
-   "mediane_etranger": 7299,
+   "mediane_etranger": 7300,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export.",
    "en_ligne_depuis": "2026-12-28"
   },
@@ -5461,7 +5319,7 @@
    ],
    "utilitaire": true,
    "verifiee": false,
-   "mediane_etranger": 7299,
+   "mediane_etranger": 7300,
    "en_ligne_depuis": "2026-12-28",
    "alerte": "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement."
   },
@@ -5686,7 +5544,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6970,
+   "mediane_etranger": 6950,
    "en_ligne_depuis": "2026-12-28",
    "alerte": "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement."
   },
@@ -5765,7 +5623,7 @@
    ],
    "utilitaire": true,
    "verifiee": false,
-   "mediane_etranger": 7532,
+   "mediane_etranger": 7563,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export.",
    "en_ligne_depuis": "2026-12-27"
   },
@@ -5917,7 +5775,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 7299,
+   "mediane_etranger": 7300,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export.",
    "en_ligne_depuis": "2026-12-26"
   },
@@ -5997,79 +5855,6 @@
    "en_ligne_depuis": "2026-12-28"
   },
   {
-   "source": "AutoScout24",
-   "pays": "DE",
-   "titre": "Renault Megane IV Lim. 5-trg. Intens",
-   "url": "https://www.autoscout24.fr/offres/renault-megane-iv-lim-5-trg-d59c1245-080b-4717-9700-49529c4bb650",
-   "prix": 4499,
-   "km": 100000,
-   "annee": 2016,
-   "kw": 97,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Megane IV Lim. 5-trg. Intens · Euskirchen · version vue sur les photos : estimation basse",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/d59c1245-080b-4717-9700-49529c4bb650_e5b6e1b6-0257-4a51-a5bf-35e73798cfc7.jpg/250x188.webp",
-   "cle": "3a9d5e02eb3cb276",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Mégane 4",
-   "moteur": "1.2 TCe 100/130 ch (H5Ft)",
-   "verdict_moteur": "prudence",
-   "note_moteur": "1.2 TCe H5Ft : surveiller la consommation d'huile et la chaîne, exiger l'historique",
-   "prix_fr_estime": 8450,
-   "methode_prix": "formule leboncoin (43 annonces de particuliers, 28 décembre 2026)",
-   "revente": 7770,
-   "frais": {
-    "Trajet aller": 120,
-    "Plaques transit + assurance": 200,
-    "Carburant + péages retour": 88,
-    "COC": 100,
-    "Carte grise (6 CV)": 427,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 1165,
-   "marge": 2106,
-   "note": 3.3,
-   "options": [
-    "Finition haute"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Intens",
-   "revente_niveau": "correcte",
-   "revente_textes": [
-    "Demande correcte en France : compte quelques semaines pour vendre."
-   ],
-   "ville": "Euskirchen",
-   "trajet": {
-    "km": 460,
-    "heures": 5.6,
-    "texte": "≈ 5 h 37 (460 km)"
-   },
-   "lien_direct": true,
-   "id": "d59c1245-080b-4717-9700-49529c4bb650",
-   "premiere_vue": "2026-12-28T01:27+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : pare-chocs avant droit abîmé (photo) ; TÜV 02/2028, 2 propriétaires, carnet, courroie neuve en 2024.",
-    "Kilométrage faible : 10 000 km par an en moyenne.",
-    "Moteur 1.2 TCe 100/130 ch (H5Ft) : à surveiller (1.2 TCe H5Ft : surveiller la consommation d'huile et la chaîne, exiger l'historique).",
-    "Prix 35 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : Finition haute.",
-    "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 6900,
-   "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export.",
-   "en_ligne_depuis": "2026-12-19"
-  },
-  {
    "source": "mobile.de",
    "pays": "DE",
    "titre": "Volkswagen Polo 1.4 85 Highline",
@@ -6146,75 +5931,6 @@
   },
   {
    "source": "AutoScout24",
-   "pays": "BE",
-   "titre": "Peugeot 208 208 1.6 e-HDi Intuitive STT 2014",
-   "url": "https://www.autoscout24.fr/offres/peugeot-208-208-1-6-e-56b2659d-e690-44f1-957c-626f31523e72",
-   "prix": 3000,
-   "km": 155000,
-   "annee": 2013,
-   "kw": 68,
-   "carburant": "diesel",
-   "boite": null,
-   "texte": "Peugeot 208 208 1.6 e-HDi Intuitive STT 2014 · Aartselaar",
-   "vendeur": "particulier",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/56b2659d-e690-44f1-957c-626f31523e72_27eea02a-04ac-4f19-aa40-7481df51965d.jpg/250x188.webp",
-   "cle": "76f40f434819a51c",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Peugeot 208 (1re génération)",
-   "moteur": "1.6 e-HDi 92/115 ch",
-   "verdict_moteur": "prudence",
-   "note_moteur": "turbo et injecteurs à vérifier (calamine)",
-   "prix_fr_estime": 5850,
-   "methode_prix": "formule leboncoin (28 annonces de particuliers, 27 décembre 2026)",
-   "revente": 5560,
-   "frais": {
-    "Trajet aller": 50,
-    "Plaques transit + assurance": 250,
-    "Carburant + péages retour": 33,
-    "COC": 100,
-    "Carte grise (4 CV)": 152,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 815,
-   "marge": 1745,
-   "note": 2.7,
-   "options": [],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": null,
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "Aartselaar",
-   "trajet": {
-    "km": 350,
-    "heures": 3.9,
-    "texte": "≈ 3 h 53 (350 km)"
-   },
-   "lien_direct": true,
-   "id": "56b2659d-e690-44f1-957c-626f31523e72",
-   "premiere_vue": "2026-12-26T13:37+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : 3 photos seulement, apparemment prises dans un autre pays, plaque cachée.",
-    "Kilométrage faible : 12 000 km par an en moyenne.",
-    "Moteur 1.6 e-HDi 92/115 ch : à surveiller (turbo et injecteurs à vérifier (calamine)).",
-    "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
-    "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis)."
-   ],
-   "verifiee": true,
-   "mediane_etranger": null,
-   "alerte": "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement.",
-   "en_ligne_depuis": "2026-12-19"
-  },
-  {
-   "source": "AutoScout24",
    "pays": "NL",
    "titre": "Renault Kangoo Express 1.5 dCi 75 Express Comfort Elek-Pakket Sch",
    "url": "https://www.autoscout24.fr/offres/renault-kangoo-express-1-5-dci-25251c25-55ba-4c03-9b2d-b01977fab11b",
@@ -6277,7 +5993,7 @@
     "Kilométrage faible : 11 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 38 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
+    "Prix 41 % sous la médiane des annonces étrangères comparables : bonne affaire, mais vérifie bien l'état réel.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "Courroie de distribution : pas de preuve de remplacement dans l'annonce, 650 € comptés dans les frais. Demande la facture : si elle a été faite, la marge remonte d'autant.",
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
@@ -6286,7 +6002,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 5475,
+   "mediane_etranger": 5800,
    "alerte": "Prix anormalement bas pour ce modèle : vérifie qu'il ne s'agit pas d'un véhicule accidenté, d'une arnaque ou d'une vente export.",
    "en_ligne_depuis": "2026-12-04"
   }
