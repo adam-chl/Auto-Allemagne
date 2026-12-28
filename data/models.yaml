@@ -46,16 +46,16 @@ modeles:
     nom: "Renault Clio 4"
     marque: renault
     motif: '\bclio\b'
-    exclure_motif: '\bclio\s*(5|v|iii|3|2|ii)\b(?![.,]\d)|\b3\s*-?\s*(portes|p|t[üu]rer|deurs|drs)\b|\b3d\b'   # Clio 4 : 5 portes seulement
-    annees: [2012, 2019]
+    exclure_motif: '\bclio\s*(5|v|iii|3|2|ii)\b(?![.,]\d)|\b1[.,]0\b|\bsce\b|\btce\s*100\b|\bblue\s*dci\b|\b3\s*-?\s*(portes|p|t[üu]rer|deurs|drs)\b|\b3d\b'   # Clio 4 : 5 portes seulement
+    annees: [2012, 2020]
     prix_max_achat: 8000
-    prix_fr: {2012: 5500, 2013: 6000, 2014: 6500, 2015: 7200, 2016: 8000, 2017: 8800, 2018: 9500, 2019: 10500}
+    prix_fr: {2020: 11000, 2012: 5500, 2013: 6000, 2014: 6500, 2015: 7200, 2016: 8000, 2017: 8800, 2018: 9500, 2019: 10500}
     moteurs:
-      - {id: 1.2-16v, nom: "1.2 16V 75 ch", carburant: essence, kw: [54, 55], annees: [2012, 2019], verdict: ok, delta_prix: -800, co2: 127, cv: 4}
-      - {id: 0.9-tce, nom: "0.9 TCe 75/90 ch", carburant: essence, kw: [55, 66], annees: [2012, 2019], verdict: ok, delta_prix: -300, co2: 105, cv: 4}
-      - {id: 1.2-tce-120, nom: "1.2 TCe 120 ch", carburant: essence, kw: [87, 88], annees: [2012, 2019], verdict: eviter, note: "surconsommation d'huile, casse moteur"}
+      - {id: 1.2-16v, nom: "1.2 16V 75 ch", carburant: essence, kw: [54, 55], annees: [2012, 2020], verdict: ok, delta_prix: -800, co2: 127, cv: 4}
+      - {id: 0.9-tce, nom: "0.9 TCe 75/90 ch", carburant: essence, kw: [55, 66], annees: [2012, 2020], verdict: ok, delta_prix: -300, co2: 105, cv: 4}
+      - {id: 1.2-tce-120, nom: "1.2 TCe 120 ch", carburant: essence, kw: [87, 88], annees: [2012, 2020], verdict: eviter, note: "surconsommation d'huile, casse moteur"}
       - {id: rs, nom: "RS 200/220 EDC", carburant: essence, kw: [147, 162], annees: [2013, 2019], verdict: eviter, note: "boîte EDC6 coûteuse, hors cible"}
-      - {id: 1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [55, 66, 81], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 90, cv: 4, note: "faire contrôler les injecteurs"}
+      - {id: 1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [55, 66, 81], annees: [2012, 2020], verdict: ok, delta_prix: 0, co2: 90, cv: 4, note: "faire contrôler les injecteurs"}
 
   clio5:
     revente: facile
@@ -64,7 +64,7 @@ modeles:
     marque: renault
     motif: '\bclio\b'
     gen_motif: '\bclio\s*(5|v)\b(?![.,]\d)'
-    exclure_motif: '\bclio\s*(4|iv|iii|3|2|ii)\b(?![.,]\d)|\brs\b|\bestate\b|\bgrandtour\b'
+    exclure_motif: '\bclio\s*(4|iv|iii|3|2|ii)\b(?![.,]\d)|\b0[.,]9\b|\b1[.,]2\b|\bcollection\b|\bcool\s*(&|and)\s*sound\b|\brs\b|\bestate\b|\bgrandtour\b'
     annees: [2019, 2023]
     prix_fr: {2019: 11000, 2020: 12000, 2021: 13000, 2022: 14000, 2023: 15000}
     moteurs:
