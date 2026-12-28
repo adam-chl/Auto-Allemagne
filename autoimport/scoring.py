@@ -178,7 +178,8 @@ def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
     t = f"{l.titre} {l.texte or ''}"
     fort = 1 if (l.kw or 0) >= 62 else 0
     if ident.modele_id == "kangoo2" and LBC_KANGOO and l.carburant == "diesel":
-        c, date = LBC_KANGOO[cat.variante_utilitaire(l) or "fourgon"], LBC_KANGOO["date"]
+        var = "fourgon" if "formule fourgon" in t else (cat.variante_utilitaire(l) or "fourgon")   # [FORMULE_FOURGON]
+        c, date = LBC_KANGOO[var], LBC_KANGOO["date"]
         maxi = 1 if re.search(r"\bmaxi\b|\blang\b|\blong\b|\bl2\b", t, re.I) else 0
         x = c["b0"] + c["b1"] * (l.annee - 2016) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * maxi + c["b4"] * fort
     elif ident.modele_id in ("clio4", "polo5") and LBC_CLIO_POLO:

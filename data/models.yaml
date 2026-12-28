@@ -325,6 +325,7 @@ modeles:
     motif: '\bkangoo\b'
     exclure_motif: '\b(z\.?e|e-tech|electric|elektro)\b'
     annees: [2010, 2020]
+    prolongation: {jusqua: 2021, motif: "kangoo 2 vu sur les photos"}   # Kangoo 2 vendus en 2021, jeton [KANGOO2]
     prix_max_achat: 10000
     prix_fr: {2010: 4500, 2011: 5000, 2012: 5500, 2013: 6000, 2014: 6800, 2015: 7500, 2016: 8300, 2017: 9000, 2018: 10000, 2019: 11000, 2020: 12000}
     moteurs:

@@ -78,7 +78,7 @@ class Catalogue:
         if l.annee:
             # bornes de chevauchement : 2012-2013 -> on préfère la génération la plus récente si ≥ 2013 ;
             # l'année de lancement d'une génération appartient plutôt à la précédente.
-            dans = [(mid, m) for mid, m in candidats if m["annees"][0] <= l.annee <= m["annees"][1]
+            dans = [(mid, m) for mid, m in candidats if m["annees"][0] <= l.annee <= self._fin(m, l)
                     and not (mid == "golf6" and l.annee >= 2013)]
             if len(dans) > 1:
                 dans = [x for x in dans if x[1]["annees"][0] != l.annee] or dans
@@ -86,13 +86,22 @@ class Catalogue:
                 return dans[0]
         return None
 
+    @staticmethod
+    def _fin(m: dict, l: Listing) -> int:
+        """Dernière année admise. « prolongation » (models.yaml) l'allonge quand la relecture des photos
+        a confirmé l'ancienne génération (jeton de verif_annonces.csv, ex. [KANGOO2])."""
+        p = m.get("prolongation")
+        if p and re.search(p["motif"], f"{l.titre} {l.texte or ''}", re.I):
+            return max(m["annees"][1], p["jusqua"])
+        return m["annees"][1]
+
     # ---------- moteur ----------
     def identifier(self, l: Listing) -> Identification | None:
         r = self.identifier_modele(l)
         if not r:
             return None
         mid, m = r
-        if l.annee and not (m["annees"][0] <= l.annee <= m["annees"][1]):
+        if l.annee and not (m["annees"][0] <= l.annee <= self._fin(m, l)):
             return Identification(mid, m, None, f"année {l.annee} hors génération")
         moteur = self.identifier_moteur(m, l)
         if moteur is None:
@@ -110,6 +119,8 @@ class Catalogue:
             if not any(abs(k - l.kw) <= 3 for k in mot["kw"]):
                 continue
             a0, a1 = mot["annees"]
+            if a1 == m["annees"][1]:
+                a1 = Catalogue._fin(m, l)
             if l.annee and not (a0 <= l.annee <= a1):
                 continue
             if mot.get("titre_requis") and not re.search(mot["titre_requis"], l.titre, re.I):
