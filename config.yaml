@@ -23,7 +23,7 @@ frais:
   par_pays:
     DE: {trajet_aller: 120, plaques_transit_assurance: 200, distance_retour_km: 800}
     NL: {trajet_aller: 80,  plaques_transit_assurance: 150, distance_retour_km: 450}
-    BE: {trajet_aller: 50,  plaques_transit_assurance: 150, distance_retour_km: 300}
+    BE: {trajet_aller: 50,  plaques_transit_assurance: 250, distance_retour_km: 300}
   carburant_peages_par_km: 0.11
   coc: 100                     # certificat de conformité (0 si l'annonce dit qu'il est fourni)
   controle_technique: 80       # obligatoire pour une voiture de plus de 4 ans

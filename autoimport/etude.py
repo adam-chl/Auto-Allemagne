@@ -56,7 +56,7 @@ CONSEILS_PAYS = {
     "DE": "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le "
           "Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
     "BE": "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de "
-          "contrôle technique « pour vente ». Plaque transit (plaque rouge) en ligne via la DIV.",
+          "contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis).",
     "NL": "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle "
           "technique). Le vendeur doit faire l'export via le RDW, avec plaques export.",
 }
