@@ -170,6 +170,7 @@ PHOTOS = _charger_photos()
 
 
 VERSIONS: dict[str, list[str]] = {}
+EN_LIGNE: dict[str, str] = {}   # [EN_LIGNE=AAAA-MM-JJ] : date de mise en ligne lue sur l'annonce
 DOUTES: set[str] = set()   # [A_CONFIRMER] : annonce douteuse, rangée en fin de liste avec une alerte
 MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi", "COURROIE": "courroie changée", "BAS": "estimation basse",
                 "KANGOO2": "kangoo 2 vu sur les photos", "FORMULE_FOURGON": "prix estimé avec la formule fourgon",
@@ -186,6 +187,9 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
         for ligne in chemin.read_text(encoding="utf-8").splitlines():
             if ligne.strip() and not ligne.startswith("#"):
                 i, verdict, raison = (ligne.split(";", 2) + [""])[:3]
+                m_el = re.search(r"\[EN_LIGNE=(\d{4}-\d{2}-\d{2})\]", raison)
+                if m_el:
+                    EN_LIGNE[i.strip()] = m_el.group(1)
                 m = re.search(r"\[TTC=(\d+)\]", raison)
                 if m:
                     ttc[i.strip()] = int(m.group(1))
@@ -195,7 +199,7 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI|COURROIE|BAS|KANGOO2|FORMULE_FOURGON|SANS_CLIM)\]", raison)
                 if v:
                     VERSIONS[i.strip()] = v
-                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE|A_CONFIRMER|BAS|KANGOO2|FORMULE_FOURGON|SANS_CLIM)\]", "", raison).strip()
+                raison = re.sub(r"\s*\[(TTC=\d+|EN_LIGNE=[\d-]+|FOURGON|PASSAGERS|MAXI|COURROIE|A_CONFIRMER|BAS|KANGOO2|FORMULE_FOURGON|SANS_CLIM)\]", "", raison).strip()
                 out[i.strip()] = (verdict.strip(), raison)
     return out, ttc
 
@@ -502,7 +506,15 @@ def main():
                 d["note"] = round(d["note"] - 2, 1)
             tri = cfg.get("tri", {})
             h = (d.get("trajet") or {}).get("heures")
-            if ev.modele_id in tri.get("modeles_retires", []):
+            # Adam (28/12) : une annonce en ligne depuis plus d'un mois est en général vendue. Date de mise en ligne
+            # lue sur l'annonce ([EN_LIGNE=…]) ; à défaut, première fois vue par nos relevés (borne basse).
+            m_el = re.search(r"\[EN_LIGNE=(\d{4}-\d{2}-\d{2})\]", l.texte or "")
+            en_ligne = EN_LIGNE.get(d["id"]) or (m_el.group(1) if m_el else None) or d["premiere_vue"][:10]
+            d["en_ligne_depuis"] = en_ligne
+            age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(en_ligne[:10]).date()).days
+            if age > tri.get("age_max_jours", 9999):
+                rejets["en ligne depuis plus d'un mois (sans doute vendue)"] = rejets.get("en ligne depuis plus d'un mois (sans doute vendue)", 0) + 1
+            elif ev.modele_id in tri.get("modeles_retires", []):
                 rejets["modèle retiré du suivi"] = rejets.get("modèle retiré du suivi", 0) + 1
             elif probleme and not tri.get("garder_pro_endommagees", True):
                 rejets["abîmée, vendue ou réservée aux pros"] = rejets.get("abîmée, vendue ou réservée aux pros", 0) + 1

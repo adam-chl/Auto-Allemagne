@@ -108,7 +108,7 @@ CONSIGNE_LISTE = ('Output one line per listing, semicolon-separated, no header, 
 CONSIGNE_ANNONCE = ("One line: DAMAGED=yes/no (vehicle marked damaged/endommagé/accidenté/non roulant, or description mentions "
                     "defect, engine/gearbox/timing chain/clutch problem, warning lights, emergency mode, export/trade only); "
                     "short evidence quote. Then SELLER=dealer name. Then VAT=incl/excl: excl if the displayed price is net of VAT (netto, zzgl. MwSt., "
-                    "excl. BTW, HTVA, hors TVA), and then the price including VAT.")
+                    "excl. BTW, HTVA, hors TVA), and then the price including VAT. Then ONLINE=date the ad was published (YYYY-MM-DD) if the page shows it, else ONLINE=?.")
 
 
 def urls(recherches=RECHERCHES, base=BASE, en_plus=RECHERCHES_URL) -> list[str]:
