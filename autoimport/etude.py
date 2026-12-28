@@ -589,7 +589,7 @@ def main():
             f"{n_releve} annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le {RELEVE_ETRANGER} "
             f"(compactes et berlines, plus les utilitaires légers), et {len(fra)} en France (AutoScout24.fr, La Centrale), "
             f"relevé France du {RELEVE_FRANCE}.",
-            "Relevé refait par Claude tous les jours vers 6 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle "
+            "Relevé refait par Claude tous les jours vers 12 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle "
             "annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). "
             "Le marché français est relevé à nouveau chaque lundi matin.",
             "Modèles suivis : Polo 5, Clio 4 (et Clio 3 en Belgique seulement), Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, "
