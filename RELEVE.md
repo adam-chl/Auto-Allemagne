@@ -22,3 +22,12 @@ mobile.de et leboncoin ne sont jamais ouverts (interdit aux robots).
    (`cp data/etude/france.csv /tmp/fr/zz_ancien.txt`) pour ne pas perdre d'historique, puis
    `python -m autoimport.releve assembler_france /tmp/fr` et relancer `python -m autoimport.etude`.
 5. `python -m pytest -q`, puis commit et push sur `main` (message « Relevé du marché du … »).
+
+## Date de mise en ligne (règle d'Adam, 28/12)
+Une annonce en ligne depuis plus de 30 jours est retirée du site (`tri.age_max_jours`), car elle est en général déjà vendue.
+- AutoScout24 : la date n'est pas dans le texte visible. Elle est dans le JSON de la page, balise `__NEXT_DATA__`, champ
+  `props.pageProps.listingDetails.createdTimestampWithOffset`. Pour chaque **nouvelle** annonce candidate, à rythme lent
+  (une page toutes les 20 s au moins), ajoute `id;AAAA-MM-JJ;modèle;ville` à `data/etude/dates_en_ligne.csv`.
+  En cas de conflit au `git pull --rebase`, garde les lignes des deux côtés.
+- Autres sources : jeton `[EN_LIGNE=AAAA-MM-JJ]` dans le verdict ou dans la note mobile.de.
+- Sans date, le site compte depuis la première fois où un relevé a vu l'annonce (`premiere_vue.json`).

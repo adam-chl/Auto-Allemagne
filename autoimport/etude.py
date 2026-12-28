@@ -205,6 +205,13 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
 
 
 VERIFS, PRIX_TTC = _charger_verifs()
+# Dates de mise en ligne AutoScout24 (champ createdTimestampWithOffset de la page) : id;AAAA-MM-JJ;modèle;ville
+_DATES = ETUDE / "dates_en_ligne.csv"
+if _DATES.exists():
+    for _l in _DATES.read_text(encoding="utf-8").splitlines():
+        _c = _l.split(";")
+        if len(_c) >= 2 and re.match(r"\d{4}-\d{2}-\d{2}", _c[1].strip()):
+            EN_LIGNE.setdefault(_c[0].strip(), _c[1].strip()[:10])
 MAINTENANT = datetime.now(timezone.utc).isoformat(timespec="minutes")
 _ECARTEES_FICHIER = Path(__file__).resolve().parent.parent / "data" / "ecartees.json"
 ECARTEES = {e["id"] for e in json.loads(_ECARTEES_FICHIER.read_text(encoding="utf-8"))} if _ECARTEES_FICHIER.exists() else set()
