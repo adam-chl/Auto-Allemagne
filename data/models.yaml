@@ -57,6 +57,40 @@ modeles:
       - {id: rs, nom: "RS 200/220 EDC", carburant: essence, kw: [147, 162], annees: [2013, 2019], verdict: eviter, note: "boîte EDC6 coûteuse, hors cible"}
       - {id: 1.5-dci, nom: "1.5 dCi 75/90/110 ch", carburant: diesel, kw: [55, 66, 81], annees: [2012, 2019], verdict: ok, delta_prix: 0, co2: 90, cv: 4, note: "faire contrôler les injecteurs"}
 
+  clio5:
+    revente: facile
+    marque_implicite: true
+    nom: "Renault Clio 5"
+    marque: renault
+    motif: '\bclio\b'
+    gen_motif: '\bclio\s*(5|v)\b(?![.,]\d)'
+    exclure_motif: '\bclio\s*(4|iv|iii|3|2|ii)\b(?![.,]\d)|\brs\b|\bestate\b|\bgrandtour\b'
+    annees: [2019, 2023]
+    prix_fr: {2019: 11000, 2020: 12000, 2021: 13000, 2022: 14000, 2023: 15000}
+    moteurs:
+      - {id: c5-1.0-sce, nom: "1.0 SCe 65/75 ch", carburant: essence, kw: [48, 49, 53, 55], annees: [2019, 2023], verdict: ok, delta_prix: -800, co2: 118, cv: 4}
+      - {id: c5-1.0-tce, nom: "1.0 TCe 90/100 ch", carburant: essence, kw: [67, 74], annees: [2019, 2023], verdict: ok, delta_prix: 0, co2: 115, cv: 5}
+      - {id: c5-1.3-tce, nom: "1.3 TCe 130/140 ch", carburant: essence, kw: [96, 103], annees: [2019, 2023], verdict: ok, delta_prix: 800, co2: 128, cv: 7}
+      - {id: c5-1.5-bluedci, nom: "1.5 Blue dCi 85/100/115 ch", carburant: diesel, kw: [63, 74, 85], annees: [2019, 2023], verdict: ok, delta_prix: 300, co2: 100, cv: 4}
+      - {id: c5-etech, nom: "E-Tech hybride 140/145 ch", carburant: hybride, kw: [103, 105], annees: [2020, 2023], verdict: prudence, delta_prix: 1500, co2: 96, cv: 4, note: "boîte multimode E-Tech : demander l'historique d'entretien"}
+
+  megane4:
+    revente: correcte
+    marque_implicite: true
+    nom: "Renault Mégane 4"
+    marque: renault
+    motif: '\bm[ée]gane\b'
+    exclure_motif: '\bm[ée]gane\s*(3|iii|2|ii|e-tech\s*electric)\b(?![.,]\d)|\brs\b|\br\.s\.|\btrophy\b|\bestate\b|\bgrandtour\b|\bsporter\b|\bcabrio\w*|\bcoup[ée]-cabriolet\b'
+    annees: [2016, 2022]
+    prix_fr: {2016: 9500, 2017: 10500, 2018: 11500, 2019: 12500, 2020: 13500, 2021: 14500, 2022: 15500}
+    moteurs:
+      - {id: m4-1.2-tce, nom: "1.2 TCe 100/130 ch (H5Ft)", carburant: essence, kw: [74, 97], annees: [2016, 2018], verdict: prudence, delta_prix: -500, co2: 120, cv: 6, note: "1.2 TCe H5Ft : surveiller la consommation d'huile et la chaîne, exiger l'historique"}
+      - {id: m4-1.3-tce, nom: "1.3 TCe 115/140/160 ch", carburant: essence, kw: [85, 103, 117], annees: [2018, 2022], verdict: ok, delta_prix: 300, co2: 125, cv: 6}
+      - {id: m4-1.5-dci, nom: "1.5 dCi / Blue dCi 90-115 ch", carburant: diesel, kw: [66, 70, 81, 85], annees: [2016, 2022], verdict: ok, delta_prix: 0, co2: 98, cv: 5}
+      - {id: m4-1.6-dci, nom: "1.6 dCi 130/165 ch", carburant: diesel, kw: [96, 120], annees: [2016, 2018], verdict: ok, delta_prix: 500, co2: 103, cv: 7}
+      - {id: m4-1.7-bluedci, nom: "1.7 Blue dCi 120/150 ch", carburant: diesel, kw: [88, 110], annees: [2018, 2020], verdict: prudence, delta_prix: 500, co2: 115, cv: 7, note: "moteur récent et peu diffusé : historique à exiger"}
+      - {id: m4-gt, nom: "1.6 TCe 205 GT / RS", carburant: essence, kw: [151, 205, 221], annees: [2016, 2022], verdict: eviter, note: "sportive hors cible, boîte EDC"}
+
   golf6:
     revente: correcte
     marque_implicite: true

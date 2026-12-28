@@ -216,3 +216,14 @@ def test_carte_grise_plus_de_10_ans_et_2027():
     assert prix_cheval(a, 2014, date(2026, 12, 26)) == 68.95 / 2
     assert prix_cheval(a, 2018, date(2027, 1, 2)) == 71.95
     assert prix_cheval(a, 2016, date(2027, 1, 2)) == 71.95 / 2
+
+
+def test_clio5_megane4():
+    from autoimport.listing import Listing
+    def l(t, a, kw, c):
+        return Listing(source="t", pays="DE", titre=t, prix=8000, km=90000, annee=a, kw=kw, carburant=c, boite=None,
+                       vendeur=None, texte=t, url="")
+    assert CAT.identifier(l("Renault Clio V TCe 100 Zen", 2020, 74, "essence")).modele_id == "clio5"
+    assert CAT.identifier(l("Renault Clio 0.9 TCe 90 Limited", 2019, 66, "essence")).modele_id == "clio4"
+    assert CAT.identifier(l("Renault Megane 1.5 Blue dCi 115", 2019, 85, "diesel")).modele_id == "megane4"
+    assert CAT.carrosserie_exclue(l("Renault Megane Grandtour 1.5 dCi", 2018, 81, "diesel"))

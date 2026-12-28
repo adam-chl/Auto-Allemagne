@@ -36,6 +36,9 @@ RECHERCHES = [
     ("volkswagen/polo", VOITURE + "fregfrom=2014&pricefrom=4500&priceto=8000&fuel=D", 1),
     ("renault/clio", VOITURE + "fregfrom=2013&pricefrom=2500&priceto=8000", 1),
     ("renault/clio", VOITURE + "fregfrom=2013&pricefrom=3500&priceto=8000&fuel=D", 1),
+    # Clio 5 et Mégane 4 (ajoutées le 28/12 à la demande d'Adam)
+    ("renault/clio", VOITURE + "fregfrom=2019&pricefrom=5500&priceto=10000", 2),
+    ("renault/megane", VOITURE + "fregfrom=2016&pricefrom=4500&priceto=10000", 2),
     ("mercedes-benz/a-180", VOITURE + "fregfrom=2013&pricefrom=5500&priceto=10000", 1),
     ("audi/a3", VOITURE + "fregfrom=2013&pricefrom=4500&priceto=10000", 1),
     # retiré du suivi le 27/12 :     ("seat/leon", VOITURE + "fregfrom=2013&pricefrom=4000&priceto=10000", 1),
@@ -68,6 +71,8 @@ RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefro
 RECHERCHES_FR = [
     ("volkswagen/polo", VOITURE + "fregfrom=2010&fregto=2017&pricefrom=3000&priceto=14000", 2),
     ("renault/clio", VOITURE + "fregfrom=2012&fregto=2019&pricefrom=3000&priceto=14000", 2),
+    ("renault/clio", VOITURE + "fregfrom=2019&fregto=2022&pricefrom=7000&priceto=17000", 2),
+    ("renault/megane", VOITURE + "fregfrom=2016&fregto=2021&pricefrom=6000&priceto=18000", 2),
     ("renault/clio", VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=8000", 1),
     ("volkswagen/golf", VOITURE + "fregfrom=2009&fregto=2013&pricefrom=3000&priceto=12000", 1),
     ("volkswagen/golf", VOITURE + "fregfrom=2013&fregto=2020&pricefrom=5000&priceto=20000", 3),

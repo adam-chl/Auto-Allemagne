@@ -53,13 +53,19 @@
   <h1>Annonces import auto</h1>
   <div class="mut" id="meta">Chargement…</div>
 </header>
-<div class="onglets"><button id="t-etude" class="on">Étude</button><button id="t-pro">🛠️ Pro / endommagées</button><button id="t-favoris">⭐ Favoris</button><button id="t-infos">ℹ️ Infos site</button></div>
+<div class="onglets"><button id="t-etude" class="on">🚗 Voitures</button><button id="t-util">🚐 Utilitaires</button><button id="t-pro">🛠️ Pro / endommagées</button><button id="t-favoris">⭐ Favoris</button><button id="t-infos">ℹ️ Infos site</button></div>
 <section class="etude" id="v-etude">
   <h2 id="e-titre-imp">Voitures à importer</h2>
   <div class="filtres" id="f-etude" style="padding:0 0 12px"></div>
   <div class="grille" id="e-imp"></div>
   <h2 id="e-titre-fr">Bonnes affaires en France</h2>
   <div class="grille" id="e-fr"></div>
+</section>
+<section class="etude" id="v-util" hidden>
+  <p class="mut">Utilitaires (Kangoo, Berlingo, Partner, Citan, Vito, Trafic / Vivaro). Revente calculée sur les prix leboncoin de particuliers, ou à défaut sur le prix pro français moins 15 %.</p>
+  <h2 id="u-titre">Utilitaires à importer</h2>
+  <div class="filtres" id="f-util" style="padding:0 0 12px"></div>
+  <div class="grille" id="u-liste"></div>
 </section>
 <section class="etude" id="v-pro" hidden>
   <p class="mut">Voitures vendues abîmées, avec un défaut signalé, ou réservées aux pros et à l'export. La marge est calculée comme si la voiture était saine : compte les réparations en plus, et vérifie qu'un particulier peut l'acheter.</p>
@@ -154,7 +160,6 @@ function filtres(id, donnees, rendu, avecSuspect) {
   const num = (k, ph, w = 120) => `<input data-k="${k}" type="number" placeholder="${ph}" style="width:${w}px">`;
   const el = document.getElementById(id);
   el.innerHTML =
-    sel("type", "Voitures et utilitaires", ["voiture", "utilitaire"], v => v === "voiture" ? "Voitures seulement" : "Utilitaires seulement") +
     sel("modele", "Tous les modèles", uniq("modele")) +
     sel("pays", "Tous les pays", uniq("pays")) +
     sel("carburant", "Tous carburants", uniq("carburant")) +
@@ -180,8 +185,7 @@ function appliquer(donnees, f) {
   const n = k => f[k] === "" || f[k] == null ? null : Number(f[k]);
   let l = donnees.filter(d =>
     ["modele", "pays", "carburant", "boite", "vendeur", "revente_niveau", "source"].every(k => !f[k] || d[k] === f[k]) &&
-    (!f.type || (f.type === "utilitaire") === !!d.utilitaire) &&
-    (!f.finition || (d.finition || d.titre || "").toLowerCase().includes(f.finition.toLowerCase())) &&
+        (!f.finition || (d.finition || d.titre || "").toLowerCase().includes(f.finition.toLowerCase())) &&
     (n("prix_max") == null || d.prix <= n("prix_max")) && (n("km_max") == null || (d.km ?? 0) <= n("km_max")) &&
     (n("annee_min") == null || d.annee >= n("annee_min")) && (n("marge_min") == null || d.marge >= n("marge_min")) &&
     (n("trajet_max") == null || (d.trajet && d.trajet.heures <= n("trajet_max"))) &&
@@ -227,12 +231,20 @@ fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
     j.marche.map(x => `<tr><td>${esc(x.modele)}</td><td>${esc(x.moteur)}</td><td class="n">${eur(x.prix_fr)} <span class="mut">(${x.n_fr})</span></td><td class="n">${Math.round(x.annee_fr)} · ${Math.round(x.km_fr/1000)}k</td><td class="n">${eur(x.prix_etr)} <span class="mut">(${x.n_etr})</span></td><td class="n">${Math.round(x.annee_etr)} · ${Math.round(x.km_etr/1000)}k</td><td class="n"><b>${x.ecart} %</b></td></tr>`).join("");
   const maj = new Date(j.date).toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"});
   document.getElementById("meta").textContent = `Mise à jour automatique toutes les 12 h · dernière le ${maj}`;
-  const saines = j.importables.filter(d => !d.abimee), pro = j.importables.filter(d => d.abimee);
+  const saines = j.importables.filter(d => !d.abimee && !d.utilitaire), utils = j.importables.filter(d => !d.abimee && d.utilitaire),
+        pro = j.importables.filter(d => d.abimee);
   filtres("f-etude", saines, f => {
     const l = appliquer(saines, f);
     document.getElementById("e-titre-imp").textContent = `Voitures à importer (${l.length} sur ${saines.length})`;
     document.getElementById("e-imp").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune annonce pour ces filtres.</div>';
   }, true);
+  filtres("f-util", utils, f => {
+    const l = appliquer(utils, f);
+    document.getElementById("u-titre").textContent = `Utilitaires à importer (${l.length} sur ${utils.length})`;
+    document.getElementById("u-liste").innerHTML = l.map(carte).join("") || '<div class="vide">Aucune annonce pour ces filtres.</div>';
+  }, true);
+  document.getElementById("t-etude").textContent = `🚗 Voitures (${saines.length})`;
+  document.getElementById("t-util").textContent = `🚐 Utilitaires (${utils.length})`;
   filtres("f-pro", pro, f => {
     const l = appliquer(pro, f);
     document.getElementById("p-titre").textContent = `Pro / endommagées (${l.length} sur ${pro.length})`;
@@ -245,7 +257,7 @@ fetch("etude.json", {cache: "no-store"}).then(r => r.json()).then(j => {
 }).catch(() => {});
 
 function onglet(e) {
-  for (const k of ["etude", "pro", "favoris", "infos"]) {
+  for (const k of ["etude", "util", "pro", "favoris", "infos"]) {
     document.getElementById("v-" + k).hidden = k !== e;
     document.getElementById("t-" + k).classList.toggle("on", k === e);
   }
@@ -254,9 +266,10 @@ function onglet(e) {
 rendreFavoris(); rendreEcartees();
 document.getElementById("t-favoris").onclick = () => onglet("favoris");
 document.getElementById("t-etude").onclick = () => onglet("etude");
+document.getElementById("t-util").onclick = () => onglet("util");
 document.getElementById("t-pro").onclick = () => onglet("pro");
 document.getElementById("t-infos").onclick = () => onglet("infos");
-if (["#pro", "#favoris", "#infos"].includes(location.hash)) onglet(location.hash.slice(1));
+if (["#util", "#pro", "#favoris", "#infos"].includes(location.hash)) onglet(location.hash.slice(1));
 </script>
 </body>
 </html>

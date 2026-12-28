@@ -1,9 +1,9 @@
 {
- "date": "2026-12-28T00:39+00:00",
+ "date": "2026-12-28T00:45+00:00",
  "methode": [
   "984 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 27 décembre 2026 à 17 h (compactes et berlines, plus les utilitaires légers), et 863 en France (AutoScout24.fr, La Centrale), relevé France du 26 décembre 2026 à 14 h.",
   "Relevé refait par Claude tous les jours vers 12 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
-  "Modèles suivis : Polo 5, Clio 4 (et Clio 3 en Belgique seulement), Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Leon 3, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Caddy, Citan, Vito et Trafic/Vivaro.",
+  "Modèles suivis : Polo 5, Clio 4 et 5 (et Clio 3 en Belgique seulement), Mégane 4, Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Citan, Vito et Trafic/Vivaro (onglet Utilitaires).",
   "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
   "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude seulement par tes alertes email. Marktplaats et 2dehands, relevés le 20 décembre, n'avaient aucune annonce rentable.",
   "Filtres : modèles et moteurs fiables de la liste, moins de 170 000 km, prix d'achat sous 10 000 € (8 000 € pour Polo et Clio), aucune mention suspecte (accident, moteur HS, export…). Breaks (Variant, Estate, Grandtour, SW, Combi, ST), Golf Plus et Sportsvan, et versions société sont exclus. Comme le titre ne dit pas toujours qu'il s'agit d'un break, chaque recherche a aussi été refaite avec le filtre carrosserie « break » d'AutoScout24 pour écarter ces annonces une par une. Les breaks sont aussi retirés des prix France de comparaison.",
@@ -20,9 +20,9 @@
   "moteur à éviter": 163,
   "plus de 7 h de route": 99,
   "abîmée, vendue ou réservée aux pros": 84,
-  "pas assez de prix France": 58,
+  "pas assez de prix France": 59,
   "moteur non reconnu": 37,
-  "modèle non surveillé": 19,
+  "modèle non surveillé": 18,
   "carrosserie ou usage exclu": 17,
   "modèle retiré du suivi": 15,
   "année 2021 hors génération": 13,
