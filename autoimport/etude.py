@@ -286,7 +286,7 @@ def lire_csv(nom: str, etranger: bool) -> list[Listing]:
                         boite=boite, vendeur=vendeur, texte=" · ".join(x for x in (titre, d["ville"], d.get("note", "")) if x), url=d.get("url", ""))
             l.ville = d["ville"]
             l.photo = d.get("photo", "")
-            l.note_releve = d.get("note", "")
+            l.note_releve = re.sub(r"\s*\[(KANGOO2|A_CONFIRMER|LOIN_OK|FOURGON|PASSAGERS|MAXI|COURROIE)\]", "", d.get("note", "")).strip()
             if not l.url:
                 l.url = lien_annonce_as24(titre, l.photo)
             if any(mot in titre.lower() and v == d["ville"] and p == l.prix for mot, v, p in BREAKS):
@@ -444,14 +444,20 @@ def main():
         d["lien_direct"] = bool(l.url)
         m_id = _ID_AS24.search(f"{l.url} {d['photo'] or ''}")
         d["id"] = m_id.group(1) if m_id else l.cle
-        if d["id"] in ECARTEES or l.cle in ECARTEES:
+        m_mde = re.search(r"mobile\.de/.*[?&]id=(\d+)", l.url or "")
+        if d["id"] in ECARTEES or l.cle in ECARTEES or (m_mde and f"mobile.de:{m_mde.group(1)}" in ECARTEES):
             continue
+        if "[A_CONFIRMER]" in (l.texte or ""):   # jeton posé dans la note d'un relevé mobile.de
+            DOUTES.add(d["id"])
         d["premiere_vue"] = PREMIERE_VUE.setdefault(d["id"], MAINTENANT)
         v = verif(l.url, d["photo"])
         # Abîmée ou réservée aux pros : gardée, mais rangée à part (case à cocher sur le site).
         probleme = v[1] if v and v[0] == "ko" else (
             "mention suspecte dans l'annonce : « " + " », « ".join(dict.fromkeys(
-                re.sub(r"\(\?.*\)|[?\\]", "", x).strip() for x in ev.analyse.drapeaux)) + " »" if ev.analyse and ev.analyse.drapeaux else "")
+                re.sub(r"\(\?.*\)|[?\\]", "", x).strip() for x in ev.analyse.drapeaux)) + " »"
+            # mobile.de : la note est déjà une relecture humaine (texte et photos) ; les annonces à refuser
+            # vont dans mobilede_ecartees, donc ses mots (« huile », « voyants »…) ne cachent pas l'annonce.
+            if ev.analyse and ev.analyse.drapeaux and l.source != "mobile.de" else "")
         d["abimee"] = bool(probleme)
         d["types_probleme"] = types_probleme(probleme)
         if ev.retenue:
@@ -502,7 +508,8 @@ def main():
             elif (re.search(r"\b(3|drei)\s*-?\s*(portes|p|t[üu]r\w*|trg|deurs|drs|d)\b", f"{l.titre} {l.texte or ''}", re.I)
                   and d["marge"] < tri.get("marge_min_3_portes", 0)):
                 rejets["3 portes"] = rejets.get("3 portes", 0) + 1
-            elif h and h > tri.get("trajet_max_heures", 99) and d["marge"] < tri.get("marge_exception_trajet", 0):
+            elif (h and h > tri.get("trajet_max_heures", 99) and d["marge"] < tri.get("marge_exception_trajet", 0)
+                  and "[LOIN_OK]" not in (l.texte or "")):   # [LOIN_OK] : vraie affaire gardée malgré la distance
                 rejets[f"plus de {tri['trajet_max_heures']} h de route"] = rejets.get(f"plus de {tri['trajet_max_heures']} h de route", 0) + 1
             else:
                 if d["id"] in DOUTES:

@@ -109,7 +109,7 @@ def evaluer(l: Listing, cat: Catalogue, cfg: dict, base: BasePrixFR, tolerer_dra
     decote_lenteur = cat.cfg["revente"][ev.revente_niveau]["decote"]
     fragile = 0.10 if est.comparables < 6 else 0   # peu d'annonces françaises : prudence
     ev.revente = int(round(est.prix * (1 - cfg["revente"]["decote_negociation"] - decote_lenteur - fragile), -1))
-    if re.search(r"sans\s+clim|ohne\s+klima|geen\s+airco", f"{l.titre} {l.texte or ''}", re.I):
+    if re.search(r"sans\s+clim|pas\s+de\s+clim|ohne\s+klima|geen\s+airco", f"{l.titre} {l.texte or ''}", re.I):
         ev.revente -= 500   # une voiture sans clim se revend nettement moins bien en France
     ev.frais = calculer_frais(cfg, l.pays, mot, l.annee, l.texte)
     # Utilitaires à courroie (tous sauf Vito, à chaîne) : courroie à prévoir sans preuve de remplacement.
@@ -131,6 +131,8 @@ LBC_CLIO_POLO = yaml.safe_load((_ETUDE / "leboncoin_clio4_polo5.yaml").read_text
     if (_ETUDE / "leboncoin_clio4_polo5.yaml").exists() else None
 LBC_AUTRES = yaml.safe_load((_ETUDE / "leboncoin_autres_modeles.yaml").read_text(encoding="utf-8")) \
     if (_ETUDE / "leboncoin_autres_modeles.yaml").exists() else None
+LBC_MEGANE_CLIO5 = yaml.safe_load((_ETUDE / "leboncoin_megane4_clio5.yaml").read_text(encoding="utf-8")) \
+    if (_ETUDE / "leboncoin_megane4_clio5.yaml").exists() else None
 _SPORTIVES = re.compile(r"\b(gti|gtd|rs|r\.?s\.?\s*line|gt\s*line|wrc|tce\s*120|s1|s3|m1\d\di|m1\d\dd|golf\s*r)\b", re.I)
 
 
@@ -146,6 +148,12 @@ def _groupe_autres(ident, l: Listing, var: str) -> str | None:
         return {"golf7": "golf7", "audi_a3": "a3", "serie1": "serie1", "audi_a1": "a1"}[m] + "_" + c
     if m == "classe_a":
         return "classe_a_" + c
+    if m == "megane4":   # hors GT, RS et plus de 200 ch
+        return None if (l.kw or 0) > 147 or re.search(r"\bgt\b|\brs\b|trophy", l.titre, re.I) else "megane4_" + c
+    if m == "clio5":   # essence 65-100 ch ; diesel 2020-2021 seulement ; ni hybride ni 130 ch
+        if c == "essence":
+            return "clio5_essence" if (l.kw or 0) <= 74 else None
+        return "clio5_diesel" if l.annee in (2020, 2021) else None
     if m == "p208":
         return "208_diesel" if c == "diesel" else "208_essence_moins_de_100ch" if (l.kw or 0) < 74 else None
     return None
@@ -153,7 +161,10 @@ def _groupe_autres(ident, l: Listing, var: str) -> str | None:
 
 def _formule_autres(ident, l: Listing, var: str) -> tuple[float, dict] | None:
     g = _groupe_autres(ident, l, var)
-    c = LBC_AUTRES.get(g) if LBC_AUTRES and g else None
+    src = LBC_MEGANE_CLIO5 if g and g.startswith(("megane4", "clio5")) else LBC_AUTRES
+    c = src.get(g) if src and g else None
+    if c is not None:
+        c.setdefault("_date", src["date"])
     if not c:
         return None
     ch = (l.kw or 0) * 1.36
@@ -189,7 +200,8 @@ def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
         auto = 1 if l.boite == "auto" else 0
         x = c["b0"] + c["b1"] * (l.annee - 2014) + c["b2"] * (l.km / 1000 - 120) + c["b3"] * fort + c["b4"] * auto
     elif LBC_AUTRES and not _SPORTIVES.search(l.titre) and (r := _formule_autres(ident, l, cat.variante_utilitaire(l))):
-        (x, c), date = r, LBC_AUTRES["date"]
+        (x, c) = r
+        date = c.get("_date", LBC_AUTRES["date"])
     else:
         return None
     if "estimation basse" in t:   # jeton [BAS] : bas de la fourchette (−0,11 ≈ quartile bas des autres formules)
