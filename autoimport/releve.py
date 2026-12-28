@@ -49,9 +49,11 @@ RECHERCHES = [
     ("audi/a1", VOITURE + "fregfrom=2011&pricefrom=4000&priceto=10000", 2),
     ("peugeot/208", VOITURE + "fregfrom=2013&pricefrom=3000&priceto=8000", 2),
     # utilitaires : tranches de prix pour ne pas s'arrêter aux moins chers (Kangoo : plus de 380 annonces)
-    ("renault/kangoo", "fregfrom=2011&pricefrom=3000&priceto=5000", 3),
-    ("renault/kangoo", "fregfrom=2011&pricefrom=5000&priceto=7000", 3),
-    ("renault/kangoo", "fregfrom=2011&pricefrom=7000&priceto=10000", 2),
+    # Kangoo : tranches étroites, sinon le relevé s'arrête avant la fin (56 annonces manquées le 28/12)
+    ("renault/kangoo", "fregfrom=2010&pricefrom=2000&priceto=4000", 3),
+    ("renault/kangoo", "fregfrom=2010&pricefrom=4000&priceto=5500", 3),
+    ("renault/kangoo", "fregfrom=2010&pricefrom=5500&priceto=7000", 3),
+    ("renault/kangoo", "fregfrom=2010&pricefrom=7000&priceto=10000", 3),
     ("citroen/berlingo", "fregfrom=2011&pricefrom=3500&priceto=6000", 1),
     ("citroen/berlingo", "fregfrom=2011&pricefrom=6000&priceto=10000", 1),
     ("peugeot/partner", "fregfrom=2011&pricefrom=3500&priceto=6000", 1),

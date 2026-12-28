@@ -191,6 +191,8 @@ def estimer_leboncoin(cat: Catalogue, ident, l: Listing) -> Estimation | None:
         (x, c), date = r, LBC_AUTRES["date"]
     else:
         return None
+    if "estimation basse" in t and "quartile_bas" in c:   # jeton [BAS] : prendre le bas de la fourchette
+        x += c["quartile_bas"]
     return Estimation(int(round(math.exp(x), -1)), f"formule leboncoin ({c['n']} annonces de particuliers, {date})", c["n"])
 
 

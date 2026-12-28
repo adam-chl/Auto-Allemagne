@@ -171,7 +171,7 @@ PHOTOS = _charger_photos()
 
 VERSIONS: dict[str, list[str]] = {}
 DOUTES: set[str] = set()   # [A_CONFIRMER] : annonce douteuse, rangée en fin de liste avec une alerte
-MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi", "COURROIE": "courroie changée"}
+MOTS_VERSION = {"FOURGON": "fourgon", "PASSAGERS": "5 places", "MAXI": "maxi", "COURROIE": "courroie changée", "BAS": "estimation basse"}
 
 
 def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
@@ -190,10 +190,10 @@ def _charger_verifs() -> tuple[dict[str, tuple[str, str]], dict[str, int]]:
                 # Version vue sur les photos : [FOURGON], [PASSAGERS], [MAXI]
                 if "[A_CONFIRMER]" in raison:
                     DOUTES.add(i.strip())
-                v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI|COURROIE)\]", raison)
+                v = re.findall(r"\[(FOURGON|PASSAGERS|MAXI|COURROIE|BAS)\]", raison)
                 if v:
                     VERSIONS[i.strip()] = v
-                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE|A_CONFIRMER)\]", "", raison).strip()
+                raison = re.sub(r"\s*\[(TTC=\d+|FOURGON|PASSAGERS|MAXI|COURROIE|A_CONFIRMER|BAS)\]", "", raison).strip()
                 out[i.strip()] = (verdict.strip(), raison)
     return out, ttc
 
