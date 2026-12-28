@@ -169,7 +169,10 @@ def _formule_autres(ident, l: Listing, var: str) -> tuple[float, dict] | None:
         return None
     ch = (l.kw or 0) * 1.36
     # Classe A : leboncoin surévalue (packs AMG), La Centrale ~11 % plus bas : on prend le quartile bas.
-    x = (c.get("quartile_bas", 0) if g.startswith("classe_a") else 0) + c["b0"] + c["b1"] * (l.annee - c["an0"]) + c["b2"] * (l.km / 1000 - c["km0"])
+    # Classe A, Golf 7, A3, Série 1 : on prend le quartile bas. La formule ne voit ni la finition ni les options,
+    # et ces modèles sont très offerts sur leboncoin : les prix affichés surestiment la revente d'une finition de base
+    # (comparaison avec les analyses détaillées du 28/12 : Golf Trendline, 116i, A3 de base).
+    x = (c.get("quartile_bas", 0) if g.startswith(("classe_a", "golf7", "a3_", "serie1")) else 0) + c["b0"] + c["b1"] * (l.annee - c["an0"]) + c["b2"] * (l.km / 1000 - c["km0"])
     for nom, b in (c.get("bonus") or {}).items():
         if nom == "auto" and l.boite == "auto":
             x += b

@@ -180,7 +180,7 @@ modeles:
     marque: audi
     motif: '\ba3\b'
     exclure_motif: '\b(8p|8y|s3|rs3|e-tron|cabrio)\b'
-    annees: [2012, 2020]
+    annees: [2013, 2020]   # 8V Sportback livrée à partir de 2013 ; une A3 de 2013 peut encore être une 8P : vérifier sur photo
     prix_max_achat: 10000
     prix_fr: {2012: 10300, 2013: 11000, 2014: 11800, 2015: 12800, 2016: 13800, 2017: 15000, 2018: 16000, 2019: 17500, 2020: 19000}
     moteurs:
