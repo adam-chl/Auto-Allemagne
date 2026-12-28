@@ -46,7 +46,7 @@ SLUGS = {
     "yaris3_hybride": "toyota/yaris", "auris_hybride": "toyota/auris",
     "clio3": "renault/clio", "audi_a1": "audi/a1", "p208": "peugeot/208", "kangoo2": "renault/kangoo",
     "berlingo2": "citroen/berlingo", "partner2": "peugeot/partner", "caddy": "volkswagen/caddy",
-    "citan": "mercedes-benz/citan", "vito": "mercedes-benz/vito", "trafic": "renault/trafic",
+    "citan": "mercedes-benz/citan", "vito": "mercedes-benz/vito", "trafic": "renault/trafic", "vivaro": "opel/vivaro",
     "clio5": "renault/clio", "megane4": "renault/megane",
 }
 CODES_PAYS = {"DE": "D", "NL": "NL", "BE": "B", "FR": "F"}
@@ -595,7 +595,7 @@ def main():
             "Le marché français est relevé à nouveau chaque lundi matin.",
             "Modèles suivis : Polo 5, Clio 4 et 5 (et Clio 3 en Belgique seulement), Mégane 4, Golf 6 et 7, Classe A, Série 1, "
             "Audi A1 et A3, Peugeot 208, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, "
-            "Citan, Vito et Trafic/Vivaro (onglet Utilitaires).",
+            "Citan, Vito, Renault Trafic et Opel Vivaro (onglet Utilitaires).",
             "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est "
             "calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
             "mobile.de et leboncoin interdisent la lecture automatique de leurs pages : ils arrivent dans l'étude "

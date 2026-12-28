@@ -422,19 +422,36 @@ modeles:
   trafic:
     revente: correcte
     utilitaire: true
-    nom: "Renault Trafic / Opel Vivaro"
+    nom: "Renault Trafic"
     marque: renault
     marque_implicite: true
-    motif: '\b(trafic|vivaro)\b'
-    exclure_motif: '\b(e-vivaro|e-tech|camper|wohnmobil|vivaro[\s-]?e)\b'
+    motif: '\btrafic\b'
+    exclure_motif: '\b(vivaro|e-tech|camper|wohnmobil)\b'
     annees: [2010, 2020]
     prix_max_achat: 10000
     prix_fr: {2010: 7000, 2011: 7500, 2012: 8000, 2013: 8800, 2014: 9500, 2015: 11500, 2016: 12500, 2017: 13500, 2018: 15000, 2019: 16500, 2020: 18000}
     moteurs:
-      - {id: tf-2.0-dci, nom: "2.0 dCi/CDTI 90/115 ch", carburant: diesel, kw: [66, 84, 85], annees: [2010, 2014], verdict: ok, delta_prix: 0, cv: 7}
-      - {id: tf-2.5-dci, nom: "2.5 dCi/CDTI 146 ch", carburant: diesel, kw: [107], annees: [2010, 2014], verdict: prudence, delta_prix: 300, cv: 9, note: "joint de culasse et turbo à vérifier"}
-      - {id: tf-1.6-dci, nom: "1.6 dCi/CDTI 95/115/120 ch", carburant: diesel, kw: [66, 70, 84, 85, 88], annees: [2014, 2020], verdict: ok, delta_prix: 0, cv: 7, note: "faire vérifier l'embrayage et le volant moteur"}
-      - {id: tf-1.6-dci-bt, nom: "1.6 dCi/CDTI biturbo 125/145 ch", carburant: diesel, kw: [92, 107], annees: [2014, 2020], verdict: prudence, delta_prix: 400, cv: 7, note: "double turbo plus fragile"}
+      - {id: tf-2.0-dci, nom: "2.0 dCi 90/115 ch", carburant: diesel, kw: [66, 84, 85], annees: [2010, 2014], verdict: ok, delta_prix: 0, cv: 7}
+      - {id: tf-2.5-dci, nom: "2.5 dCi 146 ch", carburant: diesel, kw: [107], annees: [2010, 2014], verdict: prudence, delta_prix: 300, cv: 9, note: "joint de culasse et turbo à vérifier"}
+      - {id: tf-1.6-dci, nom: "1.6 dCi 95/115/120 ch", carburant: diesel, kw: [66, 70, 84, 85, 88], annees: [2014, 2020], verdict: ok, delta_prix: 0, cv: 7, note: "faire vérifier l'embrayage et le volant moteur"}
+      - {id: tf-1.6-dci-bt, nom: "1.6 dCi biturbo 125/145 ch", carburant: diesel, kw: [92, 107], annees: [2014, 2020], verdict: prudence, delta_prix: 400, cv: 7, note: "double turbo plus fragile"}
+
+  vivaro:
+    revente: correcte
+    utilitaire: true
+    nom: "Opel Vivaro"
+    marque: opel
+    marque_implicite: true
+    motif: '\bvivaro\b'
+    exclure_motif: '\b(e-vivaro|vivaro[\s-]?(e|c|life)|trafic|camper|wohnmobil)\b'   # Vivaro C (2019+, base PSA) non suivi
+    annees: [2010, 2019]
+    prix_max_achat: 10000
+    prix_fr: {2010: 7000, 2011: 7500, 2012: 8000, 2013: 8800, 2014: 9500, 2015: 11500, 2016: 12500, 2017: 13500, 2018: 15000, 2019: 16500, 2020: 18000}
+    moteurs:
+      - {id: vv-2.0-dci, nom: "2.0 CDTI 90/115 ch", carburant: diesel, kw: [66, 84, 85], annees: [2010, 2014], verdict: ok, delta_prix: 0, cv: 7}
+      - {id: vv-2.5-dci, nom: "2.5 CDTI 146 ch", carburant: diesel, kw: [107], annees: [2010, 2014], verdict: prudence, delta_prix: 300, cv: 9, note: "joint de culasse et turbo à vérifier"}
+      - {id: vv-1.6-dci, nom: "1.6 CDTI 95/115/120 ch", carburant: diesel, kw: [66, 70, 84, 85, 88], annees: [2014, 2019], verdict: ok, delta_prix: 0, cv: 7, note: "faire vérifier l'embrayage et le volant moteur"}
+      - {id: vv-1.6-dci-bt, nom: "1.6 CDTI biturbo 125/145 ch", carburant: diesel, kw: [92, 107], annees: [2014, 2019], verdict: prudence, delta_prix: 400, cv: 7, note: "double turbo plus fragile"}
 
 # Carrosseries et usages exclus (demande d'Adam : pas de break ni de véhicule société).
 carrosseries_exclues: '\b(variant|estate|grand\s?tour\w*|sw|break|touring|sports\s?tourer|st|combi|kombi|avant|sportsvan|golf\s?plus|alltrack|stationwagen|soci[ée]t[ée]|utilitaire|2\s?places|n1|lkw|bedrijfswagen|grijs\s?kenteken|vu)\b'

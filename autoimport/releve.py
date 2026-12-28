@@ -63,6 +63,7 @@ RECHERCHES = [
     ("mercedes-benz/vito", "fregfrom=2010&pricefrom=7500&priceto=10000", 2),
     ("renault/trafic", "fregfrom=2010&pricefrom=4500&priceto=7500", 1),
     ("renault/trafic", "fregfrom=2010&pricefrom=7500&priceto=10000", 1),
+    ("opel/vivaro", "fregfrom=2010&fregto=2019&pricefrom=4500&priceto=10000", 2),
 ]
 RECHERCHES_URL = [CLIO3_BE + "&" + VOITURE + "fregfrom=2009&fregto=2013&pricefrom=1500&priceto=5000"] + CLIO_POLO_BENL
 
@@ -94,6 +95,7 @@ RECHERCHES_FR = [
     ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=13000", 1),
     ("mercedes-benz/vito", "fregfrom=2010&fregto=2020&pricefrom=13000&priceto=22000", 2),
     ("renault/trafic", "fregfrom=2010&fregto=2020&pricefrom=5000&priceto=22000", 1),
+    ("opel/vivaro", "fregfrom=2010&fregto=2019&pricefrom=5000&priceto=20000", 1),
 ]
 CONSIGNE_FRANCE = ('Output one line per listing, semicolon-separated, no header, no code fence, no other text: '
                    'title;price digits;MM/YYYY;km digits;kW digits;fuel;gearbox (auto/manuelle/?);city;pro/particulier')

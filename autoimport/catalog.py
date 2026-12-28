@@ -14,6 +14,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 _MARQUES = {
     "volkswagen": r"\b(vw|volkswagen)\b",
     "renault": r"\brenault\b",
+    "opel": r"\bopel\b",
     "mercedes": r"\b(mercedes|benz|mb)\b",
     "bmw": r"\bbmw\b",
     "audi": r"\baudi\b",

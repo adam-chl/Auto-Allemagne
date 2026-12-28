@@ -136,7 +136,7 @@ _SPORTIVES = re.compile(r"\b(gti|gtd|rs|r\.?s\.?\s*line|gt\s*line|wrc|tce\s*120|
 
 def _groupe_autres(ident, l: Listing, var: str) -> str | None:
     m, c = ident.modele_id, l.carburant
-    if m == "trafic":
+    if m in ("trafic", "vivaro"):   # formule commune : mêmes fourgons (Vivaro B = Trafic 3)
         return "trafic_vivaro_2014_et_avant" if l.annee <= 2014 else "trafic_vivaro_2015_et_apres"
     if m == "vito":
         return "vito_2014_et_avant" if l.annee <= 2014 else "vito_2015_et_apres"
