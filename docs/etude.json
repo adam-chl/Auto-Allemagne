@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01T10:46+00:00",
+ "date": "2027-01-01T16:49+00:00",
  "methode": [
-  "1099 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 1 janvier 2027 à 11 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
+  "1106 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 1 janvier 2027 à 18 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
   "Relevé refait par Claude tous les jours vers 12 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
   "Modèles suivis : Polo 5, Clio 4 et 5 (et Clio 3 en Belgique seulement), Mégane 4, Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Citan, Vito, Renault Trafic et Opel Vivaro (onglet Utilitaires).",
   "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
@@ -16,13 +16,13 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 429,
-  "moteur à éviter": 162,
+  "marge insuffisante": 434,
+  "moteur à éviter": 163,
   "plus de 7 h de route": 113,
-  "abîmée, vendue ou réservée aux pros": 105,
+  "abîmée, vendue ou réservée aux pros": 106,
   "en ligne depuis plus d'un mois (sans doute vendue)": 80,
-  "pas assez de prix France": 37,
-  "moteur non reconnu": 32,
+  "pas assez de prix France": 36,
+  "moteur non reconnu": 33,
   "carrosserie ou usage exclu": 22,
   "année 2021 hors génération": 15,
   "modèle non surveillé": 14,
@@ -233,15 +233,29 @@
    "modele": "Volkswagen Golf 7",
    "moteur": "1.2 TSI 85/105/110 ch",
    "n_fr": 20,
-   "n_etr": 46,
+   "n_etr": 47,
    "prix_fr": 8260.0,
    "annee_fr": 2014.0,
    "km_fr": 145000.0,
-   "prix_etr": 6000.0,
-   "annee_etr": 2013.5,
-   "km_etr": 150000.0,
-   "ecart": 25,
-   "n_ratio": 41
+   "prix_etr": 6000,
+   "annee_etr": 2014,
+   "km_etr": 150000,
+   "ecart": 26,
+   "n_ratio": 42
+  },
+  {
+   "modele": "Peugeot 208 (1re génération)",
+   "moteur": "1.2 VTi / PureTech 82 ch (atmosphérique)",
+   "n_fr": 9,
+   "n_etr": 17,
+   "prix_fr": 5050,
+   "annee_fr": 2017,
+   "km_fr": 86000,
+   "prix_etr": 3300,
+   "annee_etr": 2014,
+   "km_etr": 133000,
+   "ecart": 26,
+   "n_ratio": 17
   },
   {
    "modele": "BMW Série 1 (F20/F21)",
@@ -256,20 +270,6 @@
    "km_etr": 159000.0,
    "ecart": 25,
    "n_ratio": 8
-  },
-  {
-   "modele": "Peugeot 208 (1re génération)",
-   "moteur": "1.2 VTi / PureTech 82 ch (atmosphérique)",
-   "n_fr": 9,
-   "n_etr": 16,
-   "prix_fr": 5050,
-   "annee_fr": 2017,
-   "km_fr": 86000,
-   "prix_etr": 3300.0,
-   "annee_etr": 2014.0,
-   "km_etr": 130000.0,
-   "ecart": 25,
-   "n_ratio": 16
   },
   {
    "modele": "Volkswagen Polo 5",
@@ -303,15 +303,15 @@
    "modele": "BMW Série 1 (F20/F21)",
    "moteur": "116i B38 109 ch",
    "n_fr": 19,
-   "n_etr": 34,
+   "n_etr": 33,
    "prix_fr": 10480,
    "annee_fr": 2017,
    "km_fr": 120000,
-   "prix_etr": 6980.0,
-   "annee_etr": 2015.0,
-   "km_etr": 146000.0,
-   "ecart": 23,
-   "n_ratio": 33
+   "prix_etr": 7000,
+   "annee_etr": 2015,
+   "km_etr": 143000,
+   "ecart": 24,
+   "n_ratio": 32
   },
   {
    "modele": "Audi A3 (8V)",
@@ -340,20 +340,6 @@
    "km_etr": 122000,
    "ecart": 22,
    "n_ratio": 19
-  },
-  {
-   "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
-   "moteur": "1.6 HDi 75/90/110 ch",
-   "n_fr": 8,
-   "n_etr": 12,
-   "prix_fr": 7810.0,
-   "annee_fr": 2013.0,
-   "km_fr": 122000.0,
-   "prix_etr": 4620.0,
-   "annee_etr": 2013.0,
-   "km_etr": 133000.0,
-   "ecart": 22,
-   "n_ratio": 11
   },
   {
    "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
@@ -427,6 +413,20 @@
   },
   {
    "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
+   "moteur": "1.6 HDi 75/90/110 ch",
+   "n_fr": 8,
+   "n_etr": 13,
+   "prix_fr": 7810.0,
+   "annee_fr": 2013.0,
+   "km_fr": 122000.0,
+   "prix_etr": 4700,
+   "annee_etr": 2013,
+   "km_etr": 138000,
+   "ecart": 19,
+   "n_ratio": 12
+  },
+  {
+   "modele": "Citroën Berlingo 2 (utilitaire ou ludospace)",
    "moteur": "1.6 BlueHDi 75/100/120 ch",
    "n_fr": 10,
    "n_etr": 10,
@@ -457,21 +457,21 @@
    "modele": "Renault Mégane 4",
    "moteur": "1.2 TCe 100/130 ch (H5Ft)",
    "n_fr": 8,
-   "n_etr": 33,
+   "n_etr": 34,
    "prix_fr": 8840.0,
    "annee_fr": 2017.0,
    "km_fr": 125000.0,
-   "prix_etr": 6940,
-   "annee_etr": 2016,
-   "km_etr": 140000,
+   "prix_etr": 6970.0,
+   "annee_etr": 2016.0,
+   "km_etr": 140000.0,
    "ecart": 16,
-   "n_ratio": 33
+   "n_ratio": 34
   },
   {
    "modele": "Mercedes Citan (W415)",
    "moteur": "108/109/111 CDI (1.5 dCi Renault)",
    "n_fr": 18,
-   "n_etr": 44,
+   "n_etr": 46,
    "prix_fr": 9770.0,
    "annee_fr": 2019.5,
    "km_fr": 92000.0,
@@ -479,7 +479,7 @@
    "annee_etr": 2015.0,
    "km_etr": 134000.0,
    "ecart": 16,
-   "n_ratio": 31
+   "n_ratio": 33
   },
   {
    "modele": "Renault Clio 4",
@@ -541,15 +541,15 @@
    "modele": "Toyota Yaris 3 Hybride",
    "moteur": "1.5 Hybride 100 ch",
    "n_fr": 35,
-   "n_etr": 16,
+   "n_etr": 17,
    "prix_fr": 11490,
    "annee_fr": 2017,
    "km_fr": 102000,
-   "prix_etr": 9420.0,
-   "annee_etr": 2014.5,
-   "km_etr": 128000.0,
+   "prix_etr": 9450,
+   "annee_etr": 2014,
+   "km_etr": 132000,
    "ecart": 5,
-   "n_ratio": 16
+   "n_ratio": 17
   },
   {
    "modele": "Toyota Auris Hybride",
@@ -559,10 +559,10 @@
    "prix_fr": 13000.0,
    "annee_fr": 2016.0,
    "km_fr": 111000.0,
-   "prix_etr": 9990,
+   "prix_etr": 9900,
    "annee_etr": 2014,
    "km_etr": 156000,
-   "ecart": -1,
+   "ecart": 0,
    "n_ratio": 5
   }
  ],
@@ -861,7 +861,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": true,
-   "mediane_etranger": 6975,
+   "mediane_etranger": 7000,
    "en_ligne_depuis": "2026-12-04"
   },
   {
@@ -1864,7 +1864,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 8410,
+   "mediane_etranger": 8250,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -4326,7 +4326,7 @@
     "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
    ],
    "verifiee": true,
-   "mediane_etranger": 6944,
+   "mediane_etranger": 6967,
    "en_ligne_depuis": "2026-12-05"
   },
   {
@@ -5716,7 +5716,7 @@
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle."
    ],
    "verifiee": false,
-   "mediane_etranger": 6975,
+   "mediane_etranger": 7000,
    "en_ligne_depuis": "2026-12-28",
    "alerte": "Annonce douteuse : prix ou kilométrage à confirmer par téléphone avant tout déplacement."
   },
