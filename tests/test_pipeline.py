@@ -6,7 +6,7 @@ import yaml
 
 from autoimport.catalog import Catalogue
 from autoimport.emails import annonces_depuis_message
-from autoimport.fees import malus_import, calculer_frais
+from autoimport.fees import malus_import, calculer_frais, prix_cheval
 from autoimport.listing import Listing, completer
 from autoimport.pricing import BasePrixFR
 from autoimport.scoring import evaluer
@@ -75,7 +75,7 @@ def test_malus():
 def test_frais_drancy():
     mot = {"cv": 5, "co2": 99}
     f = calculer_frais(CFG, "DE", mot, 2016)
-    assert f.lignes["Carte grise (5 CV)"] == round(5 * 68.95 + 13.76)
+    assert f.lignes["Carte grise (5 CV)"] == round(5 * prix_cheval(CFG["acheteur"], 2016) + 13.76)  # tarif du jour
     assert 900 < f.total < 1300
 
 
