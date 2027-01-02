@@ -1,7 +1,7 @@
 {
- "date": "2027-01-02T10:47+00:00",
+ "date": "2027-01-02T16:48+00:00",
  "methode": [
-  "1105 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 2 janvier 2027 à 11 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
+  "1114 annonces relevées sur AutoScout24 en Allemagne, Belgique et Pays-Bas le 2 janvier 2027 à 17 h (compactes et berlines, plus les utilitaires légers), et 1118 en France (AutoScout24.fr, La Centrale), relevé France du 28 décembre 2026 à 11 h.",
   "Relevé refait par Claude tous les jours vers 12 h et 18 h : nouvelles recherches AutoScout24, puis chaque nouvelle annonce rentable est relue une par une (dégâts, voyants, vente réservée aux pros, prix hors TVA). Le marché français est relevé à nouveau chaque lundi matin.",
   "Modèles suivis : Polo 5, Clio 4 et 5 (et Clio 3 en Belgique seulement), Mégane 4, Golf 6 et 7, Classe A, Série 1, Audi A1 et A3, Peugeot 208, Octavia 3, Yaris et Auris hybrides, et les utilitaires Kangoo, Berlingo, Partner, Citan, Vito, Renault Trafic et Opel Vivaro (onglet Utilitaires).",
   "Utilitaires : l'acheteur est souvent un artisan qui récupère la TVA chez un garage, donc le prix de revente est calculé sur le prix des pros en France moins 15 % (au lieu de 8 % pour une voiture). Pas de malus sur un utilitaire.",
@@ -16,12 +16,12 @@
   "Les annonces partent vite : vérifie qu'elles sont toujours en ligne via le lien."
  ],
  "rejets": {
-  "marge insuffisante": 428,
-  "moteur à éviter": 164,
+  "marge insuffisante": 433,
+  "moteur à éviter": 169,
   "plus de 7 h de route": 114,
   "abîmée, vendue ou réservée aux pros": 106,
-  "en ligne depuis plus d'un mois (sans doute vendue)": 84,
-  "pas assez de prix France": 38,
+  "en ligne depuis plus d'un mois (sans doute vendue)": 85,
+  "pas assez de prix France": 37,
   "moteur non reconnu": 33,
   "carrosserie ou usage exclu": 22,
   "année 2021 hors génération": 15,
@@ -47,6 +47,20 @@
    "km_etr": 143000.0,
    "ecart": 36,
    "n_ratio": 7
+  },
+  {
+   "modele": "BMW Série 1 (F20/F21)",
+   "moteur": "118i B38 136 ch",
+   "n_fr": 19,
+   "n_etr": 11,
+   "prix_fr": 12870,
+   "annee_fr": 2018,
+   "km_fr": 108000,
+   "prix_etr": 7500,
+   "annee_etr": 2016,
+   "km_etr": 139000,
+   "ecart": 34,
+   "n_ratio": 10
   },
   {
    "modele": "Mercedes Vito (W639 / W447)",
@@ -119,20 +133,6 @@
    "n_ratio": 5
   },
   {
-   "modele": "BMW Série 1 (F20/F21)",
-   "moteur": "118i B38 136 ch",
-   "n_fr": 19,
-   "n_etr": 12,
-   "prix_fr": 12870,
-   "annee_fr": 2018,
-   "km_fr": 108000,
-   "prix_etr": 7500.0,
-   "annee_etr": 2016.0,
-   "km_etr": 140000.0,
-   "ecart": 32,
-   "n_ratio": 11
-  },
-  {
    "modele": "Volkswagen Polo 5",
    "moteur": "1.0 MPI 60/75 ch",
    "n_fr": 16,
@@ -201,20 +201,6 @@
    "km_etr": 155000,
    "ecart": 27,
    "n_ratio": 7
-  },
-  {
-   "modele": "Volkswagen Polo 5",
-   "moteur": "1.4 TDI 75/90/105 ch",
-   "n_fr": 15,
-   "n_etr": 20,
-   "prix_fr": 8270,
-   "annee_fr": 2015,
-   "km_fr": 113000,
-   "prix_etr": 5500.0,
-   "annee_etr": 2016.0,
-   "km_etr": 159000.0,
-   "ecart": 26,
-   "n_ratio": 18
   },
   {
    "modele": "Renault Clio 5",
@@ -287,6 +273,20 @@
    "n_ratio": 11
   },
   {
+   "modele": "Volkswagen Polo 5",
+   "moteur": "1.4 TDI 75/90/105 ch",
+   "n_fr": 15,
+   "n_etr": 22,
+   "prix_fr": 8270,
+   "annee_fr": 2015,
+   "km_fr": 113000,
+   "prix_etr": 5500.0,
+   "annee_etr": 2015.5,
+   "km_etr": 159000.0,
+   "ecart": 24,
+   "n_ratio": 20
+  },
+  {
    "modele": "Mercedes Classe A (W176)",
    "moteur": "A 180 CDI/d 109 ch",
    "n_fr": 30,
@@ -315,6 +315,20 @@
    "n_ratio": 32
   },
   {
+   "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
+   "moteur": "1.6 BlueHDi 75/100/120 ch",
+   "n_fr": 11,
+   "n_etr": 13,
+   "prix_fr": 8080,
+   "annee_fr": 2016,
+   "km_fr": 99000,
+   "prix_etr": 6000,
+   "annee_etr": 2017,
+   "km_etr": 138000,
+   "ecart": 24,
+   "n_ratio": 13
+  },
+  {
    "modele": "Audi A3 (8V)",
    "moteur": "1.4 TFSI 122/125/140/150 ch",
    "n_fr": 11,
@@ -332,29 +346,29 @@
    "modele": "Renault Clio 3",
    "moteur": "1.2 16V 75 ch",
    "n_fr": 7,
-   "n_etr": 16,
+   "n_etr": 17,
    "prix_fr": 4130,
    "annee_fr": 2011,
    "km_fr": 139000,
-   "prix_etr": 3150.0,
-   "annee_etr": 2011.0,
-   "km_etr": 144000.0,
-   "ecart": 23,
-   "n_ratio": 15
+   "prix_etr": 3300,
+   "annee_etr": 2011,
+   "km_etr": 144000,
+   "ecart": 22,
+   "n_ratio": 16
   },
   {
    "modele": "Peugeot 208 (1re génération)",
    "moteur": "1.0 VTi 68 ch",
    "n_fr": 5,
-   "n_etr": 18,
+   "n_etr": 17,
    "prix_fr": 4590,
    "annee_fr": 2016,
    "km_fr": 100000,
-   "prix_etr": 3450.0,
-   "annee_etr": 2014.0,
-   "km_etr": 127000.0,
+   "prix_etr": 3450,
+   "annee_etr": 2014,
+   "km_etr": 122000,
    "ecart": 22,
-   "n_ratio": 18
+   "n_ratio": 17
   },
   {
    "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
@@ -367,20 +381,6 @@
    "prix_etr": 4720.0,
    "annee_etr": 2013.0,
    "km_etr": 149000.0,
-   "ecart": 22,
-   "n_ratio": 12
-  },
-  {
-   "modele": "Peugeot Partner 2 (utilitaire ou Tepee)",
-   "moteur": "1.6 BlueHDi 75/100/120 ch",
-   "n_fr": 11,
-   "n_etr": 12,
-   "prix_fr": 8080,
-   "annee_fr": 2016,
-   "km_fr": 99000,
-   "prix_etr": 6020.0,
-   "annee_etr": 2017.0,
-   "km_etr": 136000.0,
    "ecart": 22,
    "n_ratio": 12
   },
@@ -402,15 +402,15 @@
    "modele": "Renault Kangoo 2 (utilitaire ou ludospace)",
    "moteur": "1.5 dCi 75/90/110 ch",
    "n_fr": 57,
-   "n_etr": 137,
+   "n_etr": 138,
    "prix_fr": 7220,
    "annee_fr": 2018,
    "km_fr": 119000,
-   "prix_etr": 6200,
-   "annee_etr": 2017,
-   "km_etr": 120000,
+   "prix_etr": 6220.0,
+   "annee_etr": 2017.0,
+   "km_etr": 120000.0,
    "ecart": 20,
-   "n_ratio": 126
+   "n_ratio": 127
   },
   {
    "modele": "Audi A3 (8V)",
@@ -472,13 +472,13 @@
    "modele": "Mercedes Citan (W415)",
    "moteur": "108/109/111 CDI (1.5 dCi Renault)",
    "n_fr": 18,
-   "n_etr": 45,
+   "n_etr": 44,
    "prix_fr": 9770.0,
    "annee_fr": 2019.5,
    "km_fr": 92000.0,
-   "prix_etr": 5830,
-   "annee_etr": 2015,
-   "km_etr": 133000,
+   "prix_etr": 5840.0,
+   "annee_etr": 2015.0,
+   "km_etr": 133000.0,
    "ecart": 16,
    "n_ratio": 32
   },
@@ -542,15 +542,15 @@
    "modele": "Toyota Yaris 3 Hybride",
    "moteur": "1.5 Hybride 100 ch",
    "n_fr": 35,
-   "n_etr": 17,
+   "n_etr": 18,
    "prix_fr": 11490,
    "annee_fr": 2017,
    "km_fr": 102000,
-   "prix_etr": 9450,
-   "annee_etr": 2014,
-   "km_etr": 132000,
+   "prix_etr": 9470.0,
+   "annee_etr": 2014.5,
+   "km_etr": 136000.0,
    "ecart": 5,
-   "n_ratio": 17
+   "n_ratio": 18
   },
   {
    "modele": "Toyota Auris Hybride",
@@ -1002,14 +1002,14 @@
     "Kilométrage faible : 7 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 13 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 11 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur particulier : négociation plus facile (souvent 5 à 10 %), mais pas de garantie.",
     "En Allemagne : demande le carnet (Scheckheft), la date du prochain contrôle (HU/TÜV) et le Fahrzeugbrief (Zulassungsbescheinigung Teil II). Les plaques export se font au Zulassungsstelle.",
     "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020)."
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6999,
+   "mediane_etranger": 7124,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -1869,7 +1869,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325,
+   "mediane_etranger": 6350,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -3184,7 +3184,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325,
+   "mediane_etranger": 6350,
    "en_ligne_depuis": "2026-12-15"
   },
   {
@@ -3260,7 +3260,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6325,
+   "mediane_etranger": 6350,
    "en_ligne_depuis": "2026-12-26"
   },
   {
@@ -3482,80 +3482,6 @@
    "verifiee": true,
    "mediane_etranger": 6000,
    "en_ligne_depuis": "2026-12-11"
-  },
-  {
-   "source": "AutoScout24",
-   "pays": "NL",
-   "titre": "Renault Clio 0.9 TCE Dynamique,Navi,Airco,Cruise,LMV,HiFi,B",
-   "url": "https://www.autoscout24.fr/offres/renault-clio-0-9-tce-dynamique-b96e7769-c21c-429b-9394-5922b3f13814",
-   "prix": 4999,
-   "km": 107077,
-   "annee": 2014,
-   "kw": 66,
-   "carburant": "essence",
-   "boite": null,
-   "texte": "Renault Clio 0.9 TCE Dynamique,Navi,Airco,Cruise,LMV,HiFi,B · UDEN",
-   "vendeur": "pro",
-   "recu_le": "",
-   "photo": "https://prod.pictures.autoscout24.net/listing-images/b96e7769-c21c-429b-9394-5922b3f13814_4596092c-13f4-4938-bc36-5844acd261fd.jpg/250x188.webp",
-   "cle": "484f5ecf65792669",
-   "retenue": true,
-   "raisons_rejet": [],
-   "modele": "Renault Clio 4",
-   "moteur": "0.9 TCe 75/90 ch",
-   "verdict_moteur": "ok",
-   "note_moteur": "",
-   "prix_fr_estime": 7000,
-   "methode_prix": "formule leboncoin (76 annonces de particuliers, 26 décembre 2026)",
-   "revente": 6650,
-   "frais": {
-    "Trajet aller": 80,
-    "Plaques transit + assurance": 150,
-    "Carburant + péages retour": 50,
-    "COC": 100,
-    "Carte grise (4 CV)": 158,
-    "Contrôle technique": 80,
-    "Préparation": 50,
-    "Imprévus": 100
-   },
-   "frais_total": 768,
-   "marge": 883,
-   "note": 4.8,
-   "options": [
-    "GPS",
-    "Régulateur"
-   ],
-   "positifs": [],
-   "drapeaux": [],
-   "finition": "Dynamique (≈ Intens)",
-   "revente_niveau": "facile",
-   "revente_textes": [
-    "Se revend vite en France (forte demande)."
-   ],
-   "ville": "UDEN",
-   "trajet": {
-    "km": 470,
-    "heures": 5.7,
-    "texte": "≈ 5 h 43 (470 km)"
-   },
-   "lien_direct": true,
-   "id": "b96e7769-c21c-429b-9394-5922b3f13814",
-   "premiere_vue": "2026-12-30T16:47+00:00",
-   "abimee": false,
-   "types_probleme": [],
-   "analyse": [
-    "⚠️ Lu dans l'annonce : pro (Autobedrijf Verstappen), aucun défaut signalé, carnet présent, entretien en concession, non-fumeur. Aucune photo de la voiture dans l'annonce : en demander, avec le compteur.",
-    "Kilométrage faible : 8 000 km par an en moyenne.",
-    "Moteur 0.9 TCe 75/90 ch : réputé fiable.",
-    "Moteur à chaîne, sain. Un ralenti avec vibrations est normal sur ce 3 cylindres.",
-    "Prix dans la moyenne des annonces étrangères comparables.",
-    "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
-    "Équipements repérés : GPS, Régulateur.",
-    "Aux Pays-Bas : vérifie le statut NAP, qui certifie le kilométrage, et la date de l'APK (contrôle technique). Le vendeur doit faire l'export via le RDW, avec plaques export."
-   ],
-   "verifiee": true,
-   "mediane_etranger": 4900,
-   "en_ligne_depuis": "2026-12-30"
   },
   {
    "source": "AutoScout24",
@@ -4183,7 +4109,7 @@
     "Kilométrage faible : 10 000 km par an en moyenne.",
     "Moteur 1.5 dCi 75/90/110 ch : réputé fiable.",
     "1.5 dCi : faire tester les injecteurs. Courroie de distribution tous les 120 000 km ou 5 ans.",
-    "Prix 14 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
+    "Prix 12 % au-dessus des annonces étrangères comparables : il y a de la marge de négociation.",
     "Vendeur pro : demande si une garantie est incluse et si le COC est fourni.",
     "En Belgique : exige le Car-Pass, qui garantit l'historique du kilométrage, et le certificat de contrôle technique « pour vente ». Plaque transit (plaque rouge) : au guichet de la DIV à Bruxelles, sur rendez-vous et avec les papiers originaux, ou par une agence bruxelloise. Environ 75 € de plaque, plus l'assurance transit (environ 175 €, estimation à faire confirmer par un devis).",
     "Prix de revente : formule tirée des annonces de particuliers sur leboncoin (année, kilométrage, version, puissance), moins 5 % de négociation. Attention : les fourgons jaunes ex-La Poste s'y vendent beaucoup moins cher (4 450 à 6 500 € en 2018-2020).",
@@ -4191,7 +4117,7 @@
    ],
    "utilitaire": true,
    "verifiee": true,
-   "mediane_etranger": 6999,
+   "mediane_etranger": 7124,
    "en_ligne_depuis": "2026-12-22"
   },
   {
